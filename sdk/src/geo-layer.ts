@@ -15,6 +15,9 @@ export {
   type GeoAdapter,
   type GeoLayerOptions,
   type GeoItem,
+  type GeoInputOptions,
+  type GeoOrigin,
+  type GeoWarnings,
 } from "./geo-input.js";
 export function createLayer<T>(
   ui: XRMapUI,
@@ -86,6 +89,12 @@ export function createLayer<T>(
   }
   return {
     id,
+    origin(key: string) {
+      return structuredClone(snapshot.origins.get(key));
+    },
+    get warnings() {
+      return { ...snapshot.warnings };
+    },
     get sourceCRS() {
       return snapshot.crs;
     },
@@ -127,6 +136,7 @@ export function createLayer<T>(
     dispose() {
       data.dispose();
       snapshot.attributes.clear();
+      snapshot.origins.clear();
     },
   };
 }

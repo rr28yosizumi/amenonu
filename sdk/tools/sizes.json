@@ -112,5 +112,15 @@
     "packages": [
       "three"
     ]
+  },
+  "./input": {
+    "bytes": 60568,
+    "packages": [
+      "fflate",
+      "mgrs",
+      "pmtiles",
+      "proj4",
+      "wkt-parser"
+    ]
   }
 }

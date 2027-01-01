@@ -1,4 +1,4 @@
-# 0.34 公開API
+# 0.35 公開API
 
 [APIの選び方](production.md) ・ [地理空間ARと共同作業](city-lab.md) ・ [広域配信](wide.md) ・ [入力](xr-input.md)
 
@@ -56,6 +56,14 @@ await map.ready
 | 入口 | 用途 |
 |---|---|
 | amenonu | 従来の全機能。createXRMap、UIと地理データのメソッド付きcreateXRMapEngine |
+| amenonu/input | [入力検査・CSV・PMTiles](input.md) inspectSource、csvPoints、inspectPMTiles |
+| amenonu/field | createField、FieldRig と歩行制御 |
+| amenonu/ar | [卓上AR](ar.md) |
+| amenonu/scene-loader | Amenonu Scene の読み込み |
+| amenonu/delivery | [広域の分割配信](wide.md) |
+| amenonu/collaboration | [共同作図・参加者](city-lab.md) |
+| amenonu/spatial-xr | [現地AR・点群・経路](city-lab.md) |
+| amenonu/package.json | パッケージ情報 |
 | amenonu/engine | createXRMapEngine、MapEngine、MapObject。place、compare、raycast、update、dispose |
 | amenonu/scene | createMapScene、bindPointer、bindXRInput、startXR、createXRLocomotion、createXRMenu、XRComfort |
 | amenonu/ui | attachMapUI(engine, options)。初回設定はengine生成時のuiにも指定可。再取得時は引数を省略 |

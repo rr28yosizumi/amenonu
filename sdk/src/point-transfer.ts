@@ -25,7 +25,7 @@ export function columns(
     defaults = true;
   for (let i = 0; i < chunk.length; i++) {
     const f = chunk[i];
-    if (f.kind !== "pin") return;
+    if (f.kind !== "pin" || f.height) return;
     const p = attributes.get(f.id)!;
     xy[i * 2] = f.at[0];
     xy[i * 2 + 1] = f.at[1];

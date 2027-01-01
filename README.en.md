@@ -38,6 +38,7 @@ Open [the sample city](http://127.0.0.1:5173/apps/hello/) on the local developme
 
 | Local path | What to try |
 | --- | --- |
+| [`/apps/import/`](sdk/apps/import/) | Overlay GeoJSON and CSV, inspect attributes and check a PMTiles vector archive. [Input guide in Japanese](sdk/docs/input.md) |
 | [`/apps/hello/`](sdk/apps/hello/) | Compare one and four maps and run a 30-second performance check. |
 | [`/apps/walk/`](sdk/apps/walk/) | Switch between the tabletop and street level. Preview the controller menu on your desktop. |
 | [`/apps/ar/`](sdk/apps/ar/) | Preview a tabletop Scene ZIP and adjust its scale. Use a compatible device for AR placement. |

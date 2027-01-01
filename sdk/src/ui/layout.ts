@@ -374,6 +374,7 @@ export class Layout {
               f.kind === "polygon" &&
                 !hot &&
                 !map.surface.sample &&
+                !f.vertexHeightsM &&
                 data.tileIndex?.simple.has(f.id)
                 ? simplifiedPolygon(f, this.polygonZoom)
                 : f,

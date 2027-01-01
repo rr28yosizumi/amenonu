@@ -10,9 +10,12 @@ cd "$dir"
 printf '%s\n' '{"name":"sdk-smoke","private":true,"type":"module"}' > package.json
 flags=--offline; if [ -n "${CI:-}" ]; then flags=--prefer-offline; fi
 pnpm add "$flags" "$pkg" three@0.188.0 maplibre-gl@5.24.0 @types/three@0.188.0 @types/webxr@0.5.24 typescript@7.1.2
-node --input-type=module -e 'for(const name of ["engine","field","scene","ui","geo","grid","timeline","diagnostics","ar","scene-loader","delivery","collaboration","spatial-xr"])await import("amenonu/"+name);import.meta.resolve("maplibre-gl/dist/maplibre-gl.css")'
+node --input-type=module -e 'for(const name of ["engine","field","scene","ui","input","geo","grid","timeline","diagnostics","ar","scene-loader","delivery","collaboration","spatial-xr"])await import("amenonu/"+name);import.meta.resolve("maplibre-gl/dist/maplibre-gl.css")'
 echo 'import {createField,FieldRig} from "amenonu/field"
 import type {MapObject} from "amenonu/engine"
+import {inspectSource,csvPoints} from "amenonu/input"
+if(!inspectSource(csvPoints(`x,y
+139,35`,{x:"x",y:"y"})).ok)throw Error("Missing input")
 export async function walk(map: MapObject) {
   const field=await createField(map,{cellSize:1})
   const position=field.nearest(map.displayedCenter)

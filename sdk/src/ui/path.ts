@@ -189,7 +189,19 @@ export class Projection {
         )
           continue;
         if (t === a) runs.push([]);
-        const p = new T.Vector3(px, this.height(px, pz, f.height) + 0.0015, pz);
+        // Interpolate at each board/terrain cut, including clipped endpoints.
+        const heights = f.vertexHeightsM,
+          i = k / 3;
+        const h = heights
+          ? heights[i - 1] + (heights[i] - heights[i - 1]) * t
+          : undefined;
+        const at =
+          h === undefined
+            ? f.height
+            : f.height?.mode === "ellipsoid"
+              ? { mode: "ellipsoid" as const, heightM: h }
+              : { mode: "surface" as const, offsetM: h };
+        const p = new T.Vector3(px, this.height(px, pz, at) + 0.0015, pz);
         last = { p, d };
         runs[runs.length - 1].push(last);
       }

@@ -1,5 +1,6 @@
 import { spawnSync } from "node:child_process";
 const commands = {
+  "test:import": "node tests/import-browser.mjs",
   "test:wide": "node tests/wide-browser.mjs",
   "test:collaboration": "node tests/collaboration-browser.mjs",
   "test:delivery": "node tests/delivery-browser.mjs",

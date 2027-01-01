@@ -1,4 +1,6 @@
-# XR互換性と実機確認 · SDK 0.34
+# XR互換性と実機確認 · SDK 0.35
+
+[地理データの持ち込み](input.md) ・ [実機試験票](input-devices.md)
 
 [卓上AR](ar.md) ・ [街歩き](xr-walk.md) ・ [複数人での検証と現地AR](city-lab.md) ・ [広域地図](wide.md)
 

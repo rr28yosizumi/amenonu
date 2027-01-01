@@ -30,19 +30,29 @@ self.onmessage = async ({
             self.addEventListener("message", () => ok(), { once: true }),
           )
         : undefined;
+      const origins = chunk.map((f) => result.origins.get(f.id));
       const points = columns(chunk, result.attributes);
       if (points)
-        self.postMessage({ pause, points }, { transfer: [points.xy.buffer] });
+        self.postMessage(
+          { pause, points, origins },
+          { transfer: [points.xy.buffer] },
+        );
       else
         self.postMessage({
           pause,
           chunk,
+          origins,
           props: chunk.map((f) => result.attributes.get(f.id)),
         });
       if (ack) await ack;
     }
     self.postMessage(
-      { crs: result.crs, indexed: result.indexed, packed },
+      {
+        warnings: result.warnings,
+        crs: result.crs,
+        indexed: result.indexed,
+        packed,
+      },
       { transfer: packed ? [packed.rows.buffer] : [] },
     );
   } catch (error) {

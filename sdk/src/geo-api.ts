@@ -12,6 +12,9 @@ export {
   type GeoLayerOptions,
   type GeoAdapter,
   type GeoItem,
+  type GeoInputOptions,
+  type GeoOrigin,
+  type GeoWarnings,
 } from "./geo-layer.js";
 export * from "./crs.js";
 export type { GeoTile } from "./geo-tiles.js";

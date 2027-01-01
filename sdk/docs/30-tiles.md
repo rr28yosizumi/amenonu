@@ -23,7 +23,7 @@ layer.replace(next, { sourceCRS: 6677, axisOrder: "yx", tiling: "on" })
 // 終了時に layer.dispose()
 ```
 
-- 標準GeoJSON経路でのみ適用。独自アダプターの座標は従来どおり経緯度とする。単独の変換は `geoJSON(input, options)` と `toLngLat([x,y], code, axisOrder)` で行える。`replace(next)` は直前の設定を継承し、オプションを渡す場合はその設定に差し替える。自動判定は入力ごとに行う。変換や検証の失敗時は元の索引と地物を維持する。
+- 入力CRSの変換は標準GeoJSON経路でのみ適用。0.35以降の[索引と高さの扱い](input.md)も参照。独自アダプターの座標は従来どおり経緯度とする。単独の変換は `geoJSON(input, options)` と `toLngLat([x,y], code, axisOrder)` で行える。`replace(next)` は直前の設定を継承し、オプションを渡す場合はその設定に差し替える。自動判定は入力ごとに行う。変換や検証の失敗時は元の索引と地物を維持する。
 - 自動判定はルートの `crs` の数値、EPSG文字列、旧GeoJSONの `properties.name`、EPSGのURNやOGC定義URLを読む。未指定は経度・緯度（EPSG:4326）。数値の大小から系番号や軸順を推測しない。未知の座標系や異なる子要素の座標系はエラー。明示指定はメタデータ全体に優先する。1ファイル1座標系を想定。
 - 既定のxyは東・北の順。平面直角座標をX（北）・Y（東）の順で保存している場合はyxにする。EPSG:3857、Proj4js組み込みのWGS84 UTM、JGD2011平面直角I〜XIX（6669〜6687）、JGD2000平面直角I〜XIX（2443〜2461）、地理座標6668・4612などに対応。日本の系はGRS80楕円体で逆投影し、経緯度をそのまま地図表示に使う。時期別の地殻変動や測地系間の精密補正、高さの変換は含まない。入力の3成分目は従来どおり描画に使わない。定義の参照先は[国土地理院の平面直角座標系](https://www.gsi.go.jp/sokuchikijun/jpc.html)、[EPSG:6677](https://epsg.io/6677)、[EPSG:6687](https://epsg.io/6687)。
 - 展開後1,000地物以上または8,000頂点以上で自動分割する。thresholdは地物数の閾値。onは常時、offは無効。地図間で索引と属性を共有し、各地図の表示範囲と移動余白を覆うXYZタイルを抽出する。地図ごとの直近の候補を再利用する。境界でIDを重複排除して入力順に戻し、元の形状をUIに渡す。これにより線の進捗、穴、選択IDやDEM追従を維持する。キーボード用一覧は候補に限定し、検索は全件対象。
@@ -74,7 +74,7 @@ Chrome 159、1280×880、単眼、地図1枚、ズーム16.5。東京から那�
 pnpm check
 pnpm test
 pnpm build
-pnpm test:geo-tiles
+pnpm test:browser geo-tiles
 SETTLE=1 RESULT=tests/live.json pnpm bench:stack-national
 SETTLE=1 CAPTURE=/tmp/atlas.zip RESULT=tests/capture.json pnpm bench:stack-national
 SETTLE=1 REPLAY=/tmp/atlas.zip RESULT=tests/replay.json pnpm bench:stack-national

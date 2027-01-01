@@ -29,6 +29,8 @@ export async function loadSnapshot(
     store: new Map(),
     attributes: new Map(),
     indexed: false,
+    origins: new Map(),
+    warnings: {},
   };
   let abort: () => void;
   let frame = 0,
@@ -58,6 +60,15 @@ export async function loadSnapshot(
               result.store.set(f.id, f);
               result.attributes.set(f.id, data.props[i]);
             }
+          data.origins?.forEach(
+            (o: import("./geo-input.js").GeoOrigin | undefined, i: number) => {
+              if (o)
+                result.origins.set(
+                  data.points ? data.points.ids[i] : data.chunk[i].id,
+                  o,
+                );
+            },
+          );
           spent += performance.now() - begin;
           if (data.pause) {
             if (

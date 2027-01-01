@@ -1,6 +1,10 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
-    "paths": { "amenonu": ["../dist/index.d.ts"], "amenonu/*": ["../dist/*"] }
+    "paths": {
+      "amenonu": ["../dist/index.d.ts"],
+      "amenonu/geo": ["../dist/geo-api.d.ts"],
+      "amenonu/*": ["../dist/*"]
+    }
   }
 }

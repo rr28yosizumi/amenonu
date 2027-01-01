@@ -43,6 +43,7 @@ export type Pin = Item &
 export type Polyline = Item & {
   kind: "polyline";
   path: readonly Coord[];
+  vertexHeightsM?: readonly number[];
   timesMs?: readonly number[];
   height?: Exclude<Height, { mode: "roof" }>;
   progress?: number;
@@ -53,6 +54,7 @@ type Ground = { height?: Polyline["height"] };
 export type Polygon = Item &
   Ground & {
     kind: "polygon";
+    vertexHeightsM?: readonly (readonly number[])[];
     /** @deprecated Reserved for grid analysis. */
     statistic?: import("./grid-types.js").Statistic;
     rings: readonly (readonly Coord[])[];

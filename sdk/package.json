@@ -1,7 +1,7 @@
 {
   "name": "amenonu",
   "type": "module",
-  "version": "0.34.0",
+  "version": "0.35.0",
   "license": "Apache-2.0",
   "author": "Amenonu contributors",
   "dependencies": {
@@ -47,6 +47,10 @@
     "./ui": {
       "types": "./dist/ui-api.d.ts",
       "import": "./dist/ui-api.js"
+    },
+    "./input": {
+      "types": "./dist/input.d.ts",
+      "import": "./dist/input.js"
     },
     "./geo": {
       "types": "./dist/geo-api.d.ts",

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ja">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Amenonu · 地理データを試す</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #112634;
+      color: #eff9ff;
+      font: 14px/1.55 system-ui;
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      height: 100dvh;
+    }
+    aside {
+      padding: 22px;
+      overflow: auto;
+      background: #10202c;
+      border-right: 1px solid #345364;
+    }
+    #view {
+      position: relative;
+      min-height: 0;
+      overflow: hidden;
+    }
+    h1 {
+      font-size: 22px;
+      margin: 4px 0 14px;
+    }
+    small,
+    label {
+      font-size: 12px;
+      color: #abcedc;
+    }
+    strong {
+      letter-spacing: 0.18em;
+      color: #64e6cb;
+    }
+    input,
+    select,
+    button {
+      border-radius: 7px;
+      border: 1px solid #426073;
+      padding: 9px;
+      background: #1a3343;
+      color: inherit;
+      max-width: 100%;
+      width: 100%;
+      margin: 4px 0;
+      font: inherit;
+    }
+    button {
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:hover,
+    summary:hover {
+      color: #78f2d5;
+    }
+    button.primary {
+      background: #72e7c6;
+      color: #082c2c;
+    }
+    button.primary:hover {
+      background: #b9ffdf;
+    }
+    details,
+    section {
+      margin-top: 15px;
+      padding-top: 12px;
+      border-top: 1px solid #345364;
+    }
+    summary {
+      cursor: pointer;
+    }
+    pre,
+    output {
+      display: block;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font-size: 12px;
+      color: #c2e1ef;
+      margin-top: 10px;
+    }
+    @media (max-width: 700px) {
+      body {
+        grid-template-columns: 1fr;
+        grid-template-rows: 45dvh 55dvh;
+      }
+      #view {
+        grid-row: 1;
+      }
+      aside {
+        padding: 14px;
+      }
+    }
+  </style>
+  <aside>
+    <strong>AMENONU · 0.35</strong>
+    <h1>地理データを試す</h1>
+    <button id="example">合成データを2層追加</button>
+    <section>
+      <label
+        >ファイルを選択<input
+          type="file"
+          id="file"
+          accept=".geojson,.json,.csv,.pmtiles"
+      /></label>
+      <label
+        >または公開 URL<input
+          type="url"
+          id="url"
+          placeholder="https://…/points.geojson"
+      /></label>
+      <small
+        >GeoJSON・CSV は各 8 MiB まで。PMTiles は MVT 背景を置換します。</small
+      >
+      <details>
+        <summary>座標系・高さ・列名</summary>
+        <label>水平 CRS<input id="crs" value="auto" /></label
+        ><select id="axis" aria-label="軸順">
+          <option value="xy">X, Y（経度, 緯度）</option>
+          <option value="yx">Y, X（緯度, 経度）</option>
+        </select>
+        <select id="datum" aria-label="高さ">
+          <option value="unknown">高さ基準不明・原値保持</option>
+          <option value="ellipsoid">楕円体高 m</option>
+          <option value="surface">地表からの高さ m</option>
+          <option value="orthometric">標高 m・原値保持</option>
+        </select>
+        <label
+          >CSV 列（X,Y,Z,ID）後ろ2列は任意<input id="cols" value="lon,lat"
+        /></label>
+      </details>
+      <label
+        >PMTiles 内のレイヤー名<input
+          id="mvt"
+          list="choices"
+          placeholder="自動選択（候補なしなら roads）" /><datalist
+          id="choices"
+        ></datalist
+      ></label>
+      <button class="primary" id="add">検査して表示</button
+      ><output id="status" role="status"
+        >データはブラウザー内で処理します。</output
+      >
+    </section>
+    <output id="credit"></output>
+    <section>
+      <label>レイヤー<select id="layers"></select></label
+      ><label>地物<select id="features"></select></label
+      ><output id="legend"></output>
+      <pre id="attrs"></pre>
+      <button id="remove">選択レイヤーを削除</button>
+    </section>
+    <button id="vr">VR で見る</button>
+  </aside>
+  <main id="view"></main>
+  <script type="module" src="./main.ts"></script>
+</html>

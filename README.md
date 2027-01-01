@@ -38,6 +38,7 @@ pnpm dev
 
 | パス | 試せること |
 | --- | --- |
+| [`/apps/import/`](sdk/apps/import/) | [GeoJSON・CSVの重ね合わせとPMTilesの配信診断](sdk/docs/input.md) |
 | [`/apps/hello/`](sdk/apps/hello/) | 卓上地図の操作、端末の対応状況と描画性能の確認 |
 | [`/apps/walk/`](sdk/apps/walk/) | 卓上と街歩きの切り替え |
 | [`/apps/ar/`](sdk/apps/ar/) | 合成都市やQGISのSceneを卓上に配置 |
