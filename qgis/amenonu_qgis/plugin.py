@@ -2,6 +2,7 @@ import os
 import json
 from pathlib import Path
 import shutil
+import sys
 from tempfile import TemporaryDirectory
 
 from qgis.PyQt.QtCore import QSettings, Qt, QUrl
@@ -25,6 +26,20 @@ from .source import extract, supports, drawable, canvas_center
 
 TITLE = "Amenonu for QGIS"
 CLI_KEY = "Amenonu/SpatialCli"
+
+
+def has_embedded_view():
+    if sys.platform == "darwin":
+        return True  # mac_view uses WKWebView.
+    if sys.platform == "win32":
+        from .windows_view import available
+        if available():
+            return True
+    try:
+        from qgis.PyQt.QtWebEngineWidgets import QWebEngineView
+    except (ImportError, RuntimeError, OSError):
+        return False
+    return True
 
 
 class Plugin:
@@ -61,6 +76,7 @@ class Dock(QDockWidget):
         self.setObjectName("AmenonuSpatialDock")
         self.iface = iface
         self.view_dock = None
+        self.optimizer = None
         self.canvas = iface.mapCanvas()
         self.live = None
         self.probe = None
@@ -79,6 +95,9 @@ class Dock(QDockWidget):
         browse = QPushButton("参照…")
         browse.clicked.connect(self.browse)
         form.addRow(self.cli, browse)
+        optimize = QPushButton("GeoParquetを最適化…")
+        optimize.clicked.connect(self.open_optimizer)
+        form.addRow(optimize)
         self.layers, self.methods, self.fields = QComboBox(), QComboBox(), QComboBox()
         self.kind, self.mesh, self.palette = QComboBox(), QComboBox(), QComboBox()
         for combo, choices in ((self.methods, METHODS), (self.kind, GRIDS), (self.palette, PALETTES)):
@@ -112,6 +131,11 @@ class Dock(QDockWidget):
         self.base_alpha = number(0, 100, 100, " %")
         self.relief = number(1, 20, 1, " 倍")
         self.ground_only = QCheckBox("背景・地形だけを表示")
+        self.add_visible = QPushButton("表示中のレイヤーを一括追加")
+        self.add_visible.setToolTip("現在の縮尺で表示中の点・線・面を原形で追加します。"
+                                    "追加済みの層は除き、背景が未設定ならラスタ・タイルを合成します。")
+        self.add_visible.clicked.connect(self.add_visible_layers)
+        form.addRow(self.add_visible)
         form.addRow("背景ラスタ / XYZ", self.base)
         form.addRow("背景の不透明度", self.base_alpha)
         form.addRow("DEM（第1バンド・m）", self.dem)
@@ -203,8 +227,14 @@ class Dock(QDockWidget):
         actions = QHBoxLayout()
         actions.addWidget(self.run)
         actions.addWidget(self.stop)
+        self.can_embed = has_embedded_view()
         self.external = QCheckBox("外部ブラウザで開く（VR用）")
-        self.external.setToolTip("オフの場合はQGIS内の「Amenonu 3D」に表示します。")
+        if self.can_embed:
+            self.external.setToolTip("オフの場合はQGIS内の「Amenonu 3D」に表示します。")
+        else:
+            self.external.setChecked(True)
+            self.external.setText("外部ブラウザで開く（内蔵表示は利用不可）")
+            self.external.setToolTip("内蔵ブラウザを利用できないため、既定のブラウザで表示します。")
         layout.addWidget(self.external)
         layout.addLayout(actions)
         layout.addWidget(self.live_button)
@@ -265,6 +295,22 @@ class Dock(QDockWidget):
         path, _ = QFileDialog.getOpenFileName(self, "信頼できる Amenonu Spatial CLI を選択")
         if path:
             self.cli.setText(path)
+
+    def open_optimizer(self):
+        if self.optimizer is None:
+            from .optimize_dialog import OptimizeDialog
+            self.optimizer = OptimizeDialog(self)
+            self.optimizer.cli_ready.connect(self.remember_cli)
+        if not self.optimizer.isVisible():
+            self.optimizer.cli.setText(self.cli.text())
+            self.optimizer.use_active(quiet=True)
+        self.optimizer.show()
+        self.optimizer.raise_()
+        self.optimizer.activateWindow()
+
+    def remember_cli(self, path):
+        self.cli.setText(path)
+        QSettings().setValue(CLI_KEY, path)
 
     def ground_options(self):
         return dict(base=self.base.currentData() or "", dem=self.dem.currentData() or "",
@@ -348,7 +394,7 @@ class Dock(QDockWidget):
         numeric = self.kind.currentData() != "original" and self.methods.currentData() != "count"
         self.fields.setEnabled(numeric)
         self.editor.setEnabled(not self.job and not self.live)
-        self.external.setEnabled(not self.job and not self.live)
+        self.external.setEnabled(self.can_embed and not self.job and not self.live)
         ok = self.layers.count() and (not numeric or self.fields.count())
         if self.analyses.count():
             ok = any(enabled for _, enabled in self.plans())
@@ -404,7 +450,7 @@ class Dock(QDockWidget):
             item = self.analyses.item(i)
             yield item.data(Qt.ItemDataRole.UserRole), item.checkState() == Qt.CheckState.Checked
 
-    def put(self, plan, enabled=True, row=None):
+    def put(self, plan, enabled=True, row=None, *, select=True):
         item = QListWidgetItem()
         item.setData(Qt.ItemDataRole.UserRole, plan)
         item.setCheckState(Qt.CheckState.Checked if enabled else Qt.CheckState.Unchecked)
@@ -418,8 +464,41 @@ class Dock(QDockWidget):
         else:
             self.analyses.takeItem(row)
             self.analyses.insertItem(row, item)
-        self.analyses.setCurrentItem(item)
+        if select:
+            self.analyses.setCurrentItem(item)
+            self.update_controls()
+
+    def add_visible_layers(self):
+        from .ground import backgrounds
+        seen = {plan["source"] for plan, _ in self.plans()}
+        added = skipped = 0
+        scale = self.canvas.scale()
+        for layer in self.canvas.layers():
+            if not drawable(layer) or not layer.isInScaleRange(scale):
+                continue
+            if layer.id() in seen:
+                skipped += 1
+                continue
+            # Each layer has its own schema. Do not carry over the editor's field or axes.
+            plan = dict(source=layer.id(), name=layer.name() or layer.id(),
+                        method="original", field=None, grid=grid_config("original"),
+                        visible=self.visible.isChecked(), palette="lagoon", height=0, opacity=100)
+            self.put(plan, select=False)
+            seen.add(layer.id())
+            added += 1
+        options = self.ground_options()
+        composite = [] if options["base"] else backgrounds(self.canvas, dict(options, base="*"))
+        if composite:
+            self.base.setCurrentIndex(self.base.findData("*"))
+        if added:
+            self.ground_only.setChecked(False)
         self.update_controls()
+        message = f"原形を{added}件追加しました。" if added else "追加できる新しいベクターレイヤーはありません。"
+        if skipped:
+            message += f" 追加済み {skipped}件。"
+        if composite:
+            message += f" ラスタ・タイル{len(composite)}件を背景に設定しました。"
+        self.status.setText(message)
 
     def add_analysis(self):
         try:
@@ -651,6 +730,7 @@ class Dock(QDockWidget):
                                        sorted(p.get("axes", {}))]) for p in plans)
                 self.scene_request = (camera(self.canvas), keys, dict(options, scene_export=True, wide=wide))
             self.queue, self.results = [], []
+            self.empty_layers = []
             if export:
                 self.scene_tmp = TemporaryDirectory(prefix="amenonu-export-")
             else:
@@ -805,6 +885,11 @@ class Dock(QDockWidget):
                 raise ValueError(error)
             if not self.wide and (not job.count or not data["cells"]):
                 if not self.plan:
+                    if not self.scene_request and (self.queue or self.results or
+                                                   self.base.currentData() or self.dem.currentData()):
+                        self.empty_layers.append(p["name"])
+                        self.next_job()
+                        return
                     raise ValueError("対象範囲に表示できる地物がありません。")
                 raise ValueError("対象範囲に点がありません。格子の中心と範囲も確認してください。")
             if self.plan and 'axes' not in p and any(data[key] != value for key, value in self.plan.items() if key != "cells"):
@@ -862,7 +947,10 @@ class Dock(QDockWidget):
             counts = " / ".join(f'{v["name"]} {v["rows"]:,} ' +
                                 ("地物" if v["dataset"].get("grid", {}).get("type") == "original" else "点")
                                 for v in self.results)
-            self.status.setText(f"{len(self.results)} 分析を表示 · {counts}" if counts else "背景・地形を表示")
+            message = f"{len(self.results)} 分析を表示 · {counts}" if counts else "背景・地形を表示"
+            if self.empty_layers:
+                message += " / 対象地物なし: " + "、".join(self.empty_layers)
+            self.status.setText(message)
             self.reset_jobs()
         except Exception as e:
             self.fail(str(e))
@@ -873,6 +961,8 @@ class Dock(QDockWidget):
             self.tmp = None
 
     def release(self):
+        if self.optimizer:
+            self.optimizer.close()
         self.close_view()
         cancel_probe(self)
         self.stop_live()

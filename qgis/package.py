@@ -18,6 +18,8 @@ def package(root):
         raise ValueError("Empty viewer.js. Run node viewer/build.mjs first.")
 
     files = sorted(plugin.glob("*.py"))
+    if (plugin / "win64").is_dir():
+        files.extend(plugin / "win64" / name for name in ("webview.dll", "LICENSE.txt", "NOTICE.txt"))
     files.extend(plugin / name for name in (
         "metadata.txt", "viewer.html", "viewer.js", "NOTICE",
         "AMENONU_LICENSE.txt", "THIRD_PARTY_NOTICES.txt",

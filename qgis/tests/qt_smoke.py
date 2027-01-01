@@ -5,7 +5,7 @@ import sys
 import tempfile
 from pathlib import Path
 from types import SimpleNamespace, ModuleType
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 os.environ["QT_QPA_PLATFORM"] = "offscreen"
 from PyQt6 import QtCore as qc, QtGui, QtWidgets as qw
@@ -64,10 +64,21 @@ from amenonu_qgis import plugin as p
 p.QSettings=Mock(return_value=SimpleNamespace(value=lambda *_:cli,setValue=Mock()))
 p.QDesktopServices=Mock()
 plugin.initGui()
-plugin.action.trigger()
+with patch.dict(sys.modules, {"qgis.PyQt.QtWebEngineWidgets": None}), patch("amenonu_qgis.windows_view.available") as available:
+    with patch.object(sys, "platform", "win32"):
+        available.return_value = False
+        assert not p.has_embedded_view()
+        available.return_value = True
+        assert p.has_embedded_view()
+with patch.object(p, "has_embedded_view", return_value=True):
+    plugin.action.trigger()
+assert not plugin.dock.external.isChecked()
+plugin.unload()
+plugin.initGui()
+with patch.object(p, "has_embedded_view", return_value=False):
+    plugin.action.trigger()
 dock=plugin.dock
-assert not dock.external.isChecked()
-dock.external.setChecked(True)
+assert dock.external.isChecked() and not dock.external.isEnabled()
 assert dock.run.isEnabled()
 dock.methods.setCurrentIndex(dock.methods.findData("sum"))
 assert dock.fields.currentText()=="visits"
@@ -148,5 +159,55 @@ dock.save_plans()
 assert saved["/analysesV1_backup"] == "[broken" and saved["/analysesV1"] == "[]"
 host.cleared.emit()
 assert not dock.analyses.count() and not dock.rejected
+
+
+def optimize(dialog, cancel=False):
+    loop = qc.QEventLoop()
+    dialog.run.click()
+    assert dialog.process and not dialog.run.isEnabled(), dialog.status.text()
+    dialog.process.finished.connect(loop.quit)
+    if cancel:
+        dialog.stop.click()
+    timeout = qc.QTimer()
+    timeout.setSingleShot(True)
+    timeout.timeout.connect(loop.quit)
+    timeout.start(15000)
+    loop.exec()
+    assert dialog.process is None and dialog.run.isEnabled(), dialog.status.text()
+
+
+with tempfile.TemporaryDirectory() as temp:
+    folder = Path(temp) / "入力 data"
+    folder.mkdir()
+    source_file = folder / "地点.geoparquet"
+    original = (Path(__file__).resolve().parents[2] / "spatial/examples/points.geoparquet").read_bytes()
+    source_file.write_bytes(original)
+    dock.iface.activeLayer = lambda: SimpleNamespace(providerType=lambda: "ogr",
+                                                    source=lambda: str(source_file) + "|layername=points")
+    dock.iface.addVectorLayer = Mock()
+    dock.open_optimizer()
+    dialog = dock.optimizer
+    assert dialog.source.text() == str(source_file)
+    assert dialog.order.currentData() == "hilbert" and dialog.size.value() == 128
+    optimize(dialog)
+    assert dialog.add.isEnabled() and dialog.result_path.is_file(), dialog.log.toPlainText()
+    dialog.add.click()
+    dock.iface.addVectorLayer.assert_called_once_with(dialog.output.text(), "地点-optimized", "ogr")
+    dialog.output.setText(str(source_file))
+    dialog.run.click()
+    assert not dialog.process and source_file.read_bytes() == original
+    dialog.set_source(folder)
+    dialog.order.setCurrentIndex(1)
+    dialog.size.setValue(1)
+    optimize(dialog)
+    assert dialog.completed == 2 and not dialog.add.isEnabled() and dialog.open_folder.isEnabled()
+    assert "row_groups=" in dialog.log.toPlainText()
+    optimize(dialog)
+    assert dialog.result_path is None and "already exists" in dialog.log.toPlainText()
+    dialog.output.setText(str(Path(temp) / "cancelled"))
+    optimize(dialog, cancel=True)
+    assert "中止" in dialog.status.text()
+    dialog.close()
+    print("GeoParquet optimization OK")
 plugin.unload()
 print("Qt lifecycle OK")

@@ -4,6 +4,10 @@ Rust 2024 / stable の空間集計基盤。0.9.0 では経緯度付きの点を�
 
 [0.9.0 のAPI・移行方法・性能比較](docs/api.md) ｜ [時空間集計・Voxel](../spec/cube/README.md) ｜ [WASM・Python連携](docs/bindings.md) ｜ [集計結果のファイル・DB保存](docs/outputs.md) ｜ [CSV・GeoJSON・Parquet・GeoParquet入力](docs/inputs.md) ｜ [並列実行・メモリ設定と共通コネクタ](docs/pipeline.md) ｜ [集計の使い方と仕様](docs/aggregation.md) ｜ [100万点の計測](docs/benchmark.md) ｜ [PostGIS・MySQL入力](docs/databases.md)
 
+## GeoParquetを地図表示向けに並べ替える
+
+`amenonu-spatial optimize-geoparquet input.parquet --output output.parquet` で地物をHilbert順に並べ、128行ずつRow Groupを作ります。点・線・面に対応し、フォルダー単位でも処理できます。[オプション・QGISでの使い方・制約](docs/optimize-geoparquet.md)
+
 ## 0.9.0 の名称変更
 
 CLIとPython配布名は `amenonu-spatial`、Pythonのインポート名は `amenonu_spatial`、WASMパッケージは `amenonu-spatial-wasm`。Rustの各クレートは `amenonu-spatial-*` を使う。既存のビルド設定、スクリプト、依存関係では新しい名前を指定する。

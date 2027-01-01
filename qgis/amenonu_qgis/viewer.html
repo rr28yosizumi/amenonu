@@ -67,7 +67,9 @@ html.qt #profile{left:12px}body:has(#profile:not([hidden])) footer{display:none}
 <button id="profileUndo" disabled>1点戻す</button> <button id="profileClear" disabled>クリア</button> <button id="profileCSV" disabled>CSV保存</button></div>
 </section>
 <section id="analysis"><div id="layers"></div>
-<div id="layout"><button id="overlay" aria-pressed="true">重ねる</button><button id="split" aria-pressed="false">縦に分ける</button></div>
+<div id="layout"><button id="overlay" aria-pressed="true">重ねる</button><button id="split" aria-pressed="false">縦に分ける</button>
+</div>
+<label id="gapControl" hidden title="地図の幅に対するレイヤーの間隔">層の間隔<input type="range" id="gap" min="1" max="60" value="28"><output id="gapValue" for="gap">28%</output></label>
 <div id="metric"></div><div id="grid"></div><div id="summary"></div>
 <div id="legend"></div>
 <label>配色<select id="palette"><option value="lagoon">青緑</option><option value="sunset">夕焼け</option><option value="forest">森林</option><option value="violet">紫</option></select></label>
