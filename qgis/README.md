@@ -1,4 +1,4 @@
-# Amenonu for QGIS 0.9.6
+# Amenonu for QGIS 0.9.10
 
 [地形の閲覧とXR向け地図制作の開発計画](ROADMAP.md)
 

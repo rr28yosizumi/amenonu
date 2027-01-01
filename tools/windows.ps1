@@ -136,6 +136,7 @@ try {
             Invoke-Checked cargo.exe build --release --locked
         }
     }
+    & "$root\qgis\windows\build.ps1" -SetupOnly:($Task -eq 'Setup')
     if ($Task -eq 'Setup') { return }
 
     $env:AMENONU_CLI = "$root\spatial\target\release\amenonu-spatial.exe"
