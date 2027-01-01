@@ -1,0 +1,2791 @@
+{
+  "before": [
+    {
+      "size": 2048,
+      "frames": 90,
+      "browser": "159.0.8154.113",
+      "rows": [
+        {
+          "engine": false,
+          "gpuTotalMs": 415.857534,
+          "gpuSamples": 90,
+          "gpuWithUploadSamples": 44,
+          "gpuWithoutUploadSamples": 46,
+          "gpuP50": 4.142541,
+          "gpuP99": 12.045958,
+          "gpuMax": 12.045958,
+          "cpuP95": 0.40000009536743164,
+          "gpuWithUploadP95": 10.389958,
+          "gpuWithoutUploadP95": 4.977749,
+          "gpuP95": 10.193291,
+          "drift": 3.406881887713098e-09,
+          "motion": "pan",
+          "start": {
+            "count": 3629,
+            "bytes": 3438432,
+            "triangles": 47756,
+            "width": 4096,
+            "height": 2048
+          },
+          "finish": {
+            "count": 4923,
+            "bytes": 4571856,
+            "triangles": 63498,
+            "width": 4096,
+            "height": 2048
+          },
+          "minCount": 3629,
+          "different": true,
+          "uploadBytes": 254803968,
+          "frameP95": 16.700000000000273,
+          "frameMax": 16.800000000000182,
+          "settleMs": 286.10000014305115,
+          "settleMax": 16.800000000000182,
+          "queries": [
+            [
+              20450,
+              7.799999952316284
+            ]
+          ],
+          "geometries": 3,
+          "heapBefore": 11115800,
+          "heapBeforeGC": 51783744,
+          "heap": 11606600
+        },
+        {
+          "engine": false,
+          "gpuTotalMs": 779.9851659999998,
+          "gpuSamples": 90,
+          "gpuWithUploadSamples": 88,
+          "gpuWithoutUploadSamples": 2,
+          "gpuP50": 7.744333,
+          "gpuP99": 18.593041,
+          "gpuMax": 18.593041,
+          "cpuP95": 0.40000009536743164,
+          "gpuWithUploadP95": 14.883875,
+          "gpuWithoutUploadP95": 3.855333,
+          "gpuP95": 14.883875,
+          "drift": 4.472000086654816,
+          "motion": "zoom",
+          "start": {
+            "count": 4923,
+            "bytes": 4571856,
+            "triangles": 63498,
+            "width": 4096,
+            "height": 2048
+          },
+          "finish": {
+            "count": 1298,
+            "bytes": 1271736,
+            "triangles": 17663,
+            "width": 4096,
+            "height": 2048
+          },
+          "minCount": 4923,
+          "different": true,
+          "uploadBytes": 504299520,
+          "frameP95": 16.700000000000728,
+          "frameMax": 16.799999999999727,
+          "settleMs": 231.59999990463257,
+          "settleMax": 16.700000000000728,
+          "queries": [
+            [
+              9400,
+              2.700000047683716
+            ]
+          ],
+          "geometries": 3,
+          "heapBefore": 11601056,
+          "heapBeforeGC": 13364600,
+          "heap": 11820536
+        },
+        {
+          "engine": false,
+          "gpuTotalMs": 578.7517920000003,
+          "gpuSamples": 90,
+          "gpuWithUploadSamples": 88,
+          "gpuWithoutUploadSamples": 2,
+          "gpuP50": 6.257333,
+          "gpuP99": 15.713916,
+          "gpuMax": 15.713916,
+          "cpuP95": 0.40000009536743164,
+          "gpuWithUploadP95": 11.155999,
+          "gpuWithoutUploadP95": 5.168791,
+          "gpuP95": 11.155999,
+          "drift": 2.7528389615814604,
+          "motion": "zoomBack",
+          "start": {
+            "count": 1298,
+            "bytes": 1271736,
+            "triangles": 17663,
+            "width": 4096,
+            "height": 2048
+          },
+          "finish": {
+            "count": 4923,
+            "bytes": 4571856,
+            "triangles": 63498,
+            "width": 4096,
+            "height": 2048
+          },
+          "minCount": 1298,
+          "different": true,
+          "uploadBytes": 498991104,
+          "frameP95": 16.700000000000728,
+          "frameMax": 16.800000000000182,
+          "settleMs": 268.7999999523163,
+          "settleMax": 16.700000000000728,
+          "queries": [
+            [
+              20450,
+              4
+            ]
+          ],
+          "geometries": 3,
+          "heapBefore": 11829492,
+          "heapBeforeGC": 54185484,
+          "heap": 11907168
+        },
+        {
+          "engine": false,
+          "gpuTotalMs": 701.8559539999999,
+          "gpuSamples": 90,
+          "gpuWithUploadSamples": 88,
+          "gpuWithoutUploadSamples": 2,
+          "gpuP50": 7.433208,
+          "gpuP99": 20.878333,
+          "gpuMax": 20.878333,
+          "cpuP95": 0.3000001907348633,
+          "gpuWithUploadP95": 13.778083,
+          "gpuWithoutUploadP95": 2.638291,
+          "gpuP95": 13.778083,
+          "drift": 4.388212460071372e-09,
+          "motion": "panBack",
+          "start": {
+            "count": 4923,
+            "bytes": 4571856,
+            "triangles": 63498,
+            "width": 4096,
+            "height": 2048
+          },
+          "finish": {
+            "count": 3629,
+            "bytes": 3438432,
+            "triangles": 47756,
+            "width": 4096,
+            "height": 2048
+          },
+          "minCount": 4923,
+          "different": true,
+          "uploadBytes": 509607936,
+          "frameP95": 16.700000000000728,
+          "frameMax": 16.80000000000109,
+          "settleMs": 301.7000000476837,
+          "settleMax": 16.700000000000728,
+          "queries": [
+            [
+              20450,
+              4.200000047683716
+            ]
+          ],
+          "geometries": 3,
+          "heapBefore": 11906368,
+          "heapBeforeGC": 47100180,
+          "heap": 11996000
+        },
+        {
+          "engine": true,
+          "gpuTotalMs": 207.87170700000004,
+          "gpuSamples": 90,
+          "gpuWithUploadSamples": 30,
+          "gpuWithoutUploadSamples": 60,
+          "gpuP50": 1.893874,
+          "gpuP99": 6.747166,
+          "gpuMax": 6.747166,
+          "cpuP95": 0.40000009536743164,
+          "gpuWithUploadP95": 5.034291,
+          "gpuWithoutUploadP95": 4.728625,
+          "gpuP95": 4.814875,
+          "drift": 3.406881887713098e-09,
+          "motion": "pan",
+          "start": {
+            "count": 3629,
+            "bytes": 3438432,
+            "triangles": 47756,
+            "width": 4096,
+            "height": 2048
+          },
+          "finish": {
+            "count": 4923,
+            "bytes": 4571856,
+            "triangles": 63498,
+            "width": 4096,
+            "height": 2048
+          },
+          "minCount": 3629,
+          "different": true,
+          "uploadBytes": 180486144,
+          "frameP95": 16.799999999999727,
+          "frameMax": 16.800000000000182,
+          "settleMs": 287.89999985694885,
+          "settleMax": 16.799999999999727,
+          "queries": [
+            [
+              20450,
+              4.599999904632568
+            ]
+          ],
+          "geometries": 3,
+          "heapBefore": 11272584,
+          "heapBeforeGC": 50838736,
+          "heap": 11797852
+        },
+        {
+          "engine": true,
+          "gpuTotalMs": 357.3489969999998,
+          "gpuSamples": 90,
+          "gpuWithUploadSamples": 88,
+          "gpuWithoutUploadSamples": 2,
+          "gpuP50": 3.788708,
+          "gpuP99": 7.438166,
+          "gpuMax": 7.438166,
+          "cpuP95": 0.3000001907348633,
+          "gpuWithUploadP95": 6.451333,
+          "gpuWithoutUploadP95": 3.442583,
+          "gpuP95": 6.451333,
+          "drift": 4.472000086654816,
+          "motion": "zoom",
+          "start": {
+            "count": 4923,
+            "bytes": 4571856,
+            "triangles": 63498,
+            "width": 4096,
+            "height": 2048
+          },
+          "finish": {
+            "count": 1298,
+            "bytes": 1271736,
+            "triangles": 17663,
+            "width": 4096,
+            "height": 2048
+          },
+          "minCount": 4923,
+          "different": true,
+          "uploadBytes": 509607936,
+          "frameP95": 16.800000000000182,
+          "frameMax": 16.800000000000182,
+          "settleMs": 250.20000004768372,
+          "settleMax": 16.800000000000182,
+          "queries": [
+            [
+              9400,
+              1.8999998569488525
+            ]
+          ],
+          "geometries": 3,
+          "heapBefore": 11792992,
+          "heapBeforeGC": 12243344,
+          "heap": 12025828
+        },
+        {
+          "engine": true,
+          "gpuTotalMs": 355.138747,
+          "gpuSamples": 90,
+          "gpuWithUploadSamples": 88,
+          "gpuWithoutUploadSamples": 2,
+          "gpuP50": 3.751791,
+          "gpuP99": 8.117416,
+          "gpuMax": 8.117416,
+          "cpuP95": 0.39999985694885254,
+          "gpuWithUploadP95": 5.60825,
+          "gpuWithoutUploadP95": 1.655833,
+          "gpuP95": 5.60825,
+          "drift": 2.7528389615814604,
+          "motion": "zoomBack",
+          "start": {
+            "count": 1298,
+            "bytes": 1271736,
+            "triangles": 17663,
+            "width": 4096,
+            "height": 2048
+          },
+          "finish": {
+            "count": 4923,
+            "bytes": 4571856,
+            "triangles": 63498,
+            "width": 4096,
+            "height": 2048
+          },
+          "minCount": 1298,
+          "different": true,
+          "uploadBytes": 483065856,
+          "frameP95": 16.800000000000182,
+          "frameMax": 16.800000000000182,
+          "settleMs": 216.70000004768372,
+          "settleMax": 16.800000000000182,
+          "queries": [
+            [
+              20450,
+              5.1000001430511475
+            ]
+          ],
+          "geometries": 3,
+          "heapBefore": 12033716,
+          "heapBeforeGC": 46049044,
+          "heap": 12110720
+        },
+        {
+          "engine": true,
+          "gpuTotalMs": 210.28799600000008,
+          "gpuSamples": 90,
+          "gpuWithUploadSamples": 30,
+          "gpuWithoutUploadSamples": 60,
+          "gpuP50": 1.948458,
+          "gpuP99": 6.645916,
+          "gpuMax": 6.645916,
+          "cpuP95": 0.39999985694885254,
+          "gpuWithUploadP95": 4.592499,
+          "gpuWithoutUploadP95": 4.579708,
+          "gpuP95": 4.592499,
+          "drift": 4.3882266709260875e-09,
+          "motion": "panBack",
+          "start": {
+            "count": 4923,
+            "bytes": 4571856,
+            "triangles": 63498,
+            "width": 4096,
+            "height": 2048
+          },
+          "finish": {
+            "count": 3629,
+            "bytes": 3438432,
+            "triangles": 47756,
+            "width": 4096,
+            "height": 2048
+          },
+          "minCount": 4923,
+          "different": true,
+          "uploadBytes": 191102976,
+          "frameP95": 16.799999999999272,
+          "frameMax": 16.80000000000109,
+          "settleMs": 317.09999990463257,
+          "settleMax": 16.700000000000728,
+          "queries": [
+            [
+              20450,
+              9.200000047683716
+            ]
+          ],
+          "geometries": 3,
+          "heapBefore": 12110160,
+          "heapBeforeGC": 54223412,
+          "heap": 12206280
+        }
+      ]
+    },
+    {
+      "size": 2048,
+      "frames": 90,
+      "browser": "159.0.8154.113",
+      "rows": [
+        {
+          "engine": true,
+          "gpuTotalMs": 171.97553799999994,
+          "gpuSamples": 90,
+          "gpuWithUploadSamples": 30,
+          "gpuWithoutUploadSamples": 60,
+          "gpuP50": 1.632333,
+          "gpuP99": 5.540125,
+          "gpuMax": 5.540125,
+          "cpuP95": 0.5,
+          "gpuWithUploadP95": 5.138999,
+          "gpuWithoutUploadP95": 3.570166,
+          "gpuP95": 4.145749,
+          "drift": 3.406881887713098e-09,
+          "motion": "pan",
+          "start": {
+            "count": 3629,
+            "bytes": 3438432,
+            "triangles": 47756,
+            "width": 4096,
+            "height": 2048
+          },
+          "finish": {
+            "count": 4923,
+            "bytes": 4571856,
+            "triangles": 63498,
+            "width": 4096,
+            "height": 2048
+          },
+          "minCount": 3629,
+          "different": true,
+          "uploadBytes": 191102976,
+          "frameP95": 16.799999999999727,
+          "frameMax": 16.800000000000182,
+          "settleMs": 286,
+          "settleMax": 16.800000000000182,
+          "queries": [
+            [
+              20450,
+              4.5
+            ]
+          ],
+          "geometries": 3,
+          "heapBefore": 11276560,
+          "heapBeforeGC": 54629140,
+          "heap": 11796080
+        },
+        {
+          "engine": true,
+          "gpuTotalMs": 353.1980870000001,
+          "gpuSamples": 90,
+          "gpuWithUploadSamples": 88,
+          "gpuWithoutUploadSamples": 2,
+          "gpuP50": 3.755874,
+          "gpuP99": 8.356166,
+          "gpuMax": 8.356166,
+          "cpuP95": 0.5999999046325684,
+          "gpuWithUploadP95": 6.269499,
+          "gpuWithoutUploadP95": 2.394583,
+          "gpuP95": 6.269499,
+          "drift": 4.472000086654816,
+          "motion": "zoom",
+          "start": {
+            "count": 4923,
+            "bytes": 4571856,
+            "triangles": 63498,
+            "width": 4096,
+            "height": 2048
+          },
+          "finish": {
+            "count": 1298,
+            "bytes": 1271736,
+            "triangles": 17663,
+            "width": 4096,
+            "height": 2048
+          },
+          "minCount": 4923,
+          "different": true,
+          "uploadBytes": 504299520,
+          "frameP95": 16.799999999999727,
+          "frameMax": 16.800000000000182,
+          "settleMs": 267.7999999523163,
+          "settleMax": 16.700000000000728,
+          "queries": [
+            [
+              9400,
+              5.700000047683716
+            ]
+          ],
+          "geometries": 3,
+          "heapBefore": 11798440,
+          "heapBeforeGC": 25338992,
+          "heap": 12044548
+        },
+        {
+          "engine": true,
+          "gpuTotalMs": 481.2657039999998,
+          "gpuSamples": 90,
+          "gpuWithUploadSamples": 88,
+          "gpuWithoutUploadSamples": 2,
+          "gpuP50": 4.830041,
+          "gpuP99": 10.973291,
+          "gpuMax": 10.973291,
+          "cpuP95": 0.5,
+          "gpuWithUploadP95": 8.901749,
+          "gpuWithoutUploadP95": 1.906166,
+          "gpuP95": 8.901749,
+          "drift": 2.7528389615814604,
+          "motion": "zoomBack",
+          "start": {
+            "count": 1298,
+            "bytes": 1271736,
+            "triangles": 17663,
+            "width": 4096,
+            "height": 2048
+          },
+          "finish": {
+            "count": 4923,
+            "bytes": 4571856,
+            "triangles": 63498,
+            "width": 4096,
+            "height": 2048
+          },
+          "minCount": 1298,
+          "different": true,
+          "uploadBytes": 493682688,
+          "frameP95": 16.700000000000728,
+          "frameMax": 16.800000000000182,
+          "settleMs": 284.2000000476837,
+          "settleMax": 16.800000000000182,
+          "queries": [
+            [
+              20450,
+              7.200000047683716
+            ]
+          ],
+          "geometries": 3,
+          "heapBefore": 12037068,
+          "heapBeforeGC": 53115804,
+          "heap": 12125088
+        },
+        {
+          "engine": true,
+          "gpuTotalMs": 202.344954,
+          "gpuSamples": 90,
+          "gpuWithUploadSamples": 30,
+          "gpuWithoutUploadSamples": 60,
+          "gpuP50": 1.946375,
+          "gpuP99": 6.636041,
+          "gpuMax": 6.636041,
+          "cpuP95": 0.5,
+          "gpuWithUploadP95": 5.071333,
+          "gpuWithoutUploadP95": 3.313124,
+          "gpuP95": 4.184499,
+          "drift": 4.3882266709260875e-09,
+          "motion": "panBack",
+          "start": {
+            "count": 4923,
+            "bytes": 4571856,
+            "triangles": 63498,
+            "width": 4096,
+            "height": 2048
+          },
+          "finish": {
+            "count": 3629,
+            "bytes": 3438432,
+            "triangles": 47756,
+            "width": 4096,
+            "height": 2048
+          },
+          "minCount": 4923,
+          "different": true,
+          "uploadBytes": 180486144,
+          "frameP95": 16.700000000000728,
+          "frameMax": 16.80000000000109,
+          "settleMs": 283.2999999523163,
+          "settleMax": 16.700000000000728,
+          "queries": [
+            [
+              20450,
+              10.799999952316284
+            ]
+          ],
+          "geometries": 3,
+          "heapBefore": 12124696,
+          "heapBeforeGC": 56468108,
+          "heap": 12220932
+        },
+        {
+          "engine": false,
+          "gpuTotalMs": 313.15012300000006,
+          "gpuSamples": 90,
+          "gpuWithUploadSamples": 44,
+          "gpuWithoutUploadSamples": 46,
+          "gpuP50": 3.226833,
+          "gpuP99": 11.143625,
+          "gpuMax": 11.143625,
+          "cpuP95": 0.40000009536743164,
+          "gpuWithUploadP95": 7.414166,
+          "gpuWithoutUploadP95": 3.644249,
+          "gpuP95": 6.459791,
+          "drift": 3.406881887713098e-09,
+          "motion": "pan",
+          "start": {
+            "count": 3629,
+            "bytes": 3438432,
+            "triangles": 47756,
+            "width": 4096,
+            "height": 2048
+          },
+          "finish": {
+            "count": 4923,
+            "bytes": 4571856,
+            "triangles": 63498,
+            "width": 4096,
+            "height": 2048
+          },
+          "minCount": 3629,
+          "different": true,
+          "uploadBytes": 270729216,
+          "frameP95": 16.700000000000273,
+          "frameMax": 16.800000000000182,
+          "settleMs": 351.40000009536743,
+          "settleMax": 16.800000000000182,
+          "queries": [
+            [
+              20450,
+              10.199999809265137
+            ]
+          ],
+          "geometries": 3,
+          "heapBefore": 11065136,
+          "heapBeforeGC": 50007888,
+          "heap": 11567688
+        },
+        {
+          "engine": false,
+          "gpuTotalMs": 340.024781,
+          "gpuSamples": 90,
+          "gpuWithUploadSamples": 88,
+          "gpuWithoutUploadSamples": 2,
+          "gpuP50": 3.647708,
+          "gpuP99": 6.486333,
+          "gpuMax": 6.486333,
+          "cpuP95": 0.40000009536743164,
+          "gpuWithUploadP95": 5.274749,
+          "gpuWithoutUploadP95": 1.321749,
+          "gpuP95": 5.274749,
+          "drift": 4.472000086654816,
+          "motion": "zoom",
+          "start": {
+            "count": 4923,
+            "bytes": 4571856,
+            "triangles": 63498,
+            "width": 4096,
+            "height": 2048
+          },
+          "finish": {
+            "count": 1298,
+            "bytes": 1271736,
+            "triangles": 17663,
+            "width": 4096,
+            "height": 2048
+          },
+          "minCount": 4923,
+          "different": true,
+          "uploadBytes": 504299520,
+          "frameP95": 16.700000000000728,
+          "frameMax": 16.800000000000182,
+          "settleMs": 284.7999999523163,
+          "settleMax": 16.800000000000182,
+          "queries": [
+            [
+              9400,
+              6.900000095367432
+            ]
+          ],
+          "geometries": 3,
+          "heapBefore": 11562144,
+          "heapBeforeGC": 22186180,
+          "heap": 11814600
+        },
+        {
+          "engine": false,
+          "gpuTotalMs": 307.1729940000001,
+          "gpuSamples": 90,
+          "gpuWithUploadSamples": 88,
+          "gpuWithoutUploadSamples": 2,
+          "gpuP50": 3.338416,
+          "gpuP99": 8.853416,
+          "gpuMax": 8.853416,
+          "cpuP95": 0.40000009536743164,
+          "gpuWithUploadP95": 4.717374,
+          "gpuWithoutUploadP95": 3.764541,
+          "gpuP95": 4.717374,
+          "drift": 2.7528389615814604,
+          "motion": "zoomBack",
+          "start": {
+            "count": 1298,
+            "bytes": 1271736,
+            "triangles": 17663,
+            "width": 4096,
+            "height": 2048
+          },
+          "finish": {
+            "count": 4923,
+            "bytes": 4571856,
+            "triangles": 63498,
+            "width": 4096,
+            "height": 2048
+          },
+          "minCount": 1298,
+          "different": true,
+          "uploadBytes": 488374272,
+          "frameP95": 16.800000000000182,
+          "frameMax": 16.800000000000182,
+          "settleMs": 285.2000000476837,
+          "settleMax": 16.700000000000728,
+          "queries": [
+            [
+              20450,
+              10.600000143051147
+            ]
+          ],
+          "geometries": 3,
+          "heapBefore": 11815040,
+          "heapBeforeGC": 47197124,
+          "heap": 11896216
+        },
+        {
+          "engine": false,
+          "gpuTotalMs": 344.98104200000006,
+          "gpuSamples": 90,
+          "gpuWithUploadSamples": 88,
+          "gpuWithoutUploadSamples": 2,
+          "gpuP50": 3.706875,
+          "gpuP99": 6.105083,
+          "gpuMax": 6.105083,
+          "cpuP95": 0.40000009536743164,
+          "gpuWithUploadP95": 5.519625,
+          "gpuWithoutUploadP95": 2.690083,
+          "gpuP95": 5.519625,
+          "drift": 4.388212460071372e-09,
+          "motion": "panBack",
+          "start": {
+            "count": 4923,
+            "bytes": 4571856,
+            "triangles": 63498,
+            "width": 4096,
+            "height": 2048
+          },
+          "finish": {
+            "count": 3629,
+            "bytes": 3438432,
+            "triangles": 47756,
+            "width": 4096,
+            "height": 2048
+          },
+          "minCount": 4923,
+          "different": true,
+          "uploadBytes": 498991104,
+          "frameP95": 16.799999999999272,
+          "frameMax": 16.80000000000109,
+          "settleMs": 266.5,
+          "settleMax": 16.799999999999272,
+          "queries": [
+            [
+              20450,
+              9.199999809265137
+            ]
+          ],
+          "geometries": 3,
+          "heapBefore": 11895600,
+          "heapBeforeGC": 51668868,
+          "heap": 11983756
+        }
+      ]
+    }
+  ],
+  "after": [
+    {
+      "size": 2048,
+      "frames": 90,
+      "browser": "159.0.8154.113",
+      "rows": [
+        {
+          "engine": false,
+          "gpuTotalMs": 180.06170200000008,
+          "gpuSamples": 90,
+          "gpuWithUploadSamples": 22,
+          "gpuWithoutUploadSamples": 68,
+          "gpuP50": 1.6865,
+          "gpuP99": 4.472041,
+          "gpuMax": 4.472041,
+          "cpuP95": 0.40000009536743164,
+          "gpuWithUploadP95": 3.682958,
+          "gpuWithoutUploadP95": 3.907666,
+          "gpuP95": 3.907666,
+          "drift": 3.406881887713098e-09,
+          "motion": "pan",
+          "start": {
+            "count": 3629,
+            "bytes": 1948122,
+            "triangles": 47756,
+            "width": 4096,
+            "height": 2048
+          },
+          "finish": {
+            "count": 4923,
+            "bytes": 2595276,
+            "triangles": 63498,
+            "width": 4096,
+            "height": 2048
+          },
+          "minCount": 3629,
+          "different": true,
+          "uploadBytes": 132710400,
+          "frameP95": 16.799999999999727,
+          "frameMax": 16.800000000000182,
+          "settleMs": 183.59999990463257,
+          "settleMax": 16.700000000000273,
+          "queries": [
+            [
+              20450,
+              5.1000001430511475
+            ]
+          ],
+          "geometries": 3,
+          "heapBefore": 11139868,
+          "heapBeforeGC": 41795076,
+          "heap": 11620132
+        },
+        {
+          "engine": false,
+          "gpuTotalMs": 198.119168,
+          "gpuSamples": 90,
+          "gpuWithUploadSamples": 22,
+          "gpuWithoutUploadSamples": 68,
+          "gpuP50": 1.895749,
+          "gpuP99": 6.433833,
+          "gpuMax": 6.433833,
+          "cpuP95": 0.40000009536743164,
+          "gpuWithUploadP95": 4.476833,
+          "gpuWithoutUploadP95": 3.625916,
+          "gpuP95": 3.928208,
+          "drift": 4.41514202975668e-09,
+          "motion": "zoom",
+          "start": {
+            "count": 4923,
+            "bytes": 2595276,
+            "triangles": 63498,
+            "width": 4096,
+            "height": 2048
+          },
+          "finish": {
+            "count": 1298,
+            "bytes": 612453,
+            "triangles": 17663,
+            "width": 4096,
+            "height": 2048
+          },
+          "minCount": 4923,
+          "different": true,
+          "uploadBytes": 138018816,
+          "frameP95": 16.700000000000273,
+          "frameMax": 16.800000000000182,
+          "settleMs": 166.39999985694885,
+          "settleMax": 16.699999999999818,
+          "queries": [
+            [
+              9400,
+              4.800000190734863
+            ]
+          ],
+          "geometries": 3,
+          "heapBefore": 11626724,
+          "heapBeforeGC": 26758248,
+          "heap": 11831368
+        },
+        {
+          "engine": false,
+          "gpuTotalMs": 204.93199699999997,
+          "gpuSamples": 90,
+          "gpuWithUploadSamples": 22,
+          "gpuWithoutUploadSamples": 68,
+          "gpuP50": 1.93975,
+          "gpuP99": 4.554041,
+          "gpuMax": 4.554041,
+          "cpuP95": 0.40000009536743164,
+          "gpuWithUploadP95": 4.357708,
+          "gpuWithoutUploadP95": 3.891708,
+          "gpuP95": 4.05325,
+          "drift": 4.41514202975668e-09,
+          "motion": "zoomBack",
+          "start": {
+            "count": 1298,
+            "bytes": 612453,
+            "triangles": 17663,
+            "width": 4096,
+            "height": 2048
+          },
+          "finish": {
+            "count": 4923,
+            "bytes": 2595276,
+            "triangles": 63498,
+            "width": 4096,
+            "height": 2048
+          },
+          "minCount": 1298,
+          "different": true,
+          "uploadBytes": 132710400,
+          "frameP95": 16.700000000000728,
+          "frameMax": 16.800000000000182,
+          "settleMs": 216.89999985694885,
+          "settleMax": 16.700000000000728,
+          "queries": [
+            [
+              20450,
+              9.600000143051147
+            ]
+          ],
+          "geometries": 3,
+          "heapBefore": 11847088,
+          "heapBeforeGC": 41024972,
+          "heap": 11930284
+        },
+        {
+          "engine": false,
+          "gpuTotalMs": 211.79349299999998,
+          "gpuSamples": 90,
+          "gpuWithUploadSamples": 22,
+          "gpuWithoutUploadSamples": 68,
+          "gpuP50": 1.969249,
+          "gpuP99": 14.286166,
+          "gpuMax": 14.286166,
+          "cpuP95": 0.40000009536743164,
+          "gpuWithUploadP95": 6.315833,
+          "gpuWithoutUploadP95": 3.93875,
+          "gpuP95": 4.0565,
+          "drift": 4.388212460071372e-09,
+          "motion": "panBack",
+          "start": {
+            "count": 4923,
+            "bytes": 2595276,
+            "triangles": 63498,
+            "width": 4096,
+            "height": 2048
+          },
+          "finish": {
+            "count": 3629,
+            "bytes": 1948122,
+            "triangles": 47756,
+            "width": 4096,
+            "height": 2048
+          },
+          "minCount": 4923,
+          "different": true,
+          "uploadBytes": 148635648,
+          "frameP95": 16.700000000000728,
+          "frameMax": 16.800000000000182,
+          "settleMs": 232.5,
+          "settleMax": 16.700000000000728,
+          "queries": [
+            [
+              20450,
+              9.099999904632568
+            ],
+            [
+              20450,
+              5.200000047683716
+            ]
+          ],
+          "geometries": 3,
+          "heapBefore": 11926644,
+          "heapBeforeGC": 36170360,
+          "heap": 12019100
+        },
+        {
+          "engine": true,
+          "gpuTotalMs": 212.61987500000004,
+          "gpuSamples": 90,
+          "gpuWithUploadSamples": 22,
+          "gpuWithoutUploadSamples": 68,
+          "gpuP50": 2.068208,
+          "gpuP99": 19.920208,
+          "gpuMax": 19.920208,
+          "cpuP95": 0.5,
+          "gpuWithUploadP95": 4.560249,
+          "gpuWithoutUploadP95": 3.662958,
+          "gpuP95": 3.804458,
+          "drift": 3.406881887713098e-09,
+          "motion": "pan",
+          "start": {
+            "count": 3629,
+            "bytes": 1948122,
+            "triangles": 47756,
+            "width": 4096,
+            "height": 2048
+          },
+          "finish": {
+            "count": 4923,
+            "bytes": 2595276,
+            "triangles": 63498,
+            "width": 4096,
+            "height": 2048
+          },
+          "minCount": 3629,
+          "different": true,
+          "uploadBytes": 143327232,
+          "frameP95": 16.700000000000273,
+          "frameMax": 16.799999999999955,
+          "settleMs": 199.79999995231628,
+          "settleMax": 16.700000000000273,
+          "queries": [
+            [
+              20450,
+              7.200000047683716
+            ]
+          ],
+          "geometries": 3,
+          "heapBefore": 11306380,
+          "heapBeforeGC": 36588152,
+          "heap": 11822488
+        },
+        {
+          "engine": true,
+          "gpuTotalMs": 208.910831,
+          "gpuSamples": 90,
+          "gpuWithUploadSamples": 22,
+          "gpuWithoutUploadSamples": 68,
+          "gpuP50": 2.010916,
+          "gpuP99": 8.36425,
+          "gpuMax": 8.36425,
+          "cpuP95": 0.40000009536743164,
+          "gpuWithUploadP95": 4.229708,
+          "gpuWithoutUploadP95": 4.214124,
+          "gpuP95": 4.229708,
+          "drift": 4.41514202975668e-09,
+          "motion": "zoom",
+          "start": {
+            "count": 4923,
+            "bytes": 2595276,
+            "triangles": 63498,
+            "width": 4096,
+            "height": 2048
+          },
+          "finish": {
+            "count": 1298,
+            "bytes": 612453,
+            "triangles": 17663,
+            "width": 4096,
+            "height": 2048
+          },
+          "minCount": 4923,
+          "different": true,
+          "uploadBytes": 138018816,
+          "frameP95": 16.799999999999272,
+          "frameMax": 16.799999999999727,
+          "settleMs": 184,
+          "settleMax": 16.700000000000728,
+          "queries": [
+            [
+              9400,
+              4.599999904632568
+            ]
+          ],
+          "geometries": 3,
+          "heapBefore": 11825188,
+          "heapBeforeGC": 13139440,
+          "heap": 12153632
+        },
+        {
+          "engine": true,
+          "gpuTotalMs": 198.50357499999998,
+          "gpuSamples": 90,
+          "gpuWithUploadSamples": 22,
+          "gpuWithoutUploadSamples": 68,
+          "gpuP50": 1.917249,
+          "gpuP99": 9.026124,
+          "gpuMax": 9.026124,
+          "cpuP95": 0.40000009536743164,
+          "gpuWithUploadP95": 3.700916,
+          "gpuWithoutUploadP95": 4.447666,
+          "gpuP95": 4.447666,
+          "drift": 4.41514202975668e-09,
+          "motion": "zoomBack",
+          "start": {
+            "count": 1298,
+            "bytes": 612453,
+            "triangles": 17663,
+            "width": 4096,
+            "height": 2048
+          },
+          "finish": {
+            "count": 4923,
+            "bytes": 2595276,
+            "triangles": 63498,
+            "width": 4096,
+            "height": 2048
+          },
+          "minCount": 1298,
+          "different": true,
+          "uploadBytes": 138018816,
+          "frameP95": 16.800000000000182,
+          "frameMax": 16.800000000000182,
+          "settleMs": 234.79999995231628,
+          "settleMax": 16.800000000000182,
+          "queries": [
+            [
+              20450,
+              10.899999856948853
+            ]
+          ],
+          "geometries": 3,
+          "heapBefore": 12064664,
+          "heapBeforeGC": 41091016,
+          "heap": 12135956
+        },
+        {
+          "engine": true,
+          "gpuTotalMs": 238.143119,
+          "gpuSamples": 90,
+          "gpuWithUploadSamples": 22,
+          "gpuWithoutUploadSamples": 68,
+          "gpuP50": 2.384166,
+          "gpuP99": 7.523125,
+          "gpuMax": 7.523125,
+          "cpuP95": 0.40000009536743164,
+          "gpuWithUploadP95": 5.159208,
+          "gpuWithoutUploadP95": 4.838124,
+          "gpuP95": 5.029125,
+          "drift": 4.388212460071372e-09,
+          "motion": "panBack",
+          "start": {
+            "count": 4923,
+            "bytes": 2595276,
+            "triangles": 63498,
+            "width": 4096,
+            "height": 2048
+          },
+          "finish": {
+            "count": 3629,
+            "bytes": 1948122,
+            "triangles": 47756,
+            "width": 4096,
+            "height": 2048
+          },
+          "minCount": 4923,
+          "different": true,
+          "uploadBytes": 159252480,
+          "frameP95": 16.799999999999272,
+          "frameMax": 16.800000000000182,
+          "settleMs": 233.20000004768372,
+          "settleMax": 16.80000000000109,
+          "queries": [
+            [
+              20450,
+              9.5
+            ],
+            [
+              20450,
+              4.5
+            ]
+          ],
+          "geometries": 3,
+          "heapBefore": 12247748,
+          "heapBeforeGC": 38284348,
+          "heap": 12243860
+        }
+      ]
+    },
+    {
+      "size": 2048,
+      "frames": 90,
+      "browser": "159.0.8154.113",
+      "rows": [
+        {
+          "engine": true,
+          "gpuTotalMs": 302.671789,
+          "gpuSamples": 90,
+          "gpuWithUploadSamples": 22,
+          "gpuWithoutUploadSamples": 68,
+          "gpuP50": 2.841125,
+          "gpuP99": 9.25725,
+          "gpuMax": 9.25725,
+          "cpuP95": 0.5,
+          "gpuWithUploadP95": 5.884,
+          "gpuWithoutUploadP95": 7.091916,
+          "gpuP95": 6.727833,
+          "drift": 3.406881887713098e-09,
+          "motion": "pan",
+          "start": {
+            "count": 3629,
+            "bytes": 1948122,
+            "triangles": 47756,
+            "width": 4096,
+            "height": 2048
+          },
+          "finish": {
+            "count": 4923,
+            "bytes": 2595276,
+            "triangles": 63498,
+            "width": 4096,
+            "height": 2048
+          },
+          "minCount": 3629,
+          "different": true,
+          "uploadBytes": 143327232,
+          "frameP95": 16.700000000000273,
+          "frameMax": 16.799999999999727,
+          "settleMs": 217.80000019073486,
+          "settleMax": 16.700000000000273,
+          "queries": [
+            [
+              20450,
+              10.300000190734863
+            ]
+          ],
+          "geometries": 3,
+          "heapBefore": 11399600,
+          "heapBeforeGC": 38358184,
+          "heap": 11916680
+        },
+        {
+          "engine": true,
+          "gpuTotalMs": 219.71324299999995,
+          "gpuSamples": 90,
+          "gpuWithUploadSamples": 22,
+          "gpuWithoutUploadSamples": 68,
+          "gpuP50": 1.995791,
+          "gpuP99": 9.059958,
+          "gpuMax": 9.059958,
+          "cpuP95": 0.6000001430511475,
+          "gpuWithUploadP95": 3.689666,
+          "gpuWithoutUploadP95": 5.052499,
+          "gpuP95": 5.052499,
+          "drift": 4.41514202975668e-09,
+          "motion": "zoom",
+          "start": {
+            "count": 4923,
+            "bytes": 2595276,
+            "triangles": 63498,
+            "width": 4096,
+            "height": 2048
+          },
+          "finish": {
+            "count": 1298,
+            "bytes": 612453,
+            "triangles": 17663,
+            "width": 4096,
+            "height": 2048
+          },
+          "minCount": 4923,
+          "different": true,
+          "uploadBytes": 138018816,
+          "frameP95": 16.700000000000728,
+          "frameMax": 16.800000000000182,
+          "settleMs": 148.20000004768372,
+          "settleMax": 16.800000000000182,
+          "queries": [
+            [
+              9400,
+              5
+            ]
+          ],
+          "geometries": 3,
+          "heapBefore": 11907140,
+          "heapBeforeGC": 27292152,
+          "heap": 12138432
+        },
+        {
+          "engine": true,
+          "gpuTotalMs": 249.325368,
+          "gpuSamples": 90,
+          "gpuWithUploadSamples": 22,
+          "gpuWithoutUploadSamples": 68,
+          "gpuP50": 2.061125,
+          "gpuP99": 8.316125,
+          "gpuMax": 8.316125,
+          "cpuP95": 0.5,
+          "gpuWithUploadP95": 4.223166,
+          "gpuWithoutUploadP95": 7.344041,
+          "gpuP95": 6.736791,
+          "drift": 4.41514202975668e-09,
+          "motion": "zoomBack",
+          "start": {
+            "count": 1298,
+            "bytes": 612453,
+            "triangles": 17663,
+            "width": 4096,
+            "height": 2048
+          },
+          "finish": {
+            "count": 4923,
+            "bytes": 2595276,
+            "triangles": 63498,
+            "width": 4096,
+            "height": 2048
+          },
+          "minCount": 1298,
+          "different": true,
+          "uploadBytes": 132710400,
+          "frameP95": 16.700000000000728,
+          "frameMax": 16.800000000000182,
+          "settleMs": 215.90000009536743,
+          "settleMax": 16.800000000000182,
+          "queries": [
+            [
+              20450,
+              7.6000001430511475
+            ]
+          ],
+          "geometries": 3,
+          "heapBefore": 12146668,
+          "heapBeforeGC": 40113932,
+          "heap": 12231864
+        },
+        {
+          "engine": true,
+          "gpuTotalMs": 250.39570399999997,
+          "gpuSamples": 90,
+          "gpuWithUploadSamples": 22,
+          "gpuWithoutUploadSamples": 68,
+          "gpuP50": 2.341499,
+          "gpuP99": 8.811249,
+          "gpuMax": 8.811249,
+          "cpuP95": 0.5,
+          "gpuWithUploadP95": 4.487208,
+          "gpuWithoutUploadP95": 5.903416,
+          "gpuP95": 5.903416,
+          "drift": 4.388212460071372e-09,
+          "motion": "panBack",
+          "start": {
+            "count": 4923,
+            "bytes": 2595276,
+            "triangles": 63498,
+            "width": 4096,
+            "height": 2048
+          },
+          "finish": {
+            "count": 3629,
+            "bytes": 1948122,
+            "triangles": 47756,
+            "width": 4096,
+            "height": 2048
+          },
+          "minCount": 4923,
+          "different": true,
+          "uploadBytes": 148635648,
+          "frameP95": 16.799999999999272,
+          "frameMax": 16.80000000000109,
+          "settleMs": 232.5,
+          "settleMax": 16.80000000000109,
+          "queries": [
+            [
+              20450,
+              10.899999856948853
+            ],
+            [
+              20450,
+              5.8999998569488525
+            ]
+          ],
+          "geometries": 3,
+          "heapBefore": 12225432,
+          "heapBeforeGC": 38144776,
+          "heap": 12336964
+        },
+        {
+          "engine": false,
+          "gpuTotalMs": 196.11591799999997,
+          "gpuSamples": 90,
+          "gpuWithUploadSamples": 23,
+          "gpuWithoutUploadSamples": 67,
+          "gpuP50": 1.923458,
+          "gpuP99": 5.672958,
+          "gpuMax": 5.672958,
+          "cpuP95": 0.5,
+          "gpuWithUploadP95": 5.480208,
+          "gpuWithoutUploadP95": 3.458291,
+          "gpuP95": 4.331041,
+          "drift": 3.406881887713098e-09,
+          "motion": "pan",
+          "start": {
+            "count": 3629,
+            "bytes": 1948122,
+            "triangles": 47756,
+            "width": 4096,
+            "height": 2048
+          },
+          "finish": {
+            "count": 4923,
+            "bytes": 2595276,
+            "triangles": 63498,
+            "width": 4096,
+            "height": 2048
+          },
+          "minCount": 3629,
+          "different": true,
+          "uploadBytes": 91238400,
+          "frameP95": 16.700000000000273,
+          "frameMax": 16.799999999999955,
+          "settleMs": 240.5,
+          "settleMax": 16.799999999999727,
+          "queries": [
+            [
+              20450,
+              8.299999952316284
+            ],
+            [
+              20450,
+              4.400000095367432
+            ]
+          ],
+          "geometries": 3,
+          "heapBefore": 11102324,
+          "heapBeforeGC": 42506928,
+          "heap": 11600300
+        },
+        {
+          "engine": false,
+          "gpuTotalMs": 219.67520400000004,
+          "gpuSamples": 90,
+          "gpuWithUploadSamples": 22,
+          "gpuWithoutUploadSamples": 68,
+          "gpuP50": 2.147708,
+          "gpuP99": 5.137541,
+          "gpuMax": 5.137541,
+          "cpuP95": 0.40000009536743164,
+          "gpuWithUploadP95": 4.616041,
+          "gpuWithoutUploadP95": 3.661125,
+          "gpuP95": 4.435291,
+          "drift": 4.41514202975668e-09,
+          "motion": "zoom",
+          "start": {
+            "count": 4923,
+            "bytes": 2595276,
+            "triangles": 63498,
+            "width": 4096,
+            "height": 2048
+          },
+          "finish": {
+            "count": 1298,
+            "bytes": 612453,
+            "triangles": 17663,
+            "width": 4096,
+            "height": 2048
+          },
+          "minCount": 4923,
+          "different": true,
+          "uploadBytes": 164560896,
+          "frameP95": 16.700000000000728,
+          "frameMax": 16.800000000000182,
+          "settleMs": 166,
+          "settleMax": 16.700000000000728,
+          "queries": [
+            [
+              9400,
+              5
+            ]
+          ],
+          "geometries": 3,
+          "heapBefore": 11633124,
+          "heapBeforeGC": 24665840,
+          "heap": 11841848
+        },
+        {
+          "engine": false,
+          "gpuTotalMs": 181.5247839999999,
+          "gpuSamples": 90,
+          "gpuWithUploadSamples": 22,
+          "gpuWithoutUploadSamples": 68,
+          "gpuP50": 1.754375,
+          "gpuP99": 4.388,
+          "gpuMax": 4.388,
+          "cpuP95": 0.40000009536743164,
+          "gpuWithUploadP95": 4.153208,
+          "gpuWithoutUploadP95": 3.161624,
+          "gpuP95": 3.588624,
+          "drift": 4.41514202975668e-09,
+          "motion": "zoomBack",
+          "start": {
+            "count": 1298,
+            "bytes": 612453,
+            "triangles": 17663,
+            "width": 4096,
+            "height": 2048
+          },
+          "finish": {
+            "count": 4923,
+            "bytes": 2595276,
+            "triangles": 63498,
+            "width": 4096,
+            "height": 2048
+          },
+          "minCount": 1298,
+          "different": true,
+          "uploadBytes": 132710400,
+          "frameP95": 16.700000000000728,
+          "frameMax": 16.800000000000182,
+          "settleMs": 198.80000019073486,
+          "settleMax": 16.699999999999818,
+          "queries": [
+            [
+              20450,
+              8.300000190734863
+            ]
+          ],
+          "geometries": 3,
+          "heapBefore": 11866580,
+          "heapBeforeGC": 37411620,
+          "heap": 11934480
+        },
+        {
+          "engine": false,
+          "gpuTotalMs": 184.96124199999994,
+          "gpuSamples": 90,
+          "gpuWithUploadSamples": 22,
+          "gpuWithoutUploadSamples": 68,
+          "gpuP50": 1.774791,
+          "gpuP99": 8.281333,
+          "gpuMax": 8.281333,
+          "cpuP95": 0.5,
+          "gpuWithUploadP95": 3.981416,
+          "gpuWithoutUploadP95": 3.391958,
+          "gpuP95": 3.938499,
+          "drift": 4.388212460071372e-09,
+          "motion": "panBack",
+          "start": {
+            "count": 4923,
+            "bytes": 2595276,
+            "triangles": 63498,
+            "width": 4096,
+            "height": 2048
+          },
+          "finish": {
+            "count": 3629,
+            "bytes": 1948122,
+            "triangles": 47756,
+            "width": 4096,
+            "height": 2048
+          },
+          "minCount": 4923,
+          "different": true,
+          "uploadBytes": 148635648,
+          "frameP95": 16.799999999999272,
+          "frameMax": 16.800000000000182,
+          "settleMs": 231.89999985694885,
+          "settleMax": 16.799999999999272,
+          "queries": [
+            [
+              20450,
+              9.600000143051147
+            ],
+            [
+              20450,
+              6
+            ]
+          ],
+          "geometries": 3,
+          "heapBefore": 11936848,
+          "heapBeforeGC": 36641688,
+          "heap": 12030892
+        }
+      ]
+    }
+  ],
+  "orderProbe": {
+    "size": 2048,
+    "frames": 90,
+    "browser": "159.0.8154.113",
+    "rows": [
+      {
+        "engine": true,
+        "order": 0,
+        "gpuTotalMs": 241.50965800000006,
+        "gpuSamples": 90,
+        "gpuWithUploadSamples": 23,
+        "gpuWithoutUploadSamples": 67,
+        "gpuP50": 2.182875,
+        "gpuP99": 8.23375,
+        "gpuMax": 8.23375,
+        "cpuP95": 0.5999999046325684,
+        "gpuWithUploadP95": 5.515875,
+        "gpuWithoutUploadP95": 5.455374,
+        "gpuP95": 5.515875,
+        "drift": 3.406881887713098e-09,
+        "motion": "pan",
+        "start": {
+          "count": 3629,
+          "bytes": 1948122,
+          "triangles": 47756,
+          "width": 4096,
+          "height": 2048
+        },
+        "finish": {
+          "count": 4923,
+          "bytes": 2595276,
+          "triangles": 63498,
+          "width": 4096,
+          "height": 2048
+        },
+        "minCount": 3629,
+        "different": true,
+        "uploadBytes": 94224384,
+        "frameP95": 16.700000000000273,
+        "frameMax": 16.800000000000182,
+        "settleMs": 238.40000009536743,
+        "settleMax": 16.800000000000182,
+        "queries": [
+          [
+            20450,
+            7.400000095367432
+          ],
+          [
+            20450,
+            3.799999952316284
+          ]
+        ],
+        "geometries": 3,
+        "heapBefore": 11286648,
+        "heapBeforeGC": 41058668,
+        "heap": 12273196
+      },
+      {
+        "engine": true,
+        "order": -1,
+        "gpuTotalMs": 249.15332899999993,
+        "gpuSamples": 90,
+        "gpuWithUploadSamples": 22,
+        "gpuWithoutUploadSamples": 68,
+        "gpuP50": 2.337708,
+        "gpuP99": 8.878833,
+        "gpuMax": 8.878833,
+        "cpuP95": 0.5,
+        "gpuWithUploadP95": 7.789249,
+        "gpuWithoutUploadP95": 5.701208,
+        "gpuP95": 6.552833,
+        "drift": 4.388212460071372e-09,
+        "motion": "panBack",
+        "start": {
+          "count": 4923,
+          "bytes": 2595276,
+          "triangles": 63498,
+          "width": 4096,
+          "height": 2048
+        },
+        "finish": {
+          "count": 3629,
+          "bytes": 1948122,
+          "triangles": 47756,
+          "width": 4096,
+          "height": 2048
+        },
+        "minCount": 4923,
+        "different": true,
+        "uploadBytes": 175177728,
+        "frameP95": 16.800000000000182,
+        "frameMax": 16.800000000000182,
+        "settleMs": 166.5,
+        "settleMax": 16.700000000000728,
+        "queries": [
+          [
+            20450,
+            6
+          ]
+        ],
+        "geometries": 3,
+        "heapBefore": 11849632,
+        "heapBeforeGC": 34405444,
+        "heap": 12073452
+      },
+      {
+        "engine": true,
+        "order": -1,
+        "gpuTotalMs": 233.638998,
+        "gpuSamples": 90,
+        "gpuWithUploadSamples": 22,
+        "gpuWithoutUploadSamples": 68,
+        "gpuP50": 2.217291,
+        "gpuP99": 6.853541,
+        "gpuMax": 6.853541,
+        "cpuP95": 0.6000001430511475,
+        "gpuWithUploadP95": 4.306916,
+        "gpuWithoutUploadP95": 5.182,
+        "gpuP95": 5.182,
+        "drift": 3.406881887713098e-09,
+        "motion": "pan",
+        "start": {
+          "count": 3629,
+          "bytes": 1948122,
+          "triangles": 47756,
+          "width": 4096,
+          "height": 2048
+        },
+        "finish": {
+          "count": 4923,
+          "bytes": 2595276,
+          "triangles": 63498,
+          "width": 4096,
+          "height": 2048
+        },
+        "minCount": 3629,
+        "different": true,
+        "uploadBytes": 148635648,
+        "frameP95": 16.700000000000728,
+        "frameMax": 16.800000000000182,
+        "settleMs": 248.90000009536743,
+        "settleMax": 16.800000000000182,
+        "queries": [
+          [
+            20450,
+            10.200000047683716
+          ],
+          [
+            20450,
+            7.099999904632568
+          ]
+        ],
+        "geometries": 3,
+        "heapBefore": 12069584,
+        "heapBeforeGC": 35344240,
+        "heap": 12181492
+      },
+      {
+        "engine": true,
+        "order": 0,
+        "gpuTotalMs": 270.376746,
+        "gpuSamples": 90,
+        "gpuWithUploadSamples": 22,
+        "gpuWithoutUploadSamples": 68,
+        "gpuP50": 2.548791,
+        "gpuP99": 9.259583,
+        "gpuMax": 9.259583,
+        "cpuP95": 0.40000009536743164,
+        "gpuWithUploadP95": 6.018458,
+        "gpuWithoutUploadP95": 5.212666,
+        "gpuP95": 5.877749,
+        "drift": 4.388212460071372e-09,
+        "motion": "panBack",
+        "start": {
+          "count": 4923,
+          "bytes": 2595276,
+          "triangles": 63498,
+          "width": 4096,
+          "height": 2048
+        },
+        "finish": {
+          "count": 3629,
+          "bytes": 1948122,
+          "triangles": 47756,
+          "width": 4096,
+          "height": 2048
+        },
+        "minCount": 4923,
+        "different": true,
+        "uploadBytes": 148635648,
+        "frameP95": 16.799999999999272,
+        "frameMax": 16.80000000000109,
+        "settleMs": 200.30000019073486,
+        "settleMax": 16.799999999999272,
+        "queries": [
+          [
+            20450,
+            6.599999904632568
+          ],
+          [
+            20450,
+            5.700000047683716
+          ]
+        ],
+        "geometries": 3,
+        "heapBefore": 12174032,
+        "heapBeforeGC": 40669240,
+        "heap": 12255768
+      },
+      {
+        "engine": true,
+        "order": -1,
+        "gpuTotalMs": 231.25420400000007,
+        "gpuSamples": 90,
+        "gpuWithUploadSamples": 22,
+        "gpuWithoutUploadSamples": 68,
+        "gpuP50": 2.293958,
+        "gpuP99": 6.726874,
+        "gpuMax": 6.726874,
+        "cpuP95": 0.5999999046325684,
+        "gpuWithUploadP95": 4.723166,
+        "gpuWithoutUploadP95": 5.977374,
+        "gpuP95": 5.272583,
+        "drift": 3.406881887713098e-09,
+        "motion": "pan",
+        "start": {
+          "count": 3629,
+          "bytes": 1948122,
+          "triangles": 47756,
+          "width": 4096,
+          "height": 2048
+        },
+        "finish": {
+          "count": 4923,
+          "bytes": 2595276,
+          "triangles": 63498,
+          "width": 4096,
+          "height": 2048
+        },
+        "minCount": 3629,
+        "different": true,
+        "uploadBytes": 143327232,
+        "frameP95": 16.700000000000728,
+        "frameMax": 16.80000000000109,
+        "settleMs": 215.29999995231628,
+        "settleMax": 16.799999999999272,
+        "queries": [
+          [
+            20450,
+            11.5
+          ]
+        ],
+        "geometries": 3,
+        "heapBefore": 12284108,
+        "heapBeforeGC": 36705464,
+        "heap": 12325648
+      },
+      {
+        "engine": true,
+        "order": 0,
+        "gpuTotalMs": 282.28758300000004,
+        "gpuSamples": 90,
+        "gpuWithUploadSamples": 22,
+        "gpuWithoutUploadSamples": 68,
+        "gpuP50": 2.541083,
+        "gpuP99": 9.187791,
+        "gpuMax": 9.187791,
+        "cpuP95": 0.40000009536743164,
+        "gpuWithUploadP95": 8.268875,
+        "gpuWithoutUploadP95": 5.531958,
+        "gpuP95": 6.216166,
+        "drift": 4.388212460071372e-09,
+        "motion": "panBack",
+        "start": {
+          "count": 4923,
+          "bytes": 2595276,
+          "triangles": 63498,
+          "width": 4096,
+          "height": 2048
+        },
+        "finish": {
+          "count": 3629,
+          "bytes": 1948122,
+          "triangles": 47756,
+          "width": 4096,
+          "height": 2048
+        },
+        "minCount": 4923,
+        "different": true,
+        "uploadBytes": 148635648,
+        "frameP95": 16.799999999999272,
+        "frameMax": 16.80000000000109,
+        "settleMs": 232.79999995231628,
+        "settleMax": 16.700000000000728,
+        "queries": [
+          [
+            20450,
+            7
+          ],
+          [
+            20450,
+            4.900000095367432
+          ]
+        ],
+        "geometries": 3,
+        "heapBefore": 12325028,
+        "heapBeforeGC": 37846896,
+        "heap": 12492084
+      },
+      {
+        "engine": true,
+        "order": 0,
+        "gpuTotalMs": 245.637583,
+        "gpuSamples": 90,
+        "gpuWithUploadSamples": 22,
+        "gpuWithoutUploadSamples": 68,
+        "gpuP50": 2.073749,
+        "gpuP99": 17.687291,
+        "gpuMax": 17.687291,
+        "cpuP95": 0.5,
+        "gpuWithUploadP95": 5.710708,
+        "gpuWithoutUploadP95": 5.473166,
+        "gpuP95": 5.710708,
+        "drift": 3.406881887713098e-09,
+        "motion": "pan",
+        "start": {
+          "count": 3629,
+          "bytes": 1948122,
+          "triangles": 47756,
+          "width": 4096,
+          "height": 2048
+        },
+        "finish": {
+          "count": 4923,
+          "bytes": 2595276,
+          "triangles": 63498,
+          "width": 4096,
+          "height": 2048
+        },
+        "minCount": 3629,
+        "different": true,
+        "uploadBytes": 153944064,
+        "frameP95": 16.80000000000109,
+        "frameMax": 16.80000000000109,
+        "settleMs": 232.20000004768372,
+        "settleMax": 16.80000000000109,
+        "queries": [
+          [
+            20450,
+            8.200000047683716
+          ],
+          [
+            20450,
+            4.199999809265137
+          ]
+        ],
+        "geometries": 3,
+        "heapBefore": 12491920,
+        "heapBeforeGC": 38497232,
+        "heap": 12457720
+      },
+      {
+        "engine": true,
+        "order": -1,
+        "gpuTotalMs": 240.847453,
+        "gpuSamples": 90,
+        "gpuWithUploadSamples": 22,
+        "gpuWithoutUploadSamples": 68,
+        "gpuP50": 2.170708,
+        "gpuP99": 8.849583,
+        "gpuMax": 8.849583,
+        "cpuP95": 0.5,
+        "gpuWithUploadP95": 5.545125,
+        "gpuWithoutUploadP95": 5.466208,
+        "gpuP95": 5.544624,
+        "drift": 4.388212460071372e-09,
+        "motion": "panBack",
+        "start": {
+          "count": 4923,
+          "bytes": 2595276,
+          "triangles": 63498,
+          "width": 4096,
+          "height": 2048
+        },
+        "finish": {
+          "count": 3629,
+          "bytes": 1948122,
+          "triangles": 47756,
+          "width": 4096,
+          "height": 2048
+        },
+        "minCount": 4923,
+        "different": true,
+        "uploadBytes": 148635648,
+        "frameP95": 16.700000000000728,
+        "frameMax": 16.799999999999272,
+        "settleMs": 231.5,
+        "settleMax": 16.700000000000728,
+        "queries": [
+          [
+            20450,
+            11
+          ],
+          [
+            20450,
+            5.799999952316284
+          ]
+        ],
+        "geometries": 3,
+        "heapBefore": 12457540,
+        "heapBeforeGC": 38760100,
+        "heap": 12475124
+      }
+    ]
+  },
+  "sharedPan": {
+    "before": [
+      {
+        "size": 2048,
+        "frames": 90,
+        "browser": "159.0.8154.113",
+        "rows": [
+          {
+            "engine": true,
+            "gpuTotalMs": 267.7661599999999,
+            "gpuSamples": 90,
+            "gpuWithUploadSamples": 30,
+            "gpuWithoutUploadSamples": 60,
+            "gpuP50": 2.586833,
+            "gpuP99": 9.77275,
+            "gpuMax": 9.77275,
+            "cpuP95": 0.5,
+            "gpuWithUploadP95": 8.337375,
+            "gpuWithoutUploadP95": 5.155166,
+            "gpuP95": 6.070041,
+            "drift": 3.406881887713098e-09,
+            "motion": "pan",
+            "start": {
+              "count": 3629,
+              "bytes": 3438432,
+              "triangles": 47756,
+              "width": 4096,
+              "height": 2048
+            },
+            "finish": {
+              "count": 4923,
+              "bytes": 4571856,
+              "triangles": 63498,
+              "width": 4096,
+              "height": 2048
+            },
+            "minCount": 3629,
+            "different": true,
+            "uploadBytes": 185794560,
+            "frameP95": 16.799999999999727,
+            "frameMax": 16.800000000000182,
+            "settleMs": 317.7000000476837,
+            "settleMax": 16.700000000000273,
+            "queries": [
+              [
+                20450,
+                7.900000095367432
+              ]
+            ],
+            "geometries": 3,
+            "heapBefore": 11282836,
+            "heapBeforeGC": 49096224,
+            "heap": 11795568
+          },
+          {
+            "engine": true,
+            "gpuTotalMs": 299.59653600000007,
+            "gpuSamples": 90,
+            "gpuWithUploadSamples": 30,
+            "gpuWithoutUploadSamples": 60,
+            "gpuP50": 2.947541,
+            "gpuP99": 16.674041,
+            "gpuMax": 16.674041,
+            "cpuP95": 0.6999998092651367,
+            "gpuWithUploadP95": 7.013458,
+            "gpuWithoutUploadP95": 5.803749,
+            "gpuP95": 6.254291,
+            "drift": 4.3882266709260875e-09,
+            "motion": "panBack",
+            "start": {
+              "count": 4923,
+              "bytes": 4571856,
+              "triangles": 63498,
+              "width": 4096,
+              "height": 2048
+            },
+            "finish": {
+              "count": 3629,
+              "bytes": 3438432,
+              "triangles": 47756,
+              "width": 4096,
+              "height": 2048
+            },
+            "minCount": 4923,
+            "different": true,
+            "uploadBytes": 196411392,
+            "frameP95": 16.799999999999272,
+            "frameMax": 16.800000000000182,
+            "settleMs": 336.90000009536743,
+            "settleMax": 16.699999999999818,
+            "queries": [
+              [
+                20450,
+                10.799999952316284
+              ]
+            ],
+            "geometries": 3,
+            "heapBefore": 11790268,
+            "heapBeforeGC": 46213480,
+            "heap": 12031860
+          },
+          {
+            "engine": true,
+            "gpuTotalMs": 268.8637029999999,
+            "gpuSamples": 90,
+            "gpuWithUploadSamples": 30,
+            "gpuWithoutUploadSamples": 60,
+            "gpuP50": 2.638791,
+            "gpuP99": 7.908791,
+            "gpuMax": 7.908791,
+            "cpuP95": 0.5999999046325684,
+            "gpuWithUploadP95": 5.648791,
+            "gpuWithoutUploadP95": 4.826,
+            "gpuP95": 5.648791,
+            "drift": 3.406881887713098e-09,
+            "motion": "pan",
+            "start": {
+              "count": 3629,
+              "bytes": 3438432,
+              "triangles": 47756,
+              "width": 4096,
+              "height": 2048
+            },
+            "finish": {
+              "count": 4923,
+              "bytes": 4571856,
+              "triangles": 63498,
+              "width": 4096,
+              "height": 2048
+            },
+            "minCount": 3629,
+            "different": true,
+            "uploadBytes": 180486144,
+            "frameP95": 16.800000000000182,
+            "frameMax": 16.800000000000182,
+            "settleMs": 300.90000009536743,
+            "settleMax": 16.800000000000182,
+            "queries": [
+              [
+                20450,
+                11.100000143051147
+              ]
+            ],
+            "geometries": 3,
+            "heapBefore": 12024280,
+            "heapBeforeGC": 52298892,
+            "heap": 12121540
+          },
+          {
+            "engine": true,
+            "gpuTotalMs": 286.69111699999996,
+            "gpuSamples": 90,
+            "gpuWithUploadSamples": 30,
+            "gpuWithoutUploadSamples": 60,
+            "gpuP50": 3.000499,
+            "gpuP99": 9.738458,
+            "gpuMax": 9.738458,
+            "cpuP95": 0.5999999046325684,
+            "gpuWithUploadP95": 4.816791,
+            "gpuWithoutUploadP95": 6.814124,
+            "gpuP95": 5.452999,
+            "drift": 4.3882266709260875e-09,
+            "motion": "panBack",
+            "start": {
+              "count": 4923,
+              "bytes": 4571856,
+              "triangles": 63498,
+              "width": 4096,
+              "height": 2048
+            },
+            "finish": {
+              "count": 3629,
+              "bytes": 3438432,
+              "triangles": 47756,
+              "width": 4096,
+              "height": 2048
+            },
+            "minCount": 4923,
+            "different": true,
+            "uploadBytes": 196411392,
+            "frameP95": 16.799999999999272,
+            "frameMax": 16.80000000000109,
+            "settleMs": 348.2999999523163,
+            "settleMax": 16.700000000000728,
+            "queries": [
+              [
+                20450,
+                12.400000095367432
+              ]
+            ],
+            "geometries": 3,
+            "heapBefore": 12114176,
+            "heapBeforeGC": 52843608,
+            "heap": 12219764
+          }
+        ]
+      },
+      {
+        "size": 2048,
+        "frames": 90,
+        "browser": "159.0.8154.113",
+        "rows": [
+          {
+            "engine": true,
+            "gpuTotalMs": 269.24695699999995,
+            "gpuSamples": 90,
+            "gpuWithUploadSamples": 23,
+            "gpuWithoutUploadSamples": 67,
+            "gpuP50": 2.678666,
+            "gpuP99": 8.359875,
+            "gpuMax": 8.359875,
+            "cpuP95": 0.5,
+            "gpuWithUploadP95": 5.06,
+            "gpuWithoutUploadP95": 5.089166,
+            "gpuP95": 5.089166,
+            "drift": 3.406881887713098e-09,
+            "motion": "pan",
+            "start": {
+              "count": 3629,
+              "bytes": 3438432,
+              "triangles": 47756,
+              "width": 4096,
+              "height": 2048
+            },
+            "finish": {
+              "count": 4923,
+              "bytes": 4571856,
+              "triangles": 63498,
+              "width": 4096,
+              "height": 2048
+            },
+            "minCount": 3629,
+            "different": true,
+            "uploadBytes": 120766464,
+            "frameP95": 16.800000000000182,
+            "frameMax": 16.800000000000182,
+            "settleMs": 335.40000009536743,
+            "settleMax": 16.800000000000182,
+            "queries": [
+              [
+                20450,
+                10.700000047683716
+              ]
+            ],
+            "geometries": 3,
+            "heapBefore": 11245484,
+            "heapBeforeGC": 50171248,
+            "heap": 12242516
+          },
+          {
+            "engine": true,
+            "gpuTotalMs": 297.23274699999985,
+            "gpuSamples": 90,
+            "gpuWithUploadSamples": 30,
+            "gpuWithoutUploadSamples": 60,
+            "gpuP50": 2.856791,
+            "gpuP99": 8.570291,
+            "gpuMax": 8.570291,
+            "cpuP95": 0.5,
+            "gpuWithUploadP95": 7.382083,
+            "gpuWithoutUploadP95": 5.684916,
+            "gpuP95": 7.132166,
+            "drift": 4.3882266709260875e-09,
+            "motion": "panBack",
+            "start": {
+              "count": 4923,
+              "bytes": 4571856,
+              "triangles": 63498,
+              "width": 4096,
+              "height": 2048
+            },
+            "finish": {
+              "count": 3629,
+              "bytes": 3438432,
+              "triangles": 47756,
+              "width": 4096,
+              "height": 2048
+            },
+            "minCount": 4923,
+            "different": true,
+            "uploadBytes": 185794560,
+            "frameP95": 16.700000000000728,
+            "frameMax": 16.800000000000182,
+            "settleMs": 300.39999985694885,
+            "settleMax": 16.700000000000728,
+            "queries": [
+              [
+                20450,
+                10.800000190734863
+              ]
+            ],
+            "geometries": 3,
+            "heapBefore": 11818372,
+            "heapBeforeGC": 46982308,
+            "heap": 12049980
+          },
+          {
+            "engine": true,
+            "gpuTotalMs": 253.49720399999998,
+            "gpuSamples": 90,
+            "gpuWithUploadSamples": 30,
+            "gpuWithoutUploadSamples": 60,
+            "gpuP50": 2.438249,
+            "gpuP99": 11.539416,
+            "gpuMax": 11.539416,
+            "cpuP95": 0.7999999523162842,
+            "gpuWithUploadP95": 4.7935,
+            "gpuWithoutUploadP95": 4.648874,
+            "gpuP95": 4.7935,
+            "drift": 3.406881887713098e-09,
+            "motion": "pan",
+            "start": {
+              "count": 3629,
+              "bytes": 3438432,
+              "triangles": 47756,
+              "width": 4096,
+              "height": 2048
+            },
+            "finish": {
+              "count": 4923,
+              "bytes": 4571856,
+              "triangles": 63498,
+              "width": 4096,
+              "height": 2048
+            },
+            "minCount": 3629,
+            "different": true,
+            "uploadBytes": 180486144,
+            "frameP95": 16.799999999999272,
+            "frameMax": 16.800000000000182,
+            "settleMs": 283.59999990463257,
+            "settleMax": 16.699999999999818,
+            "queries": [
+              [
+                20450,
+                7.1000001430511475
+              ]
+            ],
+            "geometries": 3,
+            "heapBefore": 12037080,
+            "heapBeforeGC": 47720420,
+            "heap": 12118632
+          },
+          {
+            "engine": true,
+            "gpuTotalMs": 294.9550019999999,
+            "gpuSamples": 90,
+            "gpuWithUploadSamples": 30,
+            "gpuWithoutUploadSamples": 60,
+            "gpuP50": 2.892208,
+            "gpuP99": 9.375749,
+            "gpuMax": 9.375749,
+            "cpuP95": 0.5,
+            "gpuWithUploadP95": 8.153458,
+            "gpuWithoutUploadP95": 5.572583,
+            "gpuP95": 5.823291,
+            "drift": 4.3882266709260875e-09,
+            "motion": "panBack",
+            "start": {
+              "count": 4923,
+              "bytes": 4571856,
+              "triangles": 63498,
+              "width": 4096,
+              "height": 2048
+            },
+            "finish": {
+              "count": 3629,
+              "bytes": 3438432,
+              "triangles": 47756,
+              "width": 4096,
+              "height": 2048
+            },
+            "minCount": 4923,
+            "different": true,
+            "uploadBytes": 191102976,
+            "frameP95": 16.700000000000728,
+            "frameMax": 16.799999999999272,
+            "settleMs": 317.2999999523163,
+            "settleMax": 16.700000000000728,
+            "queries": [
+              [
+                20450,
+                8.100000143051147
+              ]
+            ],
+            "geometries": 3,
+            "heapBefore": 12118456,
+            "heapBeforeGC": 49646712,
+            "heap": 12234280
+          }
+        ]
+      }
+    ],
+    "after": [
+      {
+        "size": 2048,
+        "frames": 90,
+        "browser": "159.0.8154.113",
+        "rows": [
+          {
+            "engine": true,
+            "gpuTotalMs": 209.55041099999994,
+            "gpuSamples": 90,
+            "gpuWithUploadSamples": 22,
+            "gpuWithoutUploadSamples": 68,
+            "gpuP50": 2.094124,
+            "gpuP99": 5.753249,
+            "gpuMax": 5.753249,
+            "cpuP95": 0.5,
+            "gpuWithUploadP95": 5.14925,
+            "gpuWithoutUploadP95": 3.949583,
+            "gpuP95": 4.165708,
+            "drift": 3.406881887713098e-09,
+            "motion": "pan",
+            "start": {
+              "count": 3629,
+              "bytes": 1948122,
+              "triangles": 47756,
+              "width": 4096,
+              "height": 2048
+            },
+            "finish": {
+              "count": 4923,
+              "bytes": 2595276,
+              "triangles": 63498,
+              "width": 4096,
+              "height": 2048
+            },
+            "minCount": 3629,
+            "different": true,
+            "uploadBytes": 148635648,
+            "frameP95": 16.799999999999955,
+            "frameMax": 16.800000000000182,
+            "settleMs": 268.19999980926514,
+            "settleMax": 16.800000000000182,
+            "queries": [
+              [
+                20450,
+                9.699999809265137
+              ],
+              [
+                20450,
+                7.6000001430511475
+              ]
+            ],
+            "geometries": 3,
+            "heapBefore": 11406996,
+            "heapBeforeGC": 43685988,
+            "heap": 12010556
+          },
+          {
+            "engine": true,
+            "gpuTotalMs": 223.02524999999997,
+            "gpuSamples": 90,
+            "gpuWithUploadSamples": 22,
+            "gpuWithoutUploadSamples": 68,
+            "gpuP50": 2.215791,
+            "gpuP99": 8.115416,
+            "gpuMax": 8.115416,
+            "cpuP95": 0.5,
+            "gpuWithUploadP95": 6.845875,
+            "gpuWithoutUploadP95": 3.990333,
+            "gpuP95": 4.726625,
+            "drift": 4.388212460071372e-09,
+            "motion": "panBack",
+            "start": {
+              "count": 4923,
+              "bytes": 2595276,
+              "triangles": 63498,
+              "width": 4096,
+              "height": 2048
+            },
+            "finish": {
+              "count": 3629,
+              "bytes": 1948122,
+              "triangles": 47756,
+              "width": 4096,
+              "height": 2048
+            },
+            "minCount": 4923,
+            "different": true,
+            "uploadBytes": 148635648,
+            "frameP95": 16.799999999999272,
+            "frameMax": 16.800000000000182,
+            "settleMs": 235.09999990463257,
+            "settleMax": 16.700000000000728,
+            "queries": [
+              [
+                20450,
+                11.799999952316284
+              ],
+              [
+                20450,
+                6.400000095367432
+              ]
+            ],
+            "geometries": 3,
+            "heapBefore": 11923904,
+            "heapBeforeGC": 39555348,
+            "heap": 12154956
+          },
+          {
+            "engine": true,
+            "gpuTotalMs": 231.37012800000005,
+            "gpuSamples": 90,
+            "gpuWithUploadSamples": 22,
+            "gpuWithoutUploadSamples": 68,
+            "gpuP50": 2.228874,
+            "gpuP99": 6.823541,
+            "gpuMax": 6.823541,
+            "cpuP95": 0.40000009536743164,
+            "gpuWithUploadP95": 5.527916,
+            "gpuWithoutUploadP95": 4.660958,
+            "gpuP95": 5.395874,
+            "drift": 3.406881887713098e-09,
+            "motion": "pan",
+            "start": {
+              "count": 3629,
+              "bytes": 1948122,
+              "triangles": 47756,
+              "width": 4096,
+              "height": 2048
+            },
+            "finish": {
+              "count": 4923,
+              "bytes": 2595276,
+              "triangles": 63498,
+              "width": 4096,
+              "height": 2048
+            },
+            "minCount": 3629,
+            "different": true,
+            "uploadBytes": 148635648,
+            "frameP95": 16.700000000000728,
+            "frameMax": 16.800000000000182,
+            "settleMs": 216.79999995231628,
+            "settleMax": 16.800000000000182,
+            "queries": [
+              [
+                20450,
+                6.099999904632568
+              ],
+              [
+                20450,
+                4.400000095367432
+              ]
+            ],
+            "geometries": 3,
+            "heapBefore": 12150560,
+            "heapBeforeGC": 39704204,
+            "heap": 12243080
+          },
+          {
+            "engine": true,
+            "gpuTotalMs": 204.89216199999996,
+            "gpuSamples": 90,
+            "gpuWithUploadSamples": 22,
+            "gpuWithoutUploadSamples": 68,
+            "gpuP50": 1.911166,
+            "gpuP99": 6.935874,
+            "gpuMax": 6.935874,
+            "cpuP95": 0.5,
+            "gpuWithUploadP95": 5.473749,
+            "gpuWithoutUploadP95": 3.878166,
+            "gpuP95": 4.442916,
+            "drift": 4.388212460071372e-09,
+            "motion": "panBack",
+            "start": {
+              "count": 4923,
+              "bytes": 2595276,
+              "triangles": 63498,
+              "width": 4096,
+              "height": 2048
+            },
+            "finish": {
+              "count": 3629,
+              "bytes": 1948122,
+              "triangles": 47756,
+              "width": 4096,
+              "height": 2048
+            },
+            "minCount": 4923,
+            "different": true,
+            "uploadBytes": 159252480,
+            "frameP95": 16.700000000000728,
+            "frameMax": 16.80000000000109,
+            "settleMs": 233,
+            "settleMax": 16.700000000000728,
+            "queries": [
+              [
+                20450,
+                9.5
+              ],
+              [
+                20450,
+                4.5
+              ]
+            ],
+            "geometries": 3,
+            "heapBefore": 12242484,
+            "heapBeforeGC": 38193468,
+            "heap": 12338936
+          }
+        ]
+      },
+      {
+        "size": 2048,
+        "frames": 90,
+        "browser": "159.0.8154.113",
+        "rows": [
+          {
+            "engine": true,
+            "gpuTotalMs": 251.34141800000003,
+            "gpuSamples": 90,
+            "gpuWithUploadSamples": 22,
+            "gpuWithoutUploadSamples": 68,
+            "gpuP50": 2.464291,
+            "gpuP99": 6.449708,
+            "gpuMax": 6.449708,
+            "cpuP95": 0.5,
+            "gpuWithUploadP95": 5.060249,
+            "gpuWithoutUploadP95": 5.18375,
+            "gpuP95": 5.18375,
+            "drift": 3.406881887713098e-09,
+            "motion": "pan",
+            "start": {
+              "count": 3629,
+              "bytes": 1948122,
+              "triangles": 47756,
+              "width": 4096,
+              "height": 2048
+            },
+            "finish": {
+              "count": 4923,
+              "bytes": 2595276,
+              "triangles": 63498,
+              "width": 4096,
+              "height": 2048
+            },
+            "minCount": 3629,
+            "different": true,
+            "uploadBytes": 148635648,
+            "frameP95": 16.799999999999955,
+            "frameMax": 16.800000000000182,
+            "settleMs": 249.70000004768372,
+            "settleMax": 16.799999999999727,
+            "queries": [
+              [
+                20450,
+                7.5
+              ],
+              [
+                20450,
+                5.400000095367432
+              ]
+            ],
+            "geometries": 3,
+            "heapBefore": 11306728,
+            "heapBeforeGC": 39147604,
+            "heap": 11815128
+          },
+          {
+            "engine": true,
+            "gpuTotalMs": 233.12349699999996,
+            "gpuSamples": 90,
+            "gpuWithUploadSamples": 22,
+            "gpuWithoutUploadSamples": 68,
+            "gpuP50": 2.177375,
+            "gpuP99": 11.043624,
+            "gpuMax": 11.043624,
+            "cpuP95": 0.6000001430511475,
+            "gpuWithUploadP95": 3.765291,
+            "gpuWithoutUploadP95": 4.902041,
+            "gpuP95": 4.902041,
+            "drift": 4.388212460071372e-09,
+            "motion": "panBack",
+            "start": {
+              "count": 4923,
+              "bytes": 2595276,
+              "triangles": 63498,
+              "width": 4096,
+              "height": 2048
+            },
+            "finish": {
+              "count": 3629,
+              "bytes": 1948122,
+              "triangles": 47756,
+              "width": 4096,
+              "height": 2048
+            },
+            "minCount": 4923,
+            "different": true,
+            "uploadBytes": 148635648,
+            "frameP95": 16.700000000000728,
+            "frameMax": 16.800000000000182,
+            "settleMs": 234.20000004768372,
+            "settleMax": 16.800000000000182,
+            "queries": [
+              [
+                20450,
+                10.399999856948853
+              ],
+              [
+                20450,
+                5.900000095367432
+              ]
+            ],
+            "geometries": 3,
+            "heapBefore": 11826484,
+            "heapBeforeGC": 38091948,
+            "heap": 12057844
+          },
+          {
+            "engine": true,
+            "gpuTotalMs": 225.731334,
+            "gpuSamples": 90,
+            "gpuWithUploadSamples": 22,
+            "gpuWithoutUploadSamples": 68,
+            "gpuP50": 1.969333,
+            "gpuP99": 6.690375,
+            "gpuMax": 6.690375,
+            "cpuP95": 0.6999998092651367,
+            "gpuWithUploadP95": 5.615583,
+            "gpuWithoutUploadP95": 5.728041,
+            "gpuP95": 5.728041,
+            "drift": 3.406881887713098e-09,
+            "motion": "pan",
+            "start": {
+              "count": 3629,
+              "bytes": 1948122,
+              "triangles": 47756,
+              "width": 4096,
+              "height": 2048
+            },
+            "finish": {
+              "count": 4923,
+              "bytes": 2595276,
+              "triangles": 63498,
+              "width": 4096,
+              "height": 2048
+            },
+            "minCount": 3629,
+            "different": true,
+            "uploadBytes": 148635648,
+            "frameP95": 16.700000000000728,
+            "frameMax": 16.800000000000182,
+            "settleMs": 232.30000019073486,
+            "settleMax": 16.799999999999272,
+            "queries": [
+              [
+                20450,
+                9.799999952316284
+              ],
+              [
+                20450,
+                5.800000190734863
+              ]
+            ],
+            "geometries": 3,
+            "heapBefore": 12056576,
+            "heapBeforeGC": 42944476,
+            "heap": 12152508
+          },
+          {
+            "engine": true,
+            "gpuTotalMs": 225.49354100000005,
+            "gpuSamples": 90,
+            "gpuWithUploadSamples": 22,
+            "gpuWithoutUploadSamples": 68,
+            "gpuP50": 2.064708,
+            "gpuP99": 9.54475,
+            "gpuMax": 9.54475,
+            "cpuP95": 0.5999999046325684,
+            "gpuWithUploadP95": 4.270874,
+            "gpuWithoutUploadP95": 4.523166,
+            "gpuP95": 4.523166,
+            "drift": 4.388212460071372e-09,
+            "motion": "panBack",
+            "start": {
+              "count": 4923,
+              "bytes": 2595276,
+              "triangles": 63498,
+              "width": 4096,
+              "height": 2048
+            },
+            "finish": {
+              "count": 3629,
+              "bytes": 1948122,
+              "triangles": 47756,
+              "width": 4096,
+              "height": 2048
+            },
+            "minCount": 4923,
+            "different": true,
+            "uploadBytes": 148635648,
+            "frameP95": 16.799999999999272,
+            "frameMax": 16.80000000000109,
+            "settleMs": 231.69999980926514,
+            "settleMax": 16.700000000000728,
+            "queries": [
+              [
+                20450,
+                14.200000047683716
+              ],
+              [
+                20450,
+                6.5
+              ]
+            ],
+            "geometries": 3,
+            "heapBefore": 12151912,
+            "heapBeforeGC": 38609660,
+            "heap": 12245096
+          }
+        ]
+      }
+    ]
+  }
+}

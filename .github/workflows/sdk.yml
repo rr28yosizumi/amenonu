@@ -1,0 +1,41 @@
+name: SDK and sample
+on:
+  push:
+    paths: &paths ["sdk/**", "spec/**", "tests/**", ".github/workflows/sdk.yml"]
+  pull_request:
+    paths: *paths
+defaults:
+  run:
+    working-directory: sdk
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: npm install --global pnpm@11.25.0
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      - run: pnpm test
+      - run: pnpm build:sdk
+      - run: pnpm exec vite build
+      - run: pnpm check:architecture
+      - run: pnpm exec prettier --check 'src/**/*.ts' 'apps/**/*.ts' 'tools/*.mjs' 'tests/*.mjs'
+      - run: pnpm exec tsc -p tests/tsconfig.public.json
+      - run: pnpm check:size
+      - run: pnpm pack && sh tools/consumer.sh
+      - run: pnpm test:browser smoke
+      - run: pnpm test:browser style-retry
+      - run: pnpm test:browser sections
+      - run: pnpm test:browser table-lifecycle
+      - run: pnpm test:browser xr
+      - run: pnpm build:hello
+      - run: pnpm test:browser xr-walk

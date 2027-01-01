@@ -1,0 +1,6 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {"type": "Feature", "id": "s1", "properties": {"name": "観測点", "height_m": 3}, "geometry": {"type": "Point", "coordinates": [139.001, 35.001]}}
+  ]
+}

@@ -1,0 +1,26 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+/.vite/
+
+# Local Python environments and bytecode, including the Scene schema tests
+__pycache__/
+*.py[cod]
+.venv/
+
+# Local delivery credentials, private map data and persisted room state
+*.grant
+*.room
+*.key
+*.pem
+*.p12
+*.pfx
+/vault/
+/private-maps/
+/tools/scene-delivery/vault/
+/tools/scene-delivery/private-maps/
+/tools/scene-delivery/public/
+
+# Local, reviewed release candidates (archives and checksums)
+/release-candidates/

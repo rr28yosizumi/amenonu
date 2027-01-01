@@ -1,0 +1,116 @@
+{
+  ".": {
+    "bytes": 663360,
+    "packages": [
+      "3d-tiles-renderer",
+      "@maplibre/geojson-vt",
+      "fflate",
+      "h3-js",
+      "maplibre-gl",
+      "mgrs",
+      "pmtiles",
+      "proj4",
+      "three",
+      "wkt-parser"
+    ]
+  },
+  "./engine": {
+    "bytes": 498721,
+    "packages": [
+      "3d-tiles-renderer",
+      "fflate",
+      "maplibre-gl",
+      "pmtiles",
+      "three"
+    ]
+  },
+  "./ui": {
+    "bytes": 64477,
+    "packages": [
+      "three"
+    ]
+  },
+  "./geo": {
+    "bytes": 134302,
+    "packages": [
+      "@maplibre/geojson-vt",
+      "mgrs",
+      "proj4",
+      "three",
+      "wkt-parser"
+    ]
+  },
+  "./grid": {
+    "bytes": 130525,
+    "packages": [
+      "h3-js",
+      "three"
+    ]
+  },
+  "./timeline": {
+    "bytes": 1095,
+    "packages": []
+  },
+  "./diagnostics": {
+    "bytes": 801,
+    "packages": []
+  },
+  "./scene": {
+    "bytes": 594000,
+    "packages": [
+      "3d-tiles-renderer",
+      "@maplibre/geojson-vt",
+      "fflate",
+      "maplibre-gl",
+      "mgrs",
+      "pmtiles",
+      "proj4",
+      "three",
+      "wkt-parser"
+    ]
+  },
+  "./field": {
+    "bytes": 75148,
+    "packages": [
+      "three"
+    ]
+  },
+  "./ar": {
+    "bytes": 616159,
+    "packages": [
+      "3d-tiles-renderer",
+      "@maplibre/geojson-vt",
+      "fflate",
+      "maplibre-gl",
+      "mgrs",
+      "pmtiles",
+      "proj4",
+      "three",
+      "wkt-parser"
+    ]
+  },
+  "./scene-loader": {
+    "bytes": 53638,
+    "packages": [
+      "three"
+    ]
+  },
+  "./delivery": {
+    "bytes": 56861,
+    "packages": [
+      "three"
+    ]
+  },
+  "./spatial-xr": {
+    "bytes": 39682,
+    "packages": [
+      "three"
+    ]
+  },
+  "./collaboration": {
+    "bytes": 42373,
+    "packages": [
+      "three"
+    ]
+  }
+}

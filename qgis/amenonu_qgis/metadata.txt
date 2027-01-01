@@ -1,0 +1,12 @@
+[general]
+name=Amenonu for QGIS
+description=WebXRの卓上・実寸表示とデスクトップで地形・背景を自動取得。広域Sceneの分割出力に対応。高解像度DEM・元画素での標高計測・Amenonu Scene出力に対応。地形断面・標高差・勾配の計測とCSV出力に対応。QGIS内のドックで3Dビューを表示。WebXRの卓上・実寸表示とVRコントローラー操作に対応。時系列再生と高度・深度別のVoxel集計に対応。ラスタ・XYZ背景、DEM地形に対応。点・線・面の原形と集計結果を3D表示し、属性値で建物を立体化します。
+about=差分集計とQGIS・3D間の選択連動に対応。QGISの表示範囲、レイヤー表示、地物編集と時間範囲に追従するライブ表示に対応。QGISの表示範囲または全域の複数の点レイヤーを件数、合計、平均、最小、最大で立体表示。WebGL 2 対応ブラウザが必要です。格子集計にはAmenonu Spatial CLI（liveコマンド対応ビルド）を使用します。
+version=0.9.6
+qgisMinimumVersion=3.34
+qgisMaximumVersion=4.99
+author=Amenonu
+email=
+category=Vector
+experimental=True
+hasProcessingProvider=no

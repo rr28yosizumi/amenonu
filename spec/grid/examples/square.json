@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "1.0",
+  "crs": "OGC:CRS84",
+  "grid": {
+    "type": "square",
+    "center": [
+      139.767125,
+      35.681236
+    ],
+    "size": 100,
+    "rings": 1
+  },
+  "metric": {
+    "name": "sample_visits",
+    "unit": "件",
+    "aggregation": "count"
+  },
+  "time": {
+    "startMs": 1735689600000,
+    "endMs": 1735693200000
+  },
+  "cells": [
+    {
+      "id": "0,0",
+      "value": 42
+    },
+    {
+      "id": "1,0",
+      "value": 0
+    },
+    {
+      "id": "-1,1",
+      "value": null
+    }
+  ]
+}

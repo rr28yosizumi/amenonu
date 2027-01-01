@@ -1,0 +1,173 @@
+#cityview,
+#fieldUI {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+#fieldUI {
+  pointer-events: none;
+  color: #153c42;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+#fieldUI :is(button, select, input, a, canvas) {
+  pointer-events: auto;
+  cursor: pointer;
+}
+#fieldUI :is(.top, .panel, .mini, #guide, #event) {
+  background: #fafcf9f5;
+  box-shadow: 0 4px 26px #14344624;
+  border: 1px solid #ffffffab;
+  border-radius: 16px;
+  position: absolute;
+}
+#fieldUI .top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  top: 20px;
+  left: 20px;
+  padding: 9px 14px;
+  letter-spacing: 0.06em;
+}
+#fieldUI .top a {
+  font-size: 20px;
+  text-decoration: none;
+  color: inherit;
+}
+#fieldUI small {
+  color: #157f77;
+}
+#fieldUI .panel {
+  top: 92px;
+  left: 20px;
+  width: 245px;
+  padding: 17px;
+  display: grid;
+  gap: 12px;
+}
+#fieldUI :is(.line, label) {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+}
+#fieldUI .line b {
+  font-size: 18px;
+}
+#fieldUI #status {
+  color: #137568;
+  font-size: 11px;
+}
+#fieldUI :is(select, button) {
+  font: inherit;
+  color: inherit;
+  background: #e7eeed;
+  border: 0;
+  border-radius: 8px;
+  padding: 8px;
+}
+#fieldUI .modes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+}
+#fieldUI :is(button[aria-pressed="true"], button:hover, #vr) {
+  background: #106f66;
+  color: white;
+}
+#fieldUI input {
+  accent-color: #106f66;
+  width: 17px;
+  height: 17px;
+}
+#fieldUI output {
+  white-space: pre-line;
+  color: #49646a;
+  line-height: 1.6;
+}
+#fieldUI .mini {
+  right: 20px;
+  top: 20px;
+  text-align: center;
+  padding: 7px 7px 10px;
+  font-size: 12px;
+}
+#fieldUI .mini canvas {
+  display: block;
+  width: clamp(120px, 16vw, 220px);
+  border-radius: 12px;
+  margin-bottom: 6px;
+}
+#fieldUI :is(#guide, #event) {
+  bottom: 36px;
+  padding: 12px 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  white-space: nowrap;
+}
+#fieldUI #event {
+  bottom: 94px;
+  color: #fff;
+  background: #123638de;
+}
+#fieldUI :is(#event, #guide):empty {
+  display: none;
+}
+#shade {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse, #0000 22%, #07171e 85%);
+  transition: opacity 0.12s;
+  opacity: 0;
+}
+@media (max-width: 700px) {
+  #fieldUI .top {
+    top: 8px;
+    left: 8px;
+    gap: 8px;
+  }
+  #fieldUI .panel {
+    top: 74px;
+    left: 8px;
+    width: 190px;
+    padding: 10px;
+    gap: 6px;
+  }
+  #fieldUI .mini {
+    top: 74px;
+    right: 8px;
+  }
+  #fieldUI #guide {
+    white-space: normal;
+    width: 90%;
+    bottom: 44px;
+  }
+  #fieldUI small {
+    display: none;
+  }
+  #fieldUI :is(button, select) {
+    font-size: 11px;
+    padding: 6px;
+  }
+}
+#fieldUI .panel {
+  max-height: calc(100dvh - 156px);
+  overflow: auto;
+  pointer-events: auto;
+  gap: 8px;
+}
+#fieldUI .line b,
+#fieldUI .mini b,
+#fieldUI .panel > a {
+  color: #11534f;
+}
+#fieldUI .panel > a {
+  font-size: 12px;
+  text-underline-offset: 3px;
+}
+#fieldUI.xr-preview :is(.panel, .mini, .top, #event, #guide) {
+  display: none;
+}

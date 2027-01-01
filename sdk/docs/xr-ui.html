@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="ja">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Amenonu ｜ 地図UIの操作見本</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: #e9f3f8;
+      background: #0b1725;
+      font:
+        15px/1.6 system-ui,
+        sans-serif;
+    }
+    header,
+    footer,
+    nav,
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    header,
+    footer {
+      max-width: 1180px;
+      margin: auto;
+      padding: 22px 4%;
+    }
+    strong {
+      font-size: 22px;
+      letter-spacing: -0.5px;
+    }
+    strong span,
+    small {
+      color: #63e5c1;
+    }
+    small {
+      font-size: 12px;
+      letter-spacing: 0.09em;
+      font-weight: 700;
+    }
+    button {
+      color: inherit;
+      background: #21364b;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 18px;
+      font: inherit;
+      font-weight: 650;
+      cursor: pointer;
+      min-height: 46px;
+    }
+    button:focus-visible,
+    button:hover {
+      outline: 3px solid #fff;
+      outline-offset: 4px;
+    }
+    button[aria-pressed="true"],
+    .action {
+      color: #072929;
+      background: #65ebc5;
+    }
+    main {
+      position: relative;
+      isolation: isolate;
+      background: radial-gradient(
+        ellipse at 47% 57%,
+        #345769,
+        #142639 65%,
+        #102031
+      );
+      overflow: hidden;
+      height: clamp(540px, 73vh, 790px);
+    }
+    main:before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(#b1dbfe20 1px, transparent 1px),
+        linear-gradient(90deg, #b1dbfe20 1px, transparent 1px);
+      background-size: 56px 56px;
+      transform: perspective(650px) rotateX(50deg) scale(2);
+      mask-image: linear-gradient(transparent, black);
+      z-index: -1;
+    }
+    main[data-mode="ar"] {
+      background: linear-gradient(156deg, #778488, #354456 60%, #142330);
+    }
+    .stage {
+      position: absolute;
+      left: 50%;
+      top: 55%;
+      transform: translate(-50%, -50%);
+      width: min(80vw, 895px, 121vh);
+      aspect-ratio: 1.68;
+    }
+    .board {
+      position: absolute;
+      inset: 0;
+      transform: perspective(1200px) rotateX(43deg);
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow:
+        0 0 0 4px #cfe7f5,
+        0 13px #557187,
+        0 52px 58px #011020aa;
+    }
+    svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .pin {
+      position: absolute;
+      width: 50px;
+      height: 50px;
+      min-height: 0;
+      transform: translate(-50%, -100%);
+      border-radius: 50%;
+      padding: 0;
+      box-shadow: 0 3px 14px #11273959;
+      outline: 3px solid white;
+      z-index: 2;
+      font-size: 20px;
+    }
+    .pin:after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: 48%;
+      width: 3px;
+      height: 24px;
+      background: #103759;
+    }
+    .pin span {
+      position: absolute;
+      left: 50%;
+      bottom: -35px;
+      transform: translateX(-50%);
+      width: 20px;
+      height: 12px;
+      border-radius: 50%;
+      background: #103759;
+      border: 3px solid white;
+    }
+    .pin[aria-pressed="true"] span {
+      box-shadow: 0 0 0 6px #14a98f55;
+    }
+    .pin:focus-visible,
+    .pin:hover {
+      box-shadow: 0 0 0 10px #ffb641;
+    }
+    #card {
+      position: absolute;
+      width: 282px;
+      z-index: 4;
+      border: 1px solid #859eb3;
+      border-radius: 20px;
+      padding: 16px 18px 19px;
+      background: #102336;
+      box-shadow: 0 16px 36px #04132144;
+      right: 3%;
+      top: 7%;
+    }
+    #card[data-pin="B"] {
+      left: 3%;
+      right: auto;
+      top: 14%;
+    }
+    #close {
+      padding: 0;
+      width: 46px;
+      font-size: 20px;
+    }
+    h1 {
+      margin: 8px 0;
+      font-size: 24px;
+    }
+    p {
+      margin: 0 0 16px;
+      color: #c7d9e7;
+    }
+    .action {
+      width: 100%;
+    }
+    #status {
+      position: absolute;
+      left: 4%;
+      top: 5%;
+      padding: 8px 15px;
+      border-radius: 12px;
+      background: #112335;
+      font-weight: 650;
+      color: #d6f4f8;
+    }
+    footer {
+      color: #adbfce;
+      font-size: 14px;
+    }
+    #mainPath {
+      stroke: #155fcb;
+    }
+    main.highlight #mainPath {
+      stroke: #003eb2;
+      stroke-width: 22;
+    }
+    main.highlight #under {
+      stroke-width: 32;
+    }
+    main[data-mode="ar"] .board {
+      clip-path: ellipse(29.76% 50% at 50% 50%);
+      border-radius: 0;
+      opacity: 0.86;
+    }
+    main[data-mode="wall"] .board {
+      transform: none;
+    }
+    @media (max-width: 1000px) {
+      main {
+        height: 620px;
+      }
+      .stage {
+        width: 90vw;
+        top: 68%;
+      }
+      #card,
+      #card[data-pin="B"] {
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+        top: 72px;
+        width: min(340px, 92vw);
+      }
+      .pin {
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+      }
+      button {
+        padding: 8px 12px;
+      }
+      header {
+        padding: 12px;
+      }
+      #status {
+        top: 12px;
+      }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .board {
+        transition: box-shadow 0.18s;
+      }
+    }
+  </style>
+  <header>
+    <strong>Ame<span>nonu</span>　地図UI設計案</strong>
+    <nav aria-label="利用場面">
+      <button data-view="table" aria-pressed="true">卓上 VR</button
+      ><button data-view="wall" aria-pressed="false">壁面</button
+      ><button data-view="ar" aria-pressed="false">円形 AR</button>
+    </nav>
+  </header>
+  <main data-mode="table">
+    <div id="status" role="status">A を選択中</div>
+    <div class="stage">
+      <div class="board">
+        <svg
+          viewBox="0 0 840 500"
+          aria-label="駅前をイメージした架空の経路図"
+          role="img"
+          preserveAspectRatio="none"
+        >
+          <defs>
+            <pattern
+              id="blocks"
+              width="124"
+              height="98"
+              patternUnits="userSpaceOnUse"
+              patternTransform="rotate(-12)"
+            >
+              <rect width="124" height="98" fill="#fbfaf6" />
+              <rect x="4" y="5" width="115" height="86" rx="5" fill="#e0e4e7" />
+              <path
+                fill="#cad2d6"
+                d="M10 12H58V44H10ZM66 14H110V81H65ZM12 55H52V83H12Z"
+              />
+            </pattern>
+            <pattern
+              id="rail"
+              width="20"
+              height="12"
+              patternUnits="userSpaceOnUse"
+            >
+              <rect width="20" height="12" fill="#b6c2c6" />
+              <path d="M4 0V12M12 0V12" stroke="#66747f" stroke-width="2" />
+              <path d="M0 2H18" stroke="#697883" />
+            </pattern>
+          </defs>
+          <rect width="840" height="500" fill="url(#blocks)" />
+          <path
+            d="M-10 120L130 91L166 267L-10 313Z M565 70L703 40L745 214L608 240Z"
+            fill="#afd4b1"
+          />
+          <path
+            d="M820 -20Q714 155 821 276T752 520"
+            fill="none"
+            stroke="#92c8ec"
+            stroke-width="42"
+          />
+          <g transform="rotate(-12 202 250)">
+            <rect x="129" y="-50" width="101" height="610" fill="url(#rail)" />
+            <rect
+              x="116"
+              y="122"
+              width="130"
+              height="255"
+              fill="#f5d6ac"
+              stroke="#a18367"
+              stroke-width="3"
+            />
+          </g>
+          <path
+            d="M250 302L397 302L466 220L600 220"
+            stroke="white"
+            fill="none"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="24"
+            id="under"
+          />
+          <path
+            d="M250 302L397 302L466 220L600 220"
+            stroke-width="14"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            fill="none"
+            id="mainPath"
+          />
+          <path
+            d="M250 302L397 302L466 220L600 220"
+            fill="none"
+            stroke="#fff"
+            stroke-width="3"
+            stroke-dasharray="13 22"
+          />
+          <path
+            d="M320 291L338 302L320 313ZM500 209L518 220L500 231Z"
+            fill="#fff"
+          />
+          <g fill="#273d50" font-size="21" font-weight="bold">
+            <text x="166" y="342">駅前</text>
+            <text x="623" y="174">広場</text>
+          </g>
+          <circle id="start" cx="250" cy="302" r="3" />
+          <circle id="end" cx="600" cy="220" r="3" />
+        </svg>
+      </div>
+      <button class="pin" id="A" aria-label="A 駅前" aria-pressed="true">
+        A<span></span>
+      </button>
+      <button class="pin" id="B" aria-label="B 広場" aria-pressed="false">
+        B<span></span>
+      </button>
+    </div>
+    <svg
+      id="connector"
+      aria-hidden="true"
+      style="position: absolute; inset: 0; pointer-events: none; z-index: 1"
+    >
+      <path id="leader" stroke="#0c3044" stroke-width="4" fill="none" />
+      <path id="stripe" stroke="#65ebc5" stroke-width="2" fill="none" />
+    </svg>
+    <section id="card" aria-labelledby="title">
+      <div class="row">
+        <small id="kind">A　出発地点</small
+        ><button aria-label="閉じる" id="close">×</button>
+      </div>
+      <h1 id="title">駅前</h1>
+      <p id="detail">広場までの経路を表示中</p>
+      <button class="action" id="route" aria-pressed="false">経路を強調</button>
+    </section>
+  </main>
+  <footer>
+    <span>地点を選択して詳細を表示。Esc で閉じる</span
+    ><span>架空の地図を使った2D操作見本 ・ SDK未実装</span>
+  </footer>
+  <script>
+    const $ = (id) => document.getElementById(id),
+      main = document.querySelector("main");
+    let active = "A";
+    function connect() {
+      const anchor = $(active).getBoundingClientRect(),
+        card = $("card").getBoundingClientRect(),
+        r = main.getBoundingClientRect();
+      const x = anchor.left + anchor.width / 2 - r.left,
+        y = anchor.top - r.top;
+      const end = card.left + card.width / 2 - r.left,
+        bottom = card.bottom - r.top - 10;
+      const bend = Math.min(
+        bottom,
+        Math.min(
+          $("A").getBoundingClientRect().top,
+          $("B").getBoundingClientRect().top,
+        ) -
+          r.top -
+          20,
+      );
+      const d = "M" + x + " " + y + " V" + bend + " H" + end + " V" + bottom;
+      for (const id of ["leader", "stripe"])
+        $(id).setAttribute("d", $("card").hidden ? "" : d);
+    }
+    function place() {
+      const area = document.querySelector(".stage").getBoundingClientRect();
+      for (const [button, dot] of [
+        ["A", "start"],
+        ["B", "end"],
+      ]) {
+        const r = $(dot).getBoundingClientRect();
+        $(button).style.left = r.x + r.width / 2 - area.x + "px";
+        $(button).style.top = r.y + r.height / 2 - area.y - 27 + "px";
+      }
+      connect();
+    }
+    function pick(id) {
+      requestAnimationFrame(connect);
+      active = id;
+      $("card").hidden = false;
+      $("card").dataset.pin = id;
+      $("kind").textContent = id + (id === "A" ? "　出発地点" : "　目的地");
+      $("title").textContent = id === "A" ? "駅前" : "広場";
+      $("detail").textContent =
+        id === "A" ? "広場までの経路を表示中" : "駅前からの経路を表示中";
+      $("status").textContent = id + " を選択中";
+      for (const b of document.querySelectorAll(".pin"))
+        b.setAttribute("aria-pressed", String(b.id === id));
+    }
+    for (const b of document.querySelectorAll(".pin"))
+      b.onclick = () => pick(b.id);
+    for (const b of document.querySelectorAll("nav button"))
+      b.onclick = () => {
+        main.dataset.mode = b.dataset.view;
+        document
+          .querySelectorAll("nav button")
+          .forEach((el) => el.setAttribute("aria-pressed", String(el === b)));
+        place();
+      };
+    $("route").onclick = () => {
+      const on = main.classList.toggle("highlight");
+      $("route").textContent = on ? "経路の強調を解除" : "経路を強調";
+      $("route").setAttribute("aria-pressed", String(on));
+      $("status").textContent = on ? "A → B を強調中" : active + " を選択中";
+    };
+    $("close").onclick = () => {
+      $("card").hidden = true;
+      $(active).focus();
+      connect();
+      $("status").textContent = "地点を選択してください";
+      document
+        .querySelectorAll(".pin")
+        .forEach((b) => b.setAttribute("aria-pressed", "false"));
+    };
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") $("close").click();
+    });
+    new ResizeObserver(place).observe(main);
+    window.addEventListener("resize", place);
+    place();
+  </script>
+</html>

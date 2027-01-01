@@ -1,0 +1,20 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {"color":"#469456","fill":false,"stroke":"#137342","stroke_width":6,"label":"広場"},
+      "geometry":{"type":"Polygon","coordinates":[[[139.0002,35.0002],[139.0009,35.0002],[139.0009,35.001],[139.0002,35.001],[139.0002,35.0002]]]}
+    },
+    {
+      "type":"Feature",
+      "properties":{"color":"#ffba34","width":16,"stroke":"#143343","stroke_width":3,"label":"遊歩道"},
+      "geometry":{"type":"LineString","coordinates":[[139.0002,35.0013],[139.001,35.0016],[139.0018,35.0016]]}
+    },
+    {
+      "type":"Feature",
+      "properties":{"color":"#ad325c","shape":"triangle","size":48,"angle":90,"opacity":0.5,"label":"東口"},
+      "geometry":{"type":"Point","coordinates":[139.0015,35.0005]}
+    }
+  ]
+}

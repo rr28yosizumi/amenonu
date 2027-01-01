@@ -1,0 +1,47 @@
+# Packages and local build output
+node_modules/
+.pnpm-store/
+dist/
+build/
+.vite/
+.cache/
+*.tsbuildinfo
+*.tgz
+*.log
+
+# Downloaded map archives, styles and PLATEAU indexes
+/data/
+*.pmtiles
+*.mbtiles
+*.part
+
+# Local benchmark output. Published snapshots live in docs/benchmarks/.
+/tests/*.json
+!/tests/tsconfig.json
+!/tests/tsconfig.public.json
+!/tests/api-032.json
+/tests/*.jsonl
+coverage/
+playwright-report/
+test-results/
+
+# Machine-specific settings, environment variables and local HTTPS keys
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+.env
+.env.*
+!.env.example
+.npmrc
+*.key
+*.pem
+*.p12
+*.pfx
+/certs/
+/wasm/search/target/
+
+/wasm/section/target/
+/wasm/field/target/
+/build-hello/

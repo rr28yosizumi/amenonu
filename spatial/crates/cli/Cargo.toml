@@ -1,0 +1,19 @@
+[package]
+name = "amenonu-spatial"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde_json.workspace = true
+amenonu-spatial-core.workspace = true
+amenonu-spatial-pipeline = { path = "../pipeline" }
+amenonu-spatial-files = { path = "../files" }
+amenonu-spatial-db = { path = "../db", default-features = false, optional = true }
+
+tempfile = "3"
+
+[features]
+default = ["postgis", "mysql"]
+postgis = ["dep:amenonu-spatial-db", "amenonu-spatial-db/postgis"]
+mysql = ["dep:amenonu-spatial-db", "amenonu-spatial-db/mysql"]

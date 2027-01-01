@@ -1,0 +1,90 @@
+<!doctype html><html lang="ja"><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src data: blob:; connect-src blob: data:">
+<title>Amenonu 3D · QGIS</title>
+<style>
+html,body{height:100%}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 57% 44%,#29414c,#0d1926 80%);color:#eff8f7;font:14px/1.55 system-ui,sans-serif}
+#view{position:fixed;inset:0 0 0 242px}#view canvas{display:block}
+aside{position:absolute;top:16px;left:16px;width:266px;padding:17px;background:#10202cf5;border:1px solid #ffffff25;border-radius:16px;box-shadow:0 10px 36px #03121a50;max-height:calc(100vh - 32px);overflow:auto}
+header{color:#73dcc1;font-weight:bold;letter-spacing:2px;font-size:12px;margin-bottom:12px}
+button,select,input{font:inherit;color:inherit;cursor:pointer;accent-color:#73dcc1}
+button,input[type=number],select{background:#213744;border:1px solid #ffffff25;border-radius:7px;padding:5px 8px}
+button:hover{background:#325569}
+#layers div{display:flex;gap:6px;align-items:center;margin:5px 0}
+#layers button{flex:1;min-width:0;overflow:hidden;text-align:left;text-overflow:ellipsis;white-space:nowrap}
+#layers button[aria-pressed=true]{color:#adf4e2;border-color:#73dcc1;background:#17413e}
+#layers span{height:11px;width:11px;border-radius:3px}
+#summary,#grid,#height,#coords,footer{color:#bed4db;font-size:12px}
+#metric{margin:12px 0 3px;padding-top:12px;border-top:1px solid #ffffff24;overflow-wrap:anywhere;font-weight:bold}
+#legend{margin:8px 0}#legend div{display:flex;align-items:center;gap:9px;font:12px/1.7 system-ui;font-variant-numeric:tabular-nums}
+i{width:18px;height:11px;border-radius:3px;flex:none}
+label{display:flex;gap:6px;align-items:center;justify-content:space-between;font-size:12px;margin-top:7px}
+input,select{max-width:110px;min-width:0}
+#reset{margin-top:12px;width:100%;font-weight:600;background:#97ecd3;color:#112c32}
+#layout{display:flex;gap:5px;margin-top:10px}#layout button{flex:1;font-size:12px}#layout button[aria-pressed=true]{background:#335964}
+footer{position:fixed;bottom:13px;right:20px;max-width:55%;pointer-events:none;text-align:right}#pick{font-size:14px;color:white;white-space:pre-line;overflow-wrap:anywhere}#status{position:fixed;top:40%;left:35%;right:10%;background:#152e40;padding:24px;border-radius:12px}
+@media(max-width:720px){aside{zoom:.74;top:8px;left:8px}#view{left:135px}}
+#live{border-bottom:1px solid #ffffff25;margin:0 0 10px;padding-bottom:10px;font-size:12px;overflow-wrap:anywhere}
+#selection{color:#ffc45c;margin:5px 0}#clearSelection{width:100%;font-size:12px}#liveMsg{color:#94e7ca}#interval{font-size:11px;color:#bed4db}
+#ground{font-size:12px;border-bottom:1px solid #ffffff25;padding-bottom:9px;margin-bottom:10px;overflow-wrap:anywhere}
+#baseNames{color:#9be9d5}#altitude{color:#e2ebe7}#ground input{width:85px}#credits{font-size:11px;overflow-wrap:anywhere}
+#vr{margin-top:12px;border-top:1px solid #ffffff25;padding-top:10px;font-size:12px}
+#vr div{display:flex;gap:6px}#enterVR{flex:1;background:#335964}#enterVR:disabled{opacity:.65}
+#xrStatus{margin:6px 0 0;color:#bed4db;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+#cube{font-size:12px;padding:0 0 10px;margin-bottom:10px;border-bottom:1px solid #ffffff25}
+#cube input[type=range]{display:block;max-width:none;width:100%;margin:8px 0}
+#cube output{white-space:pre-line;display:block;color:#94e7ca;font-variant-numeric:tabular-nums}
+#play{margin-right:8px}#vertical{margin-top:9px}
+html.qt aside,html.qt footer{display:none!important}
+html.qt #view{inset:0}
+#measureControl{margin-top:7px}#measureControl button{font-size:12px;margin-top:4px}
+#measureControl button:disabled{opacity:.45;cursor:default}
+#profile{position:fixed;bottom:12px;left:300px;right:14px;background:#0c2533f5;border:1px solid #84b4be70;color:white;border-radius:10px;padding:9px 13px;font:12px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums;pointer-events:none}
+#profilePoint{color:#ffca92}#profileGraph{display:block;pointer-events:auto;width:100%;height:clamp(58px,14vh,135px);cursor:crosshair}
+html.qt #profile{left:12px}body:has(#profile:not([hidden])) footer{display:none}
+@media(max-width:720px){#profile{left:207px;font-size:11px}}
+</style>
+<script>if(/^#dock\.[a-f0-9]{24}\./.test(location.hash))document.documentElement.classList.add("qt")</script>
+<div id="view"></div>
+<section id="profile" hidden>
+<div id="profileSummary"></div><canvas id="profileGraph" hidden aria-label="地形の縦断面。左が始点、右が終点です"></canvas>
+<div id="profilePoint"></div></section><aside><header>AMENONU　/　3D</header>
+<section id="live" hidden><div id="liveMsg" role="status"></div><div id="interval"></div><label>QGISの視点に追従<input id="follow" type="checkbox" checked></label><label id="streamControl" hidden>地形を自動取得<input id="stream" type="checkbox" checked></label><div id="streamStatus" role="status"></div><label>クリックで元地物を選択<input id="link" type="checkbox" checked></label><div id="selection" role="status"></div><button id="clearSelection">この層の選択を解除</button></section>
+<section id="cube" hidden>
+<div id="clock"><label id="timeLink">QGISの時刻に追従<input type="checkbox" id="followTime" checked></label>
+時間スライス（UTC）<output id="date"></output><input id="frame" type="range" min="0" step="1" aria-label="時間スライス">
+<button id="play">▶ 再生</button><select id="speed" aria-label="再生速度"><option value="1000">1 コマ/秒</option><option value="500" selected>2 コマ/秒</option><option value="200">5 コマ/秒</option><option value="100">10 コマ/秒</option></select></div>
+<div id="vertical">高度スライス（地表比）<output id="band"></output><input id="slice" type="range" min="-1" step="1" aria-label="高度スライス"><label>地表を隠す（深度表示）<input id="cutaway" type="checkbox" checked></label></div>
+</section>
+<section id="ground" hidden>
+<div id="baseNames"></div>
+<label id="baseControl">背景<input type="range" id="baseAlpha" min="0" max="100" value="100"><output id="baseValue"></output></label>
+<div id="altitude"></div>
+<label id="reliefControl">地形強調<input type="range" id="relief" min="1" max="20" step="1" value="1"><output id="reliefValue"></output></label>
+<div id="measureControl" hidden>
+<label>標高・地形断面<input id="measure" type="checkbox"></label>
+<button id="profileUndo" disabled>1点戻す</button> <button id="profileClear" disabled>クリア</button> <button id="profileCSV" disabled>CSV保存</button></div>
+</section>
+<section id="analysis"><div id="layers"></div>
+<div id="layout"><button id="overlay" aria-pressed="true">重ねる</button><button id="split" aria-pressed="false">縦に分ける</button></div>
+<div id="metric"></div><div id="grid"></div><div id="summary"></div>
+<div id="legend"></div>
+<label>配色<select id="palette"><option value="lagoon">青緑</option><option value="sunset">夕焼け</option><option value="forest">森林</option><option value="violet">紫</option></select></label>
+<label>最大高 m（0＝自動）<input id="meters" type="number" min="0" max="100000"></label>
+<div id="height"></div>
+<label>不透明度<input type="range" id="opacity" min="0" max="100"><output id="percent"></output></label>
+</section><button id="reset">視点をリセット</button>
+<section id="vr"><div><select id="xrMode" aria-label="VR表示モード"><option value="table">卓上地図</option><option value="life">実寸 1:1</option></select><button id="enterVR" disabled>VR を開始</button></div>
+<p id="xrStatus" role="status" hidden></p></section></aside>
+<footer><div id="credits"></div><div id="pick"></div><div id="performance"></div><div id="coords"></div>ドラッグで回転　右ドラッグで移動　ホイールで拡大　クリックで値を確認</footer>
+<div id="status" role="status">3D 地図を準備しています…</div>
+<script type="application/json" id="payload">__SCENE__</script>
+<script>
+const signalView = () => {
+  const {state,scene} = document.body.dataset;
+  if(state) document.title = "Amenonu 3D · " + state + (scene && state==="ready" ? " · " + scene : "");
+};
+new MutationObserver(signalView).observe(document.body,{attributes:true,attributeFilter:["data-state","data-scene"]});
+</script>
+<script type="module">__VIEWER__</script></html>

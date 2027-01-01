@@ -1,0 +1,7 @@
+src/search-wasm.ts
+src/field-wasm.ts
+# Historical measurement harnesses
+tests/compare.mjs
+tests/geo-load.mjs
+tests/spatial.mjs
+tests/stack-national.mjs

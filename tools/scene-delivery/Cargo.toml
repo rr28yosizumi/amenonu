@@ -1,0 +1,13 @@
+[package]
+name = "amenonu-delivery"
+version = "0.34.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+serde_json = "1"
+sha2 = "0.10"
+tempfile = "3"
+tiny_http = "0.12"
+getrandom = "0.4"
+subtle = "2"

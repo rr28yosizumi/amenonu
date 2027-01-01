@@ -1,0 +1,6 @@
+{"type":"FeatureCollection","features":[
+{"geometry":{"coordinates":[139.767125,35.681236],"type":"Point"},"properties":{"timeMs":1735689600000,"value":12.0},"type":"Feature"},
+{"geometry":{"coordinates":[139.767125,35.681236],"type":"Point"},"properties":{"timeMs":1735689601000,"value":30.0},"type":"Feature"},
+{"geometry":{"coordinates":[139.767125,35.681236],"type":"Point"},"properties":{"timeMs":1735689602000,"value":null},"type":"Feature"},
+{"geometry":{"coordinates":[139.767125,35.681236],"type":"Point"},"properties":{"timeMs":1735693200000,"value":70.0},"type":"Feature"}
+]}

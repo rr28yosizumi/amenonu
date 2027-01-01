@@ -1,0 +1,42 @@
+name: Feature request / 機能提案
+description: Describe a use case and what would improve it. 改善したい作業をお知らせください。
+title: "[Feature] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Public form. Use synthetic examples and follow SECURITY.md for security concerns.
+        公開フォームです。実際の地図や個人情報を含めず、脆弱性は SECURITY.md の窓口へ。
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component / 対象
+      multiple: true
+      options:
+        - SDK / WebXR
+        - QGIS
+        - Spatial
+        - Scene / Delivery
+        - Samples / Documentation
+        - Build / CI
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Current workflow and problem / 現在の作業と課題
+      description: Who uses it, on which device, and what gets in the way? 利用者・端末・困っている点を教えてください。
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Desired outcome / 期待する動作
+      description: Give a concrete example of how to tell the change works. 改善を確認できる例を記入してください。
+    validations:
+      required: true
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Alternatives and constraints / 代替案・制約
+      description: Consider data size, offline use, device limits or compatibility. データ量・通信・互換性など。

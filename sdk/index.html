@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Amenonu ・ Japan Explorer</title>
+  </head>
+  <body>
+    <main id="map"></main>
+    <header>
+      <svg
+        viewBox="0 0 36 36"
+        width="35"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.6"
+        stroke-linejoin="round"
+      >
+        <path d="M2 12 18 3l16 9-16 9z" fill="#48dfbf" />
+        <path d="m2 18 16 9 16-9M2 24l16 9 16-9" /></svg
+      ><strong>Ame<b>nonu</b></strong
+      ><i></i><span>Japan Explorer</span>
+      <div class="tabs">
+        <button id="flat" class="active">地図</button
+        ><button id="table">卓上 3D</button><button id="multi">複数配置</button>
+      </div>
+      <button id="vr">
+        <svg
+          width="22"
+          viewBox="0 0 24 20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+        >
+          <path
+            d="M2 5q0-2 2-2h16q2 0 2 2v10q0 2-2 2h-5l-3-4-3 4H4q-2 0-2-2z"
+          />
+          <circle cx="7" cy="9" r="2" />
+          <circle cx="17" cy="9" r="2" /></svg
+        >VR 開始
+      </button>
+    </header>
+    <aside>
+      <a href="?field&offline" style="display:block;color:#087568;font-weight:600;text-decoration:none;margin-bottom:8px">街を歩く · GeoField ↗</a>
+      <a href="?sections" style="display:block;color:#087568;font-weight:600;text-decoration:none;margin-bottom:8px">地形断面 · DEM / PLATEAU ↗</a>
+      <div class="row"><button id="objects">空間操作デモ ↗</button><label>共有卓上<input id="useEngine" type="checkbox"></label></div>
+      <div class="row">
+        <small>LOCATION</small
+        ><button id="collapse" aria-label="折りたたみ">−</button>
+      </div>
+      <h1 id="location">東京駅</h1>
+      <output id="coords"></output>
+      <section>
+        <div id="cities"></div>
+        <hr />
+        <div id="shapeRow">
+          <span>卓上の形</span>
+          <div id="shapes" role="group" aria-label="卓上の形">
+            <button data-shape="square" aria-pressed="true">四角</button>
+            <button data-shape="circle" aria-pressed="false">円形</button>
+          </div>
+        </div>
+        <div id="resolution" hidden>
+          <label
+            >動的解像度<input type="checkbox" id="adaptive" checked
+          /></label>
+          <output id="resolutionState"></output>
+          <label>静止時の省電力（非XR）<input type="checkbox" id="idleTable" /></label>
+          <output id="tableStats"></output>
+        </div>
+        <details id="opacity" hidden>
+          <summary>不透明度 <output id="opacityState">100%</output></summary>
+          <label
+            >全体<input type="range" data-alpha="map" /><output></output
+          ></label>
+          <label
+            >地図<input type="range" data-alpha="basemap" /><output></output
+          ></label>
+          <label
+            >地形<input type="range" data-alpha="terrain" /><output></output
+          ></label>
+          <label
+            >建物<input type="range" data-alpha="plateau" /><output></output
+          ></label>
+          <button id="opaque">すべて100%に戻す</button>
+        </details>
+        <small>LAYERS</small>
+        <label
+          >建物の立体表示<input type="checkbox" id="buildings" checked
+        /></label>
+        <label id="vectorRow" hidden>建物の詳細度<select id="vectorLOD"><option value="auto">自動</option><option value="full">全件</option><option value="medium">中</option><option value="low">軽量</option></select></label>
+        <output id="vectorInfo" hidden></output>
+        <label>地名・施設名<input type="checkbox" id="labels" checked /></label>
+        <label>地形 DEM<input type="checkbox" id="dem" /></label>
+        <label>PLATEAU 都市モデル<input type="checkbox" id="plateau" /></label>
+        <div id="lodBox" hidden>
+          <div id="lodModes" role="group" aria-label="建物の詳細度">
+            <button data-lod="auto" aria-pressed="true">自動</button
+            ><button data-lod="lod1" aria-pressed="false">LOD1</button
+            ><button data-lod="lod2" aria-pressed="false">LOD2</button>
+          </div>
+          <output id="lodState"></output>
+          <label
+            >建物描画の最適化<input id="culling" type="checkbox" checked
+          /></label>
+          <output id="cullState"></output>
+          <output id="gpuTimes" hidden></output>
+        </div>
+        <label hidden id="snapLabel"
+          >建物を地面に合わせる<input type="checkbox" id="snap"
+        /></label>
+        <div id="altitude" hidden></div>
+        <button id="mountain">富士山の地形を見る</button>
+        <div id="info">Japan PMTiles　/　2026.08.06</div>
+      </section>
+    </aside>
+    <nav>
+      <button id="north" title="北を上に">
+        <svg width="24" viewBox="0 0 24 24">
+          <path fill="#dc594d" d="M12 0 6 13l6-2 6 2Z" />
+          <path fill="#81909d" d="M12 24 6 13l6-2 6 2Z" />
+        </svg></button
+      ><button id="plus" title="拡大">＋</button
+      ><button id="minus" title="縮小">−</button
+      ><button id="home" title="日本全国">全国</button>
+    </nav>
+    <div id="readout">読み込み中…</div>
+    <div id="terrainCredit" hidden></div>
+    <div id="credit" hidden>© OpenStreetMap contributors　/　2026.08.06</div>
+    <div id="notice" role="status" hidden></div>
+    <script type="module" src="/apps/explorer/main.ts"></script>
+  </body>
+</html>

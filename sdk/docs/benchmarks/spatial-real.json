@@ -1,0 +1,39 @@
+{
+  "result": {
+    "points": 16,
+    "trianglesPerPoint": 13261,
+    "buildings": 266,
+    "fullMs": 0.8125,
+    "coldBatchMs": 6.5,
+    "warmMs": 0.10187499970197678,
+    "maxDistanceError": 0
+  },
+  "overlap": {
+    "perf": {
+      "cpuP95": 8.5,
+      "gpuWithUploadP95": null,
+      "gpuWithoutUploadP95": 3.838333,
+      "gpuP95": 3.838333,
+      "frames": 90,
+      "fps": 60,
+      "p95": 16.799999999999272,
+      "missedRatio": 0,
+      "draws": 5,
+      "tex": 6
+    },
+    "metrics": {
+      "maps": 2,
+      "contexts": 1,
+      "peakContexts": 1,
+      "transparencyLayers": 2,
+      "textureBytes": 1327104,
+      "renders": 1,
+      "hits": 1,
+      "demLoads": 0,
+      "demHits": 0,
+      "streams": 6,
+      "decoded": 65,
+      "tileBytes": 47500380
+    }
+  }
+}

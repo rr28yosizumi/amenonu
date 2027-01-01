@@ -1,0 +1,183 @@
+#sections {
+  display: grid;
+  grid-template-columns: 1fr 354px;
+  grid-template-rows: 62px minmax(0, 1fr);
+  height: 100dvh;
+  color: #eaf4f6;
+  background: #102638;
+}
+#sections header {
+  height: auto;
+  grid-column: 1/-1;
+  justify-content: space-between;
+}
+#sections a {
+  color: #afdfdf;
+  text-decoration: none;
+}
+#sections section {
+  padding: 20px;
+  overflow: auto;
+  min-height: 0;
+  background: #142f43;
+  border-left: 1px solid #365669;
+}
+#sections h2 {
+  font-size: 19px;
+  margin: 20px 0 12px;
+}
+#sections small,
+#sections span,
+#sections output {
+  color: #72e3d3;
+  font-variant-numeric: tabular-nums;
+}
+#sections small {
+  float: right;
+  font-size: 12px;
+}
+#ground {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  min-height: 0;
+}
+#sections .switch {
+  display: flex;
+  gap: 5px;
+  margin: 9px 0;
+}
+#sections .switch > *,
+#sections select,
+#sections #xr {
+  flex: 1;
+  text-align: center;
+  font-size: 13px;
+  white-space: nowrap;
+  padding: 10px 5px;
+  border: 0;
+  background: #23465c;
+  color: #eefaff;
+  border-radius: 7px;
+}
+#sections .switch a[aria-current="true"],
+#sections #xr {
+  background: #5be7c6;
+  color: #102638;
+}
+#sections #xr {
+  flex: none;
+  padding: 9px 17px;
+}
+#sections button:hover {
+  filter: brightness(1.25);
+}
+#sections select {
+  width: 100%;
+  font-size: 14px;
+}
+#sections label:not([hidden]) {
+  display: grid;
+  grid-template-columns: 68px 1fr 60px;
+  gap: 5px;
+  align-items: center;
+  margin: 11px 0;
+  font-size: 13px;
+}
+#sections input {
+  min-width: 0;
+  accent-color: #61dfc7;
+}
+#sections label span {
+  text-align: right;
+}
+#sections output {
+  display: block;
+  white-space: pre-line;
+  line-height: 1.8;
+  font-size: 13px;
+}
+#chart {
+  width: 100%;
+  background: repeating-linear-gradient(
+    0deg,
+    #0d2231,
+    #0d2231 24%,
+    #284356 25%
+  );
+  cursor: crosshair;
+  border-radius: 6px;
+}
+#sections h3 {
+  font-size: 14px;
+  margin: 16px 0 6px;
+}
+#sections p {
+  font-size: 12px;
+  color: #c1d6e3;
+  line-height: 1.6;
+}
+#sections #error {
+  color: #ffba98;
+}
+@media (max-width: 800px) {
+  #sections {
+    grid-template-columns: 1fr;
+    grid-template-rows: 52px 42% minmax(0, 1fr);
+  }
+  #sections section {
+    padding: 12px 18px;
+  }
+  #sections header {
+    padding: 0 10px;
+  }
+  #sections strong {
+    font-size: 16px;
+  }
+}
+#sections input[type="number"] {
+  width: 82px;
+  padding: 4px;
+  background: #0d2535;
+  color: #c6fffa;
+  border: 1px solid #427084;
+  border-radius: 4px;
+}
+#sections label[hidden] {
+  display: none;
+}
+#sections #result {
+  white-space: pre-line;
+  color: #ffd488;
+}
+#sections details {
+  margin: 10px 0 14px;
+  padding: 10px 12px;
+  background: #0d2535;
+  border-radius: 8px;
+}
+#sections summary {
+  cursor: pointer;
+  color: #9de6df;
+  font-size: 14px;
+}
+#sections details small {
+  float: none;
+  line-height: 1.5;
+}
+#fx select {
+  margin: 5px 0;
+}
+#fx small {
+  float: none;
+  display: block;
+}
+#fx input[type="datetime-local"] {
+  background: #0d2535;
+  color: #ddf9ff;
+  border: 1px solid #427084;
+  padding: 5px;
+}
+#fx output {
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0",
+  "crs": "OGC:CRS84",
+  "grid": {
+    "type": "h3",
+    "resolution": 10
+  },
+  "metric": {
+    "name": "sample_visits",
+    "unit": "件",
+    "aggregation": "count"
+  },
+  "time": {
+    "startMs": 1735689600000,
+    "endMs": 1735693200000
+  },
+  "cells": [
+    {
+      "id": "8a2f5a32d95ffff",
+      "value": 42
+    },
+    {
+      "id": "8a2f5a32d94ffff",
+      "value": 0
+    }
+  ]
+}

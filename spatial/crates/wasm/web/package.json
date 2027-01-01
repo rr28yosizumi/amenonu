@@ -1,0 +1,23 @@
+{
+  "name": "amenonu-spatial-wasm",
+  "version": "0.9.0",
+  "private": true,
+  "type": "module",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js"
+    },
+    "./worker.js": "./worker.js",
+    "./native_bg.wasm": "./native_bg.wasm"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "native.js",
+    "worker.js",
+    "native_bg.wasm"
+  ]
+}

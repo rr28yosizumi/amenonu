@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amenonu Cube · 高度別の観測値</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; background: #eff5f4; color: #153541; font: 15px system-ui; }
+  main { display: grid; height: 100dvh; grid-template-rows: auto 1fr auto; }
+  header, footer { padding: 20px clamp(16px,5vw,80px); }
+  header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px }
+  h1 { margin: 4px 0; font-size: 22px }
+  small { color: #12655f; letter-spacing: .15em; font-weight: 700 }
+  #view { position: relative; min-height: 200px; }
+  #view canvas { display: block }
+  footer { background: white; display: grid; gap: 12px }
+  section { display: flex; align-items: center; gap: 14px; flex-wrap: wrap }
+  button, select { font: inherit; padding: 8px 14px; border-radius: 8px; border: 1px solid #aecac8; background: white; color: inherit }
+  button { cursor: pointer; color: white; background: #09635e; border: none }
+  input { flex: 1; min-width: 80px; accent-color: #09635e }
+  output { font-variant-numeric: tabular-nums; font-weight: 650 }
+  i { display: inline-block; width: 90px; height: 12px; background: linear-gradient(90deg,#a6dbd5,#53c5ab,#168e94,#1766a1,#504493) }
+  #pick { color: #41616c }
+</style>
+<main>
+  <header>
+    <div><small>AMENONU CUBE ／ 1.0</small><h1>高度別の観測値</h1>合成データ · 地表からの高さ</div>
+    <label>高度帯　<select id="band"><option value="">全高度</option></select></label>
+  </header>
+  <div id="view"></div>
+  <footer>
+    <section><button id="play">再生</button><output id="hour"></output><input id="time" type="range" min="0" max="7" value="0" aria-label="時刻"></section>
+    <section><span>0 <i></i> 9</span><span>灰色は欠損、空白は観測なし</span><span id="pick">セルを選択すると値を表示します</span></section>
+  </footer>
+</main>
+<script type="module" src="./main.ts"></script>
+</html>

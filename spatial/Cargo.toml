@@ -1,0 +1,14 @@
+[workspace]
+members = ["crates/core", "crates/cli", "crates/pipeline", "crates/files", "crates/db", "crates/wasm", "crates/python"]
+resolver = "3"
+
+[workspace.package]
+edition = "2024"
+version = "0.9.0"
+publish = false
+
+[workspace.dependencies]
+amenonu-spatial-core = { path = "crates/core" }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+h3o = "0.9"

@@ -1,0 +1,442 @@
+{
+  "capitalChecks": [
+    {
+      "code": 1,
+      "point": [
+        141.35,
+        43.06
+      ],
+      "base": 3,
+      "detail": 1
+    },
+    {
+      "code": 2,
+      "point": [
+        140.74,
+        40.82
+      ],
+      "base": 0,
+      "detail": 0
+    },
+    {
+      "code": 3,
+      "point": [
+        141.15,
+        39.7
+      ],
+      "base": 1,
+      "detail": 1
+    },
+    {
+      "code": 4,
+      "point": [
+        140.87,
+        38.27
+      ],
+      "base": 2,
+      "detail": 1
+    },
+    {
+      "code": 5,
+      "point": [
+        140.1,
+        39.72
+      ],
+      "base": 0,
+      "detail": 0
+    },
+    {
+      "code": 6,
+      "point": [
+        140.36,
+        38.24
+      ],
+      "base": 0,
+      "detail": 0
+    },
+    {
+      "code": 7,
+      "point": [
+        140.47,
+        37.75
+      ],
+      "base": 1,
+      "detail": 1
+    },
+    {
+      "code": 8,
+      "point": [
+        140.45,
+        36.34
+      ],
+      "base": 0,
+      "detail": 0
+    },
+    {
+      "code": 9,
+      "point": [
+        139.88,
+        36.57
+      ],
+      "base": 1,
+      "detail": 1
+    },
+    {
+      "code": 10,
+      "point": [
+        139.06,
+        36.39
+      ],
+      "base": 1,
+      "detail": 1
+    },
+    {
+      "code": 11,
+      "point": [
+        139.65,
+        35.86
+      ],
+      "base": 3,
+      "detail": 3
+    },
+    {
+      "code": 12,
+      "point": [
+        140.12,
+        35.6
+      ],
+      "base": 1,
+      "detail": 1
+    },
+    {
+      "code": 13,
+      "point": [
+        139.69,
+        35.69
+      ],
+      "base": 3,
+      "detail": 3
+    },
+    {
+      "code": 14,
+      "point": [
+        139.64,
+        35.45
+      ],
+      "base": 3,
+      "detail": 3
+    },
+    {
+      "code": 15,
+      "point": [
+        139.02,
+        37.9
+      ],
+      "base": 3,
+      "detail": 1
+    },
+    {
+      "code": 16,
+      "point": [
+        137.21,
+        36.7
+      ],
+      "base": 0,
+      "detail": 0
+    },
+    {
+      "code": 17,
+      "point": [
+        136.63,
+        36.59
+      ],
+      "base": 1,
+      "detail": 1
+    },
+    {
+      "code": 18,
+      "point": [
+        136.22,
+        36.07
+      ],
+      "base": 0,
+      "detail": 0
+    },
+    {
+      "code": 19,
+      "point": [
+        138.57,
+        35.66
+      ],
+      "base": 1,
+      "detail": 1
+    },
+    {
+      "code": 20,
+      "point": [
+        138.18,
+        36.65
+      ],
+      "base": 1,
+      "detail": 0
+    },
+    {
+      "code": 21,
+      "point": [
+        136.72,
+        35.39
+      ],
+      "base": 1,
+      "detail": 1
+    },
+    {
+      "code": 22,
+      "point": [
+        138.38,
+        34.98
+      ],
+      "base": 2,
+      "detail": 1
+    },
+    {
+      "code": 23,
+      "point": [
+        136.91,
+        35.18
+      ],
+      "base": 3,
+      "detail": 3
+    },
+    {
+      "code": 24,
+      "point": [
+        136.51,
+        34.73
+      ],
+      "base": 0,
+      "detail": 0
+    },
+    {
+      "code": 25,
+      "point": [
+        135.87,
+        35
+      ],
+      "base": 0,
+      "detail": 0
+    },
+    {
+      "code": 26,
+      "point": [
+        135.76,
+        35.02
+      ],
+      "base": 5,
+      "detail": 5
+    },
+    {
+      "code": 27,
+      "point": [
+        135.52,
+        34.69
+      ],
+      "base": 3,
+      "detail": 3
+    },
+    {
+      "code": 28,
+      "point": [
+        135.18,
+        34.69
+      ],
+      "base": 0,
+      "detail": 0
+    },
+    {
+      "code": 29,
+      "point": [
+        135.83,
+        34.69
+      ],
+      "base": 0,
+      "detail": 0
+    },
+    {
+      "code": 30,
+      "point": [
+        135.17,
+        34.23
+      ],
+      "base": 1,
+      "detail": 1
+    },
+    {
+      "code": 31,
+      "point": [
+        134.24,
+        35.5
+      ],
+      "base": 1,
+      "detail": 1
+    },
+    {
+      "code": 32,
+      "point": [
+        133.05,
+        35.47
+      ],
+      "base": 1,
+      "detail": 1
+    },
+    {
+      "code": 33,
+      "point": [
+        133.93,
+        34.66
+      ],
+      "base": 2,
+      "detail": 1
+    },
+    {
+      "code": 34,
+      "point": [
+        132.46,
+        34.4
+      ],
+      "base": 4,
+      "detail": 3
+    },
+    {
+      "code": 35,
+      "point": [
+        131.47,
+        34.19
+      ],
+      "base": 0,
+      "detail": 0
+    },
+    {
+      "code": 36,
+      "point": [
+        134.56,
+        34.07
+      ],
+      "base": 1,
+      "detail": 1
+    },
+    {
+      "code": 37,
+      "point": [
+        134.04,
+        34.34
+      ],
+      "base": 1,
+      "detail": 1
+    },
+    {
+      "code": 38,
+      "point": [
+        132.77,
+        33.84
+      ],
+      "base": 1,
+      "detail": 1
+    },
+    {
+      "code": 39,
+      "point": [
+        133.53,
+        33.56
+      ],
+      "base": 1,
+      "detail": 1
+    },
+    {
+      "code": 40,
+      "point": [
+        130.42,
+        33.6
+      ],
+      "base": 1,
+      "detail": 1
+    },
+    {
+      "code": 41,
+      "point": [
+        130.3,
+        33.25
+      ],
+      "base": 0,
+      "detail": 0
+    },
+    {
+      "code": 42,
+      "point": [
+        129.87,
+        32.75
+      ],
+      "base": 0,
+      "detail": 0
+    },
+    {
+      "code": 43,
+      "point": [
+        130.74,
+        32.79
+      ],
+      "base": 2,
+      "detail": 1
+    },
+    {
+      "code": 44,
+      "point": [
+        131.61,
+        33.24
+      ],
+      "base": 0,
+      "detail": 0
+    },
+    {
+      "code": 45,
+      "point": [
+        131.42,
+        31.91
+      ],
+      "base": 0,
+      "detail": 0
+    },
+    {
+      "code": 46,
+      "point": [
+        130.56,
+        31.56
+      ],
+      "base": 0,
+      "detail": 0
+    },
+    {
+      "code": 47,
+      "point": [
+        127.68,
+        26.21
+      ],
+      "base": 1,
+      "detail": 1
+    }
+  ],
+  "lod1": 448,
+  "lod2": 301,
+  "light": 273,
+  "joined": 301,
+  "prefectures": 45,
+  "prefectures2": 44,
+  "centers": 749,
+  "iterations": 7490,
+  "visited": 448,
+  "selected": 301,
+  "fallback": 1070,
+  "maxBase": 5,
+  "maxHigh": 2,
+  "p95ms": 0.00837500000000091,
+  "totalMs": 46.41875099999969
+}

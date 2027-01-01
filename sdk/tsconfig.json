@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "stripInternal": true,
+    "noUnusedLocals": true,
+    "target": "ES2022",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "skipLibCheck": true,
+    "declaration": true,
+    "rootDir": "src",
+    "outDir": "dist",
+    "types": ["webxr"]
+  },
+  "include": ["src"]
+}

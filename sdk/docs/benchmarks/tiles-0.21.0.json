@@ -1,0 +1,97 @@
+{
+  "browser": "159.0.8154.113",
+  "rows": [
+    {
+      "tiling": "off",
+      "createMs": 21.59999990463257,
+      "bindMs": 17.90000009536743,
+      "candidates": 20000,
+      "ids": [
+        "0"
+      ],
+      "p50": 1.8000001907348633,
+      "p95": 2,
+      "render": {
+        "cpuP95": 0.8999998569488525,
+        "gpuWithUploadP95": null,
+        "gpuWithoutUploadP95": 0.480375,
+        "gpuP95": 0.480375,
+        "frames": 90,
+        "fps": 60.00400026668445,
+        "p95": 16.799999999999955,
+        "missedRatio": 0,
+        "draws": 8,
+        "tex": 2
+      }
+    },
+    {
+      "tiling": "auto",
+      "createMs": 31.700000047683716,
+      "bindMs": 0.09999990463256836,
+      "candidates": 1,
+      "ids": [
+        "0"
+      ],
+      "p50": 0,
+      "p95": 0.09999990463256836,
+      "render": {
+        "cpuP95": 0.8999998569488525,
+        "gpuWithUploadP95": null,
+        "gpuWithoutUploadP95": 0.45825,
+        "gpuP95": 0.45825,
+        "frames": 90,
+        "fps": 60,
+        "p95": 16.799999999999727,
+        "missedRatio": 0,
+        "draws": 8,
+        "tex": 2
+      }
+    },
+    {
+      "tiling": "auto",
+      "createMs": 19.799999952316284,
+      "bindMs": 0,
+      "candidates": 1,
+      "ids": [
+        "0"
+      ],
+      "p50": 0,
+      "p95": 0.09999990463256836,
+      "render": {
+        "cpuP95": 0.7999999523162842,
+        "gpuWithUploadP95": null,
+        "gpuWithoutUploadP95": 0.522125,
+        "gpuP95": 0.522125,
+        "frames": 90,
+        "fps": 60,
+        "p95": 16.800000000000182,
+        "missedRatio": 0,
+        "draws": 8,
+        "tex": 2
+      }
+    },
+    {
+      "tiling": "off",
+      "createMs": 32.89999985694885,
+      "bindMs": 22.40000009536743,
+      "candidates": 20000,
+      "ids": [
+        "0"
+      ],
+      "p50": 1.8999998569488525,
+      "p95": 2.200000047683716,
+      "render": {
+        "cpuP95": 0.6000001430511475,
+        "gpuWithUploadP95": null,
+        "gpuWithoutUploadP95": 0.467875,
+        "gpuP95": 0.467875,
+        "frames": 90,
+        "fps": 60.00400026668446,
+        "p95": 16.700000000000728,
+        "missedRatio": 0,
+        "draws": 8,
+        "tex": 2
+      }
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>街の光と人の流れ · Amenonu</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin:0; color:#193639; background:#ebf0ed; font:15px system-ui,sans-serif; font-variant-numeric:tabular-nums }
+  main { height:100dvh; display:grid; grid-template-rows:auto minmax(310px,1fr) auto }
+  header, footer { padding:20px 5vw }
+  header, section, nav { display:flex; align-items:center; gap:16px }
+  header { justify-content:space-between }
+  small { font-size:12px; font-weight:600; letter-spacing:.12em; color:#35615c }
+  h1 { font-size:clamp(20px,3vw,30px); margin:4px 0 }
+  #view { position:relative; min-width:0 }
+  canvas { display:block }
+  aside { text-align:right; line-height:1.9 }
+  #sun { display:block; font-weight:650 }
+  #sun::before { content:""; display:inline-block; width:12px; height:12px; border-radius:50%; margin-right:7px; background:#f3a52c }
+  #sun[data-night=true]::before { background:#475781 }
+  footer { display:grid; gap:16px; background:#fff }
+  section { flex-wrap:wrap }
+  nav { gap:6px; margin-left:auto }
+  button { border:1px solid #cad8d6; background:white; border-radius:8px; color:inherit; padding:8px 14px; font:inherit; cursor:pointer }
+  button:hover { background:#e8f4ef }
+  #play { background:#115f58; color:white; border-color:transparent; width:82px }
+  #hour { font-size:23px; font-weight:650 }
+  input { flex:1; min-width:70px; accent-color:#115f58 }
+  i { display:inline-block; width:110px; height:11px; background:linear-gradient(90deg,#9ce3dd,#3cb6ba,#177c9c,#34558e,#573873) }
+  #pick { color:#4b6769 }
+  @media(max-width:660px) {
+    body { font-size:13px }
+    header,footer { padding:12px 4vw }
+    header,section { gap:9px }
+    button { padding:6px 12px }
+    nav { width:100% }
+    nav button { flex:1 }
+    #play { width:64px }
+    #hour { font-size:19px }
+    aside { font-size:12px }
+    small { font-size:10px }
+  }
+</style>
+<main>
+  <header>
+    <div><small>AMENONU　/　CUBE + DAYLIGHT</small><h1>街の光と人の流れ</h1>東京 · 2026年6月21日 · 合成データ</div>
+    <aside><output id="sun"></output><output id="count"></output></aside>
+  </header>
+  <div id="view"></div>
+  <footer>
+    <section>
+      <button id="play">再生</button>
+      <output id="hour"></output> JST
+      <input id="time" aria-label="日本時間" type="range" min="0" max="959" value="120">
+      <nav aria-label="時刻を選ぶ">
+        <button data-hour="7">朝</button><button data-hour="12">昼</button>
+        <button data-hour="17">夕</button><button data-hour="20">夜</button>
+      </nav>
+    </section>
+    <section><span>15分ごとの通行量</span><span>0 <i></i> 100 人</span><span id="pick">色付きの区画を選択できます</span></section>
+  </footer>
+</main>
+<script type="module" src="./main.ts"></script>
+</html>

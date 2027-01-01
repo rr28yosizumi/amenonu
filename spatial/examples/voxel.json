@@ -1,0 +1,22 @@
+{
+  "dataset": {
+    "schemaVersion": "1.0",
+    "crs": "OGC:CRS84",
+    "grid": {
+      "type": "h3",
+      "resolution": 10
+    },
+    "metric": {
+      "name": "sample_total",
+      "unit": "件",
+      "aggregation": "sum"
+    },
+    "cells": []
+  },
+  "vertical": {
+    "minM": -10,
+    "maxM": 25,
+    "stepM": 10,
+    "reference": "ground"
+  }
+}

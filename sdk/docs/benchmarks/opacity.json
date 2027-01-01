@@ -1,0 +1,133 @@
+{
+  "browser": "159.0.8154.113",
+  "viewport": {
+    "width": 1280,
+    "height": 880
+  },
+  "results": [
+    {
+      "global": 1,
+      "city": 1,
+      "frames": 240,
+      "fps": 60.001500037500946,
+      "p95": 16.700000000000728,
+      "missedRatio": 0,
+      "cpuP95": 1.7000000476837158,
+      "gpuP95": 1.733583,
+      "drawCalls": 67,
+      "triangles": 331085,
+      "copies": 7,
+      "grounded": 0,
+      "terrain": "ready",
+      "ellipsoidHeight": 40.29999923706055,
+      "demRequests": 2,
+      "demTiles": 2,
+      "lod": {
+        "mode": "auto",
+        "distance": 1782.1720513170733,
+        "pressure": false,
+        "requesting": true,
+        "detailRegions": 2,
+        "detailTiles": 54,
+        "buildings": 806,
+        "matched": 806,
+        "unsupported": 0,
+        "passes": 62,
+        "cacheBytes": 47500380,
+        "failures": 0
+      },
+      "regions": 4,
+      "tiles": 11
+    },
+    {
+      "global": 0.6,
+      "city": 1,
+      "frames": 240,
+      "fps": 60.00300015000751,
+      "p95": 16.700000000000728,
+      "missedRatio": 0,
+      "cpuP95": 1.7999999523162842,
+      "gpuP95": 1.782541,
+      "drawCalls": 68,
+      "triangles": 331087,
+      "copies": 7,
+      "grounded": 0,
+      "terrain": "ready",
+      "ellipsoidHeight": 40.29999923706055,
+      "demRequests": 2,
+      "demTiles": 2,
+      "lod": {
+        "mode": "auto",
+        "distance": 1782.1720513170733,
+        "pressure": false,
+        "requesting": true,
+        "detailRegions": 2,
+        "detailTiles": 54,
+        "buildings": 806,
+        "matched": 806,
+        "unsupported": 0,
+        "passes": 62,
+        "cacheBytes": 47500380,
+        "failures": 0
+      },
+      "regions": 4,
+      "tiles": 11
+    },
+    {
+      "global": 0.6,
+      "city": 0.5,
+      "frames": 240,
+      "fps": 60.00150003750097,
+      "p95": 16.799999999999272,
+      "missedRatio": 0,
+      "cpuP95": 2.1999998092651367,
+      "gpuP95": 1.801541,
+      "drawCalls": 68,
+      "triangles": 331087,
+      "copies": 7,
+      "grounded": 0,
+      "terrain": "ready",
+      "ellipsoidHeight": 40.29999923706055,
+      "demRequests": 2,
+      "demTiles": 2,
+      "lod": {
+        "mode": "auto",
+        "distance": 1782.1720513170733,
+        "pressure": false,
+        "requesting": true,
+        "detailRegions": 2,
+        "detailTiles": 54,
+        "buildings": 806,
+        "matched": 806,
+        "unsupported": 0,
+        "passes": 62,
+        "cacheBytes": 47500380,
+        "failures": 0
+      },
+      "regions": 4,
+      "tiles": 11
+    }
+  ],
+  "layers": {
+    "both": {
+      "single": 69872,
+      "overlap": 136684,
+      "opaque": 0
+    },
+    "buildings": {
+      "single": 156856,
+      "overlap": 0,
+      "opaque": 0
+    },
+    "none": {
+      "single": 0,
+      "overlap": 0,
+      "opaque": 0
+    },
+    "group": {
+      "single": 0,
+      "overlap": 0,
+      "opaque": 206556
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "protocol": "amenonu-live/1",
+  "type": "scene",
+  "session": "demo",
+  "binding": "observations-h3",
+  "revision": 1,
+  "order": 0,
+  "opacity": 1,
+  "scale": {
+    "domain": [
+      0,
+      100
+    ],
+    "maxHeightM": 100
+  },
+  "stats": {
+    "included": 3,
+    "missing": 1,
+    "outside": 0,
+    "outOfTime": 1
+  },
+  "dataset": {
+    "schemaVersion": "1.0",
+    "crs": "OGC:CRS84",
+    "grid": {
+      "type": "h3",
+      "resolution": 10
+    },
+    "metric": {
+      "aggregation": "sum",
+      "name": "sample_total",
+      "unit": "件"
+    },
+    "time": {
+      "startMs": 1735689600000,
+      "endMs": 1735693200000
+    },
+    "cells": [
+      {
+        "id": "8a2f5a32d95ffff",
+        "value": 42
+      }
+    ]
+  }
+}

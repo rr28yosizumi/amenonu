@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+build/
+.venv/
+.DS_Store
+
+/amenonu_qgis/viewer.js
+/amenonu_qgis/AMENONU_LICENSE.txt
+/amenonu_qgis/NOTICE
+/amenonu_qgis/THIRD_PARTY_NOTICES.txt

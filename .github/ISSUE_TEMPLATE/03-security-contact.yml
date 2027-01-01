@@ -1,0 +1,18 @@
+name: Security contact / 非公開窓口の依頼
+description: Only request a private reporting channel. 脆弱性の詳細は記入しないでください。
+title: "Please enable private vulnerability reporting"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue will be public. Use only if GitHub private reporting is unavailable.
+        Leave the title unchanged. Do not post technical details, contact information or attachments.
+        この依頼は公開されます。非公開報告が使えない場合のみ、件名を変えずに送信してください。
+        技術情報・メールアドレス・添付ファイルは不要です。
+  - type: checkboxes
+    id: request
+    attributes:
+      label: Request / 依頼
+      options:
+        - label: Please provide a private reporting channel. 非公開の報告窓口を案内してください。
+          required: true

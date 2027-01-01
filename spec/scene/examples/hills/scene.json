@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "amenonu-scene/1.0-draft.1",
+  "id": "hills",
+  "revision": 1,
+  "title": "合成斜面と地上施設",
+  "crs": "OGC:CRS84",
+  "vertical": {"datum": "local-demo", "unit": "m"},
+  "bounds": [[139.0, 35.0], [139.002, 35.002]],
+  "origin": [139.001, 35.001],
+  "delivery": "package",
+  "assets": [
+    {"id": "hill", "revision": 1, "format": "dem-json", "path": "assets/hill.json", "credit": "Amenonu 合成データ", "license": "Apache-2.0", "redistributable": true},
+    {"id": "stations", "revision": 1, "format": "geojson", "path": "assets/stations.geojson", "credit": "Amenonu 合成データ", "license": "Apache-2.0", "redistributable": true}
+  ],
+  "layers": [
+    {"id": "terrain", "name": "地形", "asset": "hill", "opacity": 1},
+    {"id": "poi", "name": "地上施設", "asset": "stations", "opacity": 0.8, "color": "#245978", "labelField": "name", "height": {"reference": "ground", "field": "height_m"}}
+  ],
+  "presets": [
+    {"id": "overview", "mode": "desktop", "center": [139.001, 35.001], "zoom": 18, "bearingDeg": 0, "relief": 5, "visible": ["terrain","poi"], "quality": "high", "requires": []},
+    {"id": "model", "mode": "vr-table", "center": [139.001, 35.001], "zoom": 18, "bearingDeg": 30, "relief": 1, "visible": ["terrain","poi"], "modelWidthM": 0.8, "quality": "medium", "requires": ["local-floor"]},
+    {"id": "walk", "mode": "vr-field", "center": [139.001, 35.001], "zoom": 18, "bearingDeg": 90, "relief": 1, "visible": ["terrain","poi"], "start": [139.001, 35.001], "quality": "medium", "requires": ["local-floor"]},
+    {"id": "desk", "mode": "ar-table", "center": [139.001, 35.001], "zoom": 18, "bearingDeg": 0, "relief": 1, "visible": ["terrain"], "modelWidthM": 0.6, "placement": "fixed", "quality": "low", "requires": ["local-floor"]}
+  ],
+  "defaultPreset": "overview",
+  "profiles": [
+    {"id": "south-edge", "terrain": "terrain", "line": [[139.0, 35.0], [139.001, 35.0], [139.002, 35.0]]}
+  ]
+}

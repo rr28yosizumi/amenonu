@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://amenonu-spatial.invalid/spec/cube-v1.schema.json",
+  "title": "Amenonu Spatial Cube 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "config", "cells"],
+  "properties": {
+    "schemaVersion": {"const": "atlas-cube/1.0"},
+    "config": {"$ref": "#/$defs/config"},
+    "cells": {"type": "array", "items": {"$ref": "#/$defs/voxel"}}
+  },
+  "$defs": {
+    "config": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dataset"],
+      "anyOf": [{"required": ["timeStepMs"]}, {"required": ["vertical"]}],
+      "if": {"required": ["timeStepMs"]},
+      "then": {"properties": {"dataset": {"required": ["time"]}}},
+      "properties": {
+        "dataset": {"$ref": "grid-v1.schema.json", "properties": {"cells": {"maxItems": 0}}},
+        "timeStepMs": {"type": "integer", "minimum": 1, "maximum": 9007199254740991},
+        "vertical": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["minM", "maxM", "stepM", "reference"],
+          "properties": {
+            "minM": {"$ref": "#/$defs/metres"},
+            "maxM": {"$ref": "#/$defs/metres"},
+            "stepM": {"$ref": "#/$defs/metres", "exclusiveMinimum": 0},
+            "reference": {"type": "string", "pattern": "\\S"}
+          }
+        }
+      }
+    },
+    "metres": {"type": "number", "minimum": -1000000000, "maximum": 1000000000, "description": "Metres. The Rust validator enforces millimetre precision."},
+    "index": {"type": "integer", "minimum": 0, "maximum": 4294967294},
+    "voxel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "timeIndex", "zIndex", "value"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "timeIndex": {"$ref": "#/$defs/index"},
+        "zIndex": {"$ref": "#/$defs/index"},
+        "value": {"type": ["number","null"], "minimum": -9007199254740991, "maximum": 9007199254740991}
+      }
+    }
+  }
+}

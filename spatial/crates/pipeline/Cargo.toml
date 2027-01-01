@@ -1,0 +1,11 @@
+[package]
+name = "amenonu-spatial-pipeline"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+amenonu-spatial-core.workspace = true
+serde_json.workspace = true
+rayon = "1.11"
+rusqlite = { version = "0.37", features = ["bundled"] }

@@ -1,0 +1,380 @@
+[
+  {
+    "perf": {
+      "cpuP95": 3.1000001430511475,
+      "gpuWithUploadP95": null,
+      "gpuWithoutUploadP95": 5.700208,
+      "gpuP95": 5.700208,
+      "frames": 90,
+      "fps": 60.00400026668446,
+      "p95": 16.799999999999272,
+      "missedRatio": 0,
+      "draws": 10,
+      "tex": 6
+    },
+    "metrics": {
+      "maps": 2,
+      "contexts": 1,
+      "peakContexts": 1,
+      "transparencyLayers": 2,
+      "transparencyMode": "full",
+      "transparencyFragments": 0,
+      "transparencyBytes": 75497472,
+      "textureBytes": 1327104,
+      "renders": 1,
+      "hits": 1,
+      "demLoads": 0,
+      "demHits": 0,
+      "streams": 6,
+      "decoded": 65,
+      "tileBytes": 47500380
+    },
+    "lod": [
+      {
+        "mode": "lod2",
+        "distance": 2820.6374908740254,
+        "pressure": false,
+        "requesting": true,
+        "detailRegions": 2,
+        "detailTiles": 54,
+        "buildings": 821,
+        "culledTriangles": 44384,
+        "matched": 821,
+        "unsupported": 0,
+        "passes": 61,
+        "cacheBytes": 47500380,
+        "failures": 0
+      },
+      {
+        "mode": "lod1",
+        "distance": 2820.6374908740254,
+        "pressure": false,
+        "requesting": false,
+        "detailRegions": 0,
+        "detailTiles": 0,
+        "buildings": 0,
+        "culledTriangles": 48500,
+        "matched": 0,
+        "unsupported": 0,
+        "passes": 12,
+        "cacheBytes": 47500380,
+        "failures": 0
+      }
+    ]
+  },
+  {
+    "perf": {
+      "cpuP95": 3.299999952316284,
+      "gpuWithUploadP95": null,
+      "gpuWithoutUploadP95": 5.99425,
+      "gpuP95": 5.99425,
+      "frames": 90,
+      "fps": 60,
+      "p95": 16.799999999999272,
+      "missedRatio": 0,
+      "draws": 10,
+      "tex": 6
+    },
+    "metrics": {
+      "maps": 2,
+      "contexts": 1,
+      "peakContexts": 1,
+      "transparencyLayers": 2,
+      "transparencyMode": "crop",
+      "transparencyFragments": 0,
+      "transparencyBytes": 55312384,
+      "textureBytes": 1327104,
+      "renders": 1,
+      "hits": 1,
+      "demLoads": 0,
+      "demHits": 0,
+      "streams": 6,
+      "decoded": 65,
+      "tileBytes": 47500380
+    },
+    "lod": [
+      {
+        "mode": "lod2",
+        "distance": 2820.6374908740254,
+        "pressure": false,
+        "requesting": true,
+        "detailRegions": 2,
+        "detailTiles": 54,
+        "buildings": 821,
+        "culledTriangles": 44384,
+        "matched": 821,
+        "unsupported": 0,
+        "passes": 61,
+        "cacheBytes": 47500380,
+        "failures": 0
+      },
+      {
+        "mode": "lod1",
+        "distance": 2820.6374908740254,
+        "pressure": false,
+        "requesting": false,
+        "detailRegions": 0,
+        "detailTiles": 0,
+        "buildings": 0,
+        "culledTriangles": 48500,
+        "matched": 0,
+        "unsupported": 0,
+        "passes": 12,
+        "cacheBytes": 47500380,
+        "failures": 0
+      }
+    ]
+  },
+  {
+    "perf": {
+      "cpuP95": 3.0999999046325684,
+      "gpuWithUploadP95": null,
+      "gpuWithoutUploadP95": 6.067249,
+      "gpuP95": 6.067249,
+      "frames": 90,
+      "fps": 60,
+      "p95": 16.799999999999272,
+      "missedRatio": 0,
+      "draws": 10,
+      "tex": 6
+    },
+    "metrics": {
+      "maps": 2,
+      "contexts": 1,
+      "peakContexts": 1,
+      "transparencyLayers": 2,
+      "transparencyMode": "crop",
+      "transparencyFragments": 0,
+      "transparencyBytes": 55312384,
+      "textureBytes": 1327104,
+      "renders": 1,
+      "hits": 1,
+      "demLoads": 0,
+      "demHits": 0,
+      "streams": 6,
+      "decoded": 65,
+      "tileBytes": 47500380
+    },
+    "lod": [
+      {
+        "mode": "lod2",
+        "distance": 2820.6374908740254,
+        "pressure": false,
+        "requesting": true,
+        "detailRegions": 2,
+        "detailTiles": 54,
+        "buildings": 821,
+        "culledTriangles": 44384,
+        "matched": 821,
+        "unsupported": 0,
+        "passes": 61,
+        "cacheBytes": 47500380,
+        "failures": 0
+      },
+      {
+        "mode": "lod1",
+        "distance": 2820.6374908740254,
+        "pressure": false,
+        "requesting": false,
+        "detailRegions": 0,
+        "detailTiles": 0,
+        "buildings": 0,
+        "culledTriangles": 48500,
+        "matched": 0,
+        "unsupported": 0,
+        "passes": 12,
+        "cacheBytes": 47500380,
+        "failures": 0
+      }
+    ]
+  },
+  {
+    "perf": {
+      "cpuP95": 3.1000001430511475,
+      "gpuWithUploadP95": null,
+      "gpuWithoutUploadP95": 5.593958,
+      "gpuP95": 5.593958,
+      "frames": 90,
+      "fps": 60.00400026668446,
+      "p95": 16.700000000000728,
+      "missedRatio": 0,
+      "draws": 10,
+      "tex": 6
+    },
+    "metrics": {
+      "maps": 2,
+      "contexts": 1,
+      "peakContexts": 1,
+      "transparencyLayers": 2,
+      "transparencyMode": "full",
+      "transparencyFragments": 0,
+      "transparencyBytes": 75497472,
+      "textureBytes": 1327104,
+      "renders": 1,
+      "hits": 1,
+      "demLoads": 0,
+      "demHits": 0,
+      "streams": 6,
+      "decoded": 65,
+      "tileBytes": 47500380
+    },
+    "lod": [
+      {
+        "mode": "lod2",
+        "distance": 2820.6374908740254,
+        "pressure": false,
+        "requesting": true,
+        "detailRegions": 2,
+        "detailTiles": 54,
+        "buildings": 821,
+        "culledTriangles": 44384,
+        "matched": 821,
+        "unsupported": 0,
+        "passes": 61,
+        "cacheBytes": 47500380,
+        "failures": 0
+      },
+      {
+        "mode": "lod1",
+        "distance": 2820.6374908740254,
+        "pressure": false,
+        "requesting": false,
+        "detailRegions": 0,
+        "detailTiles": 0,
+        "buildings": 0,
+        "culledTriangles": 48500,
+        "matched": 0,
+        "unsupported": 0,
+        "passes": 12,
+        "cacheBytes": 47500380,
+        "failures": 0
+      }
+    ]
+  },
+  {
+    "perf": {
+      "cpuP95": 3,
+      "gpuWithUploadP95": null,
+      "gpuWithoutUploadP95": 5.77875,
+      "gpuP95": 5.77875,
+      "frames": 90,
+      "fps": 60.00800106680894,
+      "p95": 16.799999999999272,
+      "missedRatio": 0,
+      "draws": 10,
+      "tex": 6
+    },
+    "metrics": {
+      "maps": 2,
+      "contexts": 1,
+      "peakContexts": 1,
+      "transparencyLayers": 2,
+      "transparencyMode": "full",
+      "transparencyFragments": 0,
+      "transparencyBytes": 75497472,
+      "textureBytes": 1327104,
+      "renders": 1,
+      "hits": 1,
+      "demLoads": 0,
+      "demHits": 0,
+      "streams": 6,
+      "decoded": 65,
+      "tileBytes": 47500380
+    },
+    "lod": [
+      {
+        "mode": "lod2",
+        "distance": 2820.6374908740254,
+        "pressure": false,
+        "requesting": true,
+        "detailRegions": 2,
+        "detailTiles": 54,
+        "buildings": 821,
+        "culledTriangles": 44384,
+        "matched": 821,
+        "unsupported": 0,
+        "passes": 61,
+        "cacheBytes": 47500380,
+        "failures": 0
+      },
+      {
+        "mode": "lod1",
+        "distance": 2820.6374908740254,
+        "pressure": false,
+        "requesting": false,
+        "detailRegions": 0,
+        "detailTiles": 0,
+        "buildings": 0,
+        "culledTriangles": 48500,
+        "matched": 0,
+        "unsupported": 0,
+        "passes": 12,
+        "cacheBytes": 47500380,
+        "failures": 0
+      }
+    ]
+  },
+  {
+    "perf": {
+      "cpuP95": 3.299999952316284,
+      "gpuWithUploadP95": null,
+      "gpuWithoutUploadP95": 5.796208,
+      "gpuP95": 5.796208,
+      "frames": 90,
+      "fps": 60.004000266684386,
+      "p95": 16.799999999999272,
+      "missedRatio": 0,
+      "draws": 10,
+      "tex": 6
+    },
+    "metrics": {
+      "maps": 2,
+      "contexts": 1,
+      "peakContexts": 1,
+      "transparencyLayers": 2,
+      "transparencyMode": "crop",
+      "transparencyFragments": 0,
+      "transparencyBytes": 55312384,
+      "textureBytes": 1327104,
+      "renders": 1,
+      "hits": 1,
+      "demLoads": 0,
+      "demHits": 0,
+      "streams": 6,
+      "decoded": 65,
+      "tileBytes": 47500380
+    },
+    "lod": [
+      {
+        "mode": "lod2",
+        "distance": 2820.6374908740254,
+        "pressure": false,
+        "requesting": true,
+        "detailRegions": 2,
+        "detailTiles": 54,
+        "buildings": 821,
+        "culledTriangles": 44384,
+        "matched": 821,
+        "unsupported": 0,
+        "passes": 61,
+        "cacheBytes": 47500380,
+        "failures": 0
+      },
+      {
+        "mode": "lod1",
+        "distance": 2820.6374908740254,
+        "pressure": false,
+        "requesting": false,
+        "detailRegions": 0,
+        "detailTiles": 0,
+        "buildings": 0,
+        "culledTriangles": 48500,
+        "matched": 0,
+        "unsupported": 0,
+        "passes": 12,
+        "cacheBytes": 47500380,
+        "failures": 0
+      }
+    ]
+  }
+]

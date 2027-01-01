@@ -1,0 +1,79 @@
+{
+  "browser": "159.0.8154.113",
+  "loaded": true,
+  "first": 395.90000009536743,
+  "features": 7050,
+  "osaka": 135.4959,
+  "table": {
+    "frames": 142,
+    "fps": 59.9991549414797,
+    "p95": 16.700000000000273,
+    "missedRatio": 0,
+    "cpuP95": 0.6000001430511475,
+    "gpuP95": 1.907625,
+    "drawCalls": 2,
+    "triangles": 4,
+    "copies": 7,
+    "regions": 0,
+    "tiles": 0
+  },
+  "visible": true,
+  "samples": [
+    36,
+    -0.0014722392146398464,
+    1.2521628843649772,
+    197.08474878132483
+  ],
+  "city": {
+    "frames": 240,
+    "fps": 60.001500037500946,
+    "p95": 16.700000000000728,
+    "missedRatio": 0,
+    "cpuP95": 1.3999998569488525,
+    "gpuP95": 1.244624,
+    "drawCalls": 12,
+    "triangles": 4604,
+    "copies": 10,
+    "regions": 4,
+    "tiles": 10
+  },
+  "status": "visible",
+  "staticCopies": 0,
+  "motion": {
+    "frames": 720,
+    "fps": 60.003000150007495,
+    "p95": 16.799999999999272,
+    "lastWindow": {
+      "frames": 240,
+      "fps": 60.00300015000746,
+      "p95": 16.700000000000728,
+      "missedRatio": 0,
+      "cpuP95": 1,
+      "gpuP95": 3.109999,
+      "drawCalls": 13,
+      "triangles": 5302,
+      "copies": 126,
+      "regions": 4,
+      "tiles": 11
+    }
+  },
+  "osakaTiles": true,
+  "released": true,
+  "canvases": 0,
+  "offline": true,
+  "fixture": true,
+  "externalOffline": [],
+  "cycles": 10,
+  "ranges": 30,
+  "errors": [],
+  "warnings": [
+    "Geometry exceeds allowed extent, reduce your vector tile buffer size",
+    "Image \"_11\" could not be loaded. Please make sure you have added the image with map.addImage() ",
+    "Image \"pedestrian_polygon\" could not be loaded. Please make sure you have added the image with ",
+    "Image \"amenity_11\" could not be loaded. Please make sure you have added the image with map.addI",
+    "Image \"barrier_11\" could not be loaded. Please make sure you have added the image with map.addI",
+    "Image \"tourism_11\" could not be loaded. Please make sure you have added the image with map.addI",
+    "Image \"leisure_11\" could not be loaded. Please make sure you have added the image with map.addI",
+    "Image \"landuse_11\" could not be loaded. Please make sure you have added the image with map.addI"
+  ]
+}

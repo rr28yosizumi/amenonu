@@ -1,0 +1,903 @@
+import os
+import json
+from pathlib import Path
+import shutil
+from tempfile import TemporaryDirectory
+
+from qgis.PyQt.QtCore import QSettings, Qt, QUrl
+from qgis.PyQt.QtGui import QDesktopServices
+from qgis.PyQt.QtWidgets import (QCheckBox, QComboBox, QDockWidget, QFileDialog,
+                                 QFormLayout, QLabel, QLineEdit, QPushButton,
+                                 QSpinBox, QWidget, QTabWidget)
+try:
+    from qgis.PyQt.QtGui import QAction
+except ImportError:
+    from qgis.PyQt.QtWidgets import QAction
+from qgis.PyQt.QtWidgets import (QHBoxLayout, QListWidget, QListWidgetItem,
+                                 QScrollArea, QVBoxLayout)
+from qgis.core import QgsProject
+
+from .core import METHODS, PALETTES, GRIDS, grid_config, config, render_scene, validate_plan
+from .job import Job, probe, cancel_probe
+from .cube import cube_config, instant, validate_axes
+from datetime import datetime, timezone
+from .source import extract, supports, drawable, canvas_center
+
+TITLE = "Amenonu for QGIS"
+CLI_KEY = "Amenonu/SpatialCli"
+
+
+class Plugin:
+    def __init__(self, iface):
+        self.iface = iface
+        self.dock = None
+
+    def initGui(self):
+        self.action = QAction(TITLE, self.iface.mainWindow())
+        self.action.triggered.connect(self.open)
+        self.iface.addPluginToMenu(TITLE, self.action)
+
+    def open(self):
+        if self.dock is None:
+            self.dock = Dock(self.iface)
+            self.iface.addDockWidget(Qt.DockWidgetArea.RightDockWidgetArea, self.dock)
+        self.dock.refresh()
+        self.dock.show()
+        self.dock.raise_()
+
+    def unload(self):
+        self.iface.removePluginMenu(TITLE, self.action)
+        self.action.deleteLater()
+        if self.dock:
+            self.dock.shutdown()
+            self.iface.removeDockWidget(self.dock)
+            self.dock.deleteLater()
+            self.dock = None
+
+
+class Dock(QDockWidget):
+    def __init__(self, iface):
+        super().__init__(TITLE, iface.mainWindow())
+        self.setObjectName("AmenonuSpatialDock")
+        self.iface = iface
+        self.view_dock = None
+        self.canvas = iface.mapCanvas()
+        self.live = None
+        self.probe = None
+        self.job = None
+        self.watch = []
+        self.tmp = None
+        body = QWidget()
+        panel = QScrollArea()
+        panel.setWidgetResizable(True)
+        panel.setWidget(body)
+        outer = QVBoxLayout(body)
+        form = QFormLayout()
+        outer.addLayout(form)
+        self.cli = QLineEdit(str(QSettings().value(CLI_KEY, "") or shutil.which("amenonu-spatial") or ""))
+        self.cli.setPlaceholderText("amenonu-spatial の実行ファイル")
+        browse = QPushButton("参照…")
+        browse.clicked.connect(self.browse)
+        form.addRow(self.cli, browse)
+        self.layers, self.methods, self.fields = QComboBox(), QComboBox(), QComboBox()
+        self.kind, self.mesh, self.palette = QComboBox(), QComboBox(), QComboBox()
+        for combo, choices in ((self.methods, METHODS), (self.kind, GRIDS), (self.palette, PALETTES)):
+            for key, label in choices.items():
+                combo.addItem(label, key)
+        for size in (250, 500, 1000):
+            self.mesh.addItem(f"{size} m", size)
+
+        def number(low, high, value, suffix=""):
+            box = QSpinBox()
+            box.setRange(low, high)
+            box.setValue(value)
+            box.setSuffix(suffix)
+            return box
+
+        self.resolution = number(0, 15, 10)
+        self.size = number(1, 100000, 100, " m")
+        self.rings = number(0, 31, 5)
+        self.center = QLineEdit()
+        self.center.setPlaceholderText("経度, 緯度")
+        origin = QPushButton("地図中心")
+        origin.clicked.connect(self.set_center)
+        self.height = number(0, 100000, 0, " m")
+        self.height.setSpecialValueText("自動")
+        self.opacity = number(0, 100, 100, " %")
+        self.visible = QCheckBox("キャンバスの表示範囲内のみ")
+        self.visible.setChecked(True)
+        self.title = QLineEdit()
+        self.title.setPlaceholderText("空欄なら元のレイヤー名")
+        self.base, self.dem = QComboBox(), QComboBox()
+        self.base_alpha = number(0, 100, 100, " %")
+        self.relief = number(1, 20, 1, " 倍")
+        self.ground_only = QCheckBox("背景・地形だけを表示")
+        form.addRow("背景ラスタ / XYZ", self.base)
+        form.addRow("背景の不透明度", self.base_alpha)
+        form.addRow("DEM（第1バンド・m）", self.dem)
+        form.addRow("地形の強調", self.relief)
+        form.addRow(self.ground_only)
+        form.addRow("元レイヤー", self.layers)
+        form.addRow(self.visible)
+        form.addRow("分析名", self.title)
+        form.addRow("表示形式", self.kind)
+        self.grid_rows = []
+        for key, label, control in (("h3", "H3 解像度", self.resolution),
+                                    ("jis-mesh", "区画サイズ", self.mesh),
+                                    ("square", "一辺", self.size),
+                                    ("square", "周数", self.rings),
+                                    ("square", origin, self.center)):
+            form.addRow(label, control)
+            self.grid_rows.append((key, form.labelForField(control), control))
+        form.addRow("集計", self.methods)
+        form.addRow("数値列", self.fields)
+        form.addRow("配色", self.palette)
+        form.addRow("最大表示高", self.height)
+        self.elevation = QComboBox()
+        form.addRow("高さ列 (m)", self.elevation)
+        self.base_height = number(0, 100000, 0, " m")
+        form.addRow("固定高・欠損時", self.base_height)
+        self.options = [(form.labelForField(c), c) for c in
+                        (self.methods, self.fields, self.palette, self.height, self.elevation, self.base_height)]
+        self.time_field, self.z_field = QComboBox(), QComboBox()
+        self.begin, self.end = QLineEdit(), QLineEdit()
+        for edit in (self.begin, self.end):
+            edit.setPlaceholderText("2025-01-01T00:00:00Z")
+        self.seconds = number(1, 86400, 3600, " 秒")
+        self.bottom = number(-100000, 100000, -100, " m")
+        self.top = number(-100000, 100000, 500, " m")
+        self.thickness = number(1, 100000, 10, " m")
+        self.axis_rows = []
+        for axis, label, control in (
+            (None, "時刻列", self.time_field), ("time", "開始（UTC）", self.begin),
+            ("time", "終了（除外）", self.end), ("time", "時間幅", self.seconds),
+            (None, "高度列（地表比）", self.z_field), ("z", "下限（深度は負）", self.bottom),
+            ("z", "上限（除外）", self.top), ("z", "Voxel 厚", self.thickness)):
+            form.addRow(label, control)
+            self.axis_rows.append((axis, form.labelForField(control), control))
+        for combo in (self.time_field, self.z_field):
+            combo.currentIndexChanged.connect(self.show_axes)
+        form.addRow("不透明度", self.opacity)
+
+        def buttons(*entries):
+            box = QHBoxLayout()
+            outer.addLayout(box)
+            for label, handler in entries:
+                button = QPushButton(label)
+                button.clicked.connect(handler)
+                box.addWidget(button)
+
+        buttons(("分析を追加", self.add_analysis), ("選択を更新", self.update_analysis))
+        self.analyses = QListWidget()
+        self.analyses.setMinimumHeight(90)
+        self.analyses.setMaximumHeight(154)
+        outer.addWidget(self.analyses)
+        buttons(("↑", lambda: self.move(-1)), ("↓", lambda: self.move(1)),
+                ("削除", self.remove_analysis), ("設定を保存", self.save_plans))
+        self.note = QLabel("一覧が空なら上の設定で単独表示。追加後はチェックした分析を表示します。")
+        self.note.setWordWrap(True)
+        outer.addWidget(self.note)
+        outer.addStretch()
+        self.scene_request = None
+        self.scene_tmp = None
+        self.wide = None
+        self.wide_button = QPushButton("広域配信用に分割…")
+        self.wide_button.clicked.connect(lambda: self.start(export=True, wide=True))
+        self.export_button = QPushButton("Amenonu Scene を書き出す…")
+        self.export_button.clicked.connect(lambda: self.start(export=True))
+        self.run = QPushButton("3Dビューを開く")
+        self.live_button = QPushButton("ライブ開始")
+        self.live_button.clicked.connect(self.toggle_live)
+        self.live_button.setToolTip("表示範囲・編集・時間設定に追従します。終了はライブ停止。")
+        self.stop = QPushButton("中止")
+        self.run.clicked.connect(self.start)
+        self.stop.clicked.connect(lambda: self.cancel())
+        self.status = QLabel()
+        self.status.setWordWrap(True)
+        # Keep cancellation and progress accessible on compact screens.
+        frame = QWidget()
+        layout = QVBoxLayout(frame)
+        self.tabs = QTabWidget()
+        self.tabs.addTab(panel, "分析設定")
+        layout.addWidget(self.tabs)
+        actions = QHBoxLayout()
+        actions.addWidget(self.run)
+        actions.addWidget(self.stop)
+        self.external = QCheckBox("外部ブラウザで開く（VR用）")
+        self.external.setToolTip("オフの場合はQGIS内の「Amenonu 3D」に表示します。")
+        layout.addWidget(self.external)
+        layout.addLayout(actions)
+        layout.addWidget(self.live_button)
+        scene_actions = QHBoxLayout()
+        scene_actions.addWidget(self.export_button)
+        scene_actions.addWidget(self.wide_button)
+        layout.addLayout(scene_actions)
+        layout.addWidget(self.status)
+        self.setWidget(frame)
+        self.editor = body
+        self.base.currentIndexChanged.connect(self.update_controls)
+        self.dem.currentIndexChanged.connect(self.update_controls)
+        self.ground_only.toggled.connect(self.update_controls)
+        self.layers.currentIndexChanged.connect(self.columns)
+        self.methods.currentIndexChanged.connect(self.update_controls)
+        self.kind.currentIndexChanged.connect(self.show_grid)
+        self.analyses.currentRowChanged.connect(self.edit_selected)
+        self.analyses.itemChanged.connect(self.update_controls)
+        self.canvas.layersChanged.connect(self.refresh)
+        self.canvas.scaleChanged.connect(self.refresh)
+        project = QgsProject.instance()
+        project.cleared.connect(self.clear)
+        project.layersWillBeRemoved.connect(self.cancel)
+        project.readProject.connect(self.restore_plans)
+        self.show_grid()
+        self.refresh()
+        self.restore_plans()
+
+    def set_center(self):
+        try:
+            x, y = canvas_center(self.canvas)
+            self.center.setText(f"{x:.10f}, {y:.10f}")
+        except Exception as error:
+            self.status.setText(str(error))
+
+    def show_axes(self, *_):
+        for axis, label, control in self.axis_rows:
+            show = self.kind.currentData() != "original" and (
+                not axis or bool((self.time_field if axis == "time" else self.z_field).currentData()))
+            label.setVisible(show)
+            control.setVisible(show)
+
+    def show_grid(self, *_):
+        self.show_axes()
+        for key, label, control in self.grid_rows:
+            label.setVisible(key == self.kind.currentData())
+            control.setVisible(key == self.kind.currentData())
+        original = self.kind.currentData() == "original"
+        for label, control in self.options:
+            show = original == (control in (self.elevation, self.base_height))
+            label.setVisible(show)
+            control.setVisible(show)
+        self.update_controls()
+        if self.kind.currentData() == "square" and not self.center.text():
+            self.set_center()
+
+    def browse(self):
+        path, _ = QFileDialog.getOpenFileName(self, "信頼できる Amenonu Spatial CLI を選択")
+        if path:
+            self.cli.setText(path)
+
+    def ground_options(self):
+        return dict(base=self.base.currentData() or "", dem=self.dem.currentData() or "",
+                    opacity=self.base_alpha.value(), scale=self.relief.value(),
+                    only=self.ground_only.isChecked())
+
+    def refresh_ground(self):
+        from qgis.core import QgsRasterLayer, QgsVectorTileLayer
+        options = self.ground_options()
+        for combo, key in ((self.base, "base"), (self.dem, "dem")):
+            combo.blockSignals(True)
+            combo.clear()
+            combo.addItem("なし", "")
+            if key == "base":
+                combo.addItem("表示中のラスタ・タイルを合成", "*")
+            for layer in QgsProject.instance().mapLayers().values():
+                if not layer.isValid():
+                    continue
+                if key == "base" and isinstance(layer, (QgsRasterLayer, QgsVectorTileLayer)):
+                    combo.addItem(layer.name(), layer.id())
+                elif (key == "dem" and isinstance(layer, QgsRasterLayer) and layer.bandCount()
+                      and layer.providerType() != "wms"):
+                    combo.addItem(layer.name(), layer.id())
+            combo.setCurrentIndex(max(0, combo.findData(options[key])))
+            combo.blockSignals(False)
+
+    def refresh(self, *_):
+        self.refresh_ground()
+        previous = self.layers.currentData()
+        self.layers.blockSignals(True)
+        self.layers.clear()
+        for layer in self.canvas.layers():
+            if drawable(layer) and layer.isInScaleRange(self.canvas.scale()):
+                self.layers.addItem(layer.name() + " · " + layer.id()[-6:], layer.id())
+        self.layers.setCurrentIndex(max(0, self.layers.findData(previous)))
+        self.layers.blockSignals(False)
+        if self.job and self.layers.currentData() != previous:
+            self.cancel()
+        self.columns()
+        if not self.job and not self.live:
+            self.status.setText("設定を確認し、3Dビューを開いてください。" if self.layers.count()
+                                else "表示するベクターレイヤーをQGISで有効にしてください。")
+
+    def layer(self):
+        return QgsProject.instance().mapLayer(self.layers.currentData() or "")
+
+    def columns(self, *_):
+        old = self.fields.currentText()
+        self.fields.clear()
+        layer = self.layer()
+        if drawable(layer) and layer.isInScaleRange(self.canvas.scale()):
+            self.fields.addItems([f.name() for f in layer.fields() if f.isNumeric()])
+        for combo in (self.time_field, self.z_field):
+            old_axis = combo.currentData()
+            combo.clear()
+            combo.addItem("使用しない", None)
+            if combo is self.z_field:
+                combo.addItem("ジオメトリ Z（m）", "@geometryZ")
+            if drawable(layer):
+                for f in layer.fields():
+                    if combo is self.time_field or f.isNumeric():
+                        combo.addItem(f.name(), f.name())
+            combo.setCurrentIndex(max(0, combo.findData(old_axis)))
+        old_height = self.elevation.currentData()
+        self.elevation.clear()
+        self.elevation.addItem("固定高", None)
+        for i in range(self.fields.count()):
+            field = self.fields.itemText(i)
+            self.elevation.addItem(field, field)
+        if old_height:
+            self.elevation.setCurrentIndex(max(0, self.elevation.findData(old_height)))
+        single = supports(layer)
+        self.kind.setEnabled(single)
+        if not single and drawable(layer):
+            self.kind.setCurrentIndex(self.kind.findData("original"))
+        if self.fields.findText(old) >= 0:
+            self.fields.setCurrentText(old)
+        self.update_controls()
+
+    def update_controls(self, *_):
+        numeric = self.kind.currentData() != "original" and self.methods.currentData() != "count"
+        self.fields.setEnabled(numeric)
+        self.editor.setEnabled(not self.job and not self.live)
+        self.external.setEnabled(not self.job and not self.live)
+        ok = self.layers.count() and (not numeric or self.fields.count())
+        if self.analyses.count():
+            ok = any(enabled for _, enabled in self.plans())
+        has_ground = bool(self.base.currentData() or self.dem.currentData())
+        if self.ground_only.isChecked() or (not self.layers.count() and not self.analyses.count()):
+            ok = has_ground
+        self.run.setEnabled(bool(ok and not self.job and not self.live))
+        self.export_button.setEnabled(self.run.isEnabled())
+        self.wide_button.setEnabled(self.run.isEnabled())
+        self.live_button.setEnabled(bool(self.live or (ok and not self.job)))
+        self.live_button.setText("ライブ停止" if self.live else "ライブ開始")
+        self.stop.setEnabled(bool(self.job))
+
+    def recipe(self):
+        layer = self.layer()
+        if self.kind.currentData() == "original" and drawable(layer):
+            return dict(source=layer.id(), name=self.title.text().strip() or layer.name(),
+                        method="original", field=self.elevation.currentData(), grid=grid_config("original"),
+                        visible=self.visible.isChecked(), palette="lagoon",
+                        height=self.base_height.value(), opacity=self.opacity.value())
+        if not supports(layer):
+            raise ValueError("点レイヤーを選択してください。")
+        method = self.methods.currentData()
+        field = self.fields.currentText() if method != "count" else None
+        if field == "":
+            raise ValueError("数値列を選択してください。")
+        kind = self.kind.currentData()
+        grid = grid_config(kind, self.resolution.value(),
+                           self.mesh.currentData() if kind == "jis-mesh" else self.size.value(),
+                           self.center.text().split(","), self.rings.value())
+        axes = {}
+        if self.time_field.currentData():
+            try:
+                axes["time"] = dict(field=self.time_field.currentData(), start=instant(self.begin.text()),
+                                    end=instant(self.end.text()), step=self.seconds.value()*1000)
+            except ValueError as e:
+                raise ValueError("開始・終了はISO 8601で入力してください。") from e
+        if self.z_field.currentData():
+            axes["z"] = dict(field=self.z_field.currentData(), start=self.bottom.value(),
+                             end=self.top.value(), step=self.thickness.value())
+        plan = dict(source=layer.id(), name=self.title.text().strip() or layer.name(),
+                    method=method, field=field, grid=grid, visible=self.visible.isChecked(),
+                    palette=self.palette.currentData(), height=self.height.value(),
+                    opacity=self.opacity.value())
+
+        if axes:
+            plan["axes"] = axes
+            cube_config(plan)
+        return plan
+
+    def plans(self):
+        for i in range(self.analyses.count()):
+            item = self.analyses.item(i)
+            yield item.data(Qt.ItemDataRole.UserRole), item.checkState() == Qt.CheckState.Checked
+
+    def put(self, plan, enabled=True, row=None):
+        item = QListWidgetItem()
+        item.setData(Qt.ItemDataRole.UserRole, plan)
+        item.setCheckState(Qt.CheckState.Checked if enabled else Qt.CheckState.Unchecked)
+        kind = GRIDS[plan["grid"]["type"]]
+        if "axes" in plan:
+            kind += (" · 時系列" if "time" in plan["axes"] else "") + (" · Voxel" if "z" in plan["axes"] else "")
+        item.setText(f'{plan["name"]}  ·  {kind}  ·  {METHODS.get(plan["method"], plan["field"] or "固定高")}')
+        item.setToolTip(f'{plan["source"]} / {plan["field"] or kind}')
+        if row is None:
+            self.analyses.addItem(item)
+        else:
+            self.analyses.takeItem(row)
+            self.analyses.insertItem(row, item)
+        self.analyses.setCurrentItem(item)
+        self.update_controls()
+
+    def add_analysis(self):
+        try:
+            self.put(self.recipe())
+            self.status.setText("分析を追加しました。設定を変えて別の分析も追加できます。")
+        except ValueError as error:
+            self.status.setText(str(error))
+
+    def update_analysis(self):
+        row = self.analyses.currentRow()
+        if row < 0:
+            self.status.setText("更新する分析を選択してください。")
+            return
+        try:
+            self.put(self.recipe(), list(self.plans())[row][1], row)
+            self.status.setText("分析を更新しました。")
+        except ValueError as error:
+            self.status.setText(str(error))
+
+    def remove_analysis(self):
+        row = self.analyses.currentRow()
+        if row >= 0:
+            self.analyses.takeItem(row)
+        self.update_controls()
+
+    def move(self, delta):
+        row = self.analyses.currentRow()
+        if row >= 0 and 0 <= row + delta < self.analyses.count():
+            item = self.analyses.takeItem(row)
+            self.analyses.insertItem(row + delta, item)
+            self.analyses.setCurrentItem(item)
+
+    def edit_selected(self, row):
+        if row < 0:
+            return
+        plan = self.analyses.item(row).data(Qt.ItemDataRole.UserRole)
+        self.layers.setCurrentIndex(self.layers.findData(plan["source"]))
+        self.title.setText(plan["name"])
+        axes = plan.get("axes", {})
+        for axis, combo in (("time", self.time_field), ("z", self.z_field)):
+            combo.setCurrentIndex(max(0, combo.findData(axes.get(axis, {}).get("field"))))
+        if "time" in axes:
+            t = axes["time"]
+            for key, edit in (("start", self.begin), ("end", self.end)):
+                edit.setText(datetime.fromtimestamp(t[key]/1000, timezone.utc).isoformat())
+            self.seconds.setValue(t["step"]//1000)
+        if "z" in axes:
+            z = axes["z"]
+            self.bottom.setValue(z["start"])
+            self.top.setValue(z["end"])
+            self.thickness.setValue(z["step"])
+        if plan["method"] == "original":
+            self.elevation.setCurrentIndex(max(0, self.elevation.findData(plan["field"])))
+            self.base_height.setValue(plan["height"])
+        else:
+            self.methods.setCurrentIndex(self.methods.findData(plan["method"]))
+        if plan["field"]:
+            self.fields.setCurrentIndex(self.fields.findText(plan["field"]))
+        grid = plan["grid"]
+        self.kind.setCurrentIndex(self.kind.findData(grid["type"]))
+        if grid["type"] == "square":
+            self.center.setText(", ".join(map(str, grid["center"])))
+            self.size.setValue(grid["size"])
+            self.rings.setValue(grid["rings"])
+        elif grid["type"] == "jis-mesh":
+            self.mesh.setCurrentIndex(self.mesh.findData(grid["size"]))
+        elif grid["type"] == "h3":
+            self.resolution.setValue(grid["resolution"])
+        self.visible.setChecked(plan["visible"])
+        self.palette.setCurrentIndex(self.palette.findData(plan["palette"]))
+        self.height.setValue(plan["height"])
+        self.opacity.setValue(plan["opacity"])
+        self.update_controls()
+
+    def save_plans(self):
+        project = QgsProject.instance()
+        for key, raw in self.unreadable.items():
+            if not project.writeEntry("Amenonu", key + "_backup", raw):
+                self.status.setText("元の設定を退避できなかったため、保存を中止しました。")
+                return
+        self.unreadable.clear()
+        project.writeEntry("Amenonu", "/groundV1", json.dumps(self.ground_options()))
+        project.writeEntry("Amenonu", "/analysesV1", json.dumps(list(self.plans()) + self.rejected))
+        self.status.setText("一覧を記録しました。QGISのプロジェクトも保存してください。")
+
+    def restore_plans(self, *_):
+        self.analyses.clear()
+        self.rejected = []
+        self.unreadable = {}
+        warnings = []
+        project = QgsProject.instance()
+        text, _ = project.readEntry("Amenonu", "/analysesV1", "[]")
+        ground, _ = project.readEntry("Amenonu", "/groundV1", "{}")
+        self.refresh_ground()
+        try:
+            g = json.loads(ground)
+            for combo,key in ((self.base,"base"),(self.dem,"dem")):
+                combo.setCurrentIndex(max(0, combo.findData(g.get(key,""))))
+            self.base_alpha.setValue(int(g.get("opacity",100)))
+            self.relief.setValue(int(g.get("scale",1)))
+            self.ground_only.setChecked(bool(g.get("only",False)))
+        except (TypeError, ValueError, AttributeError, OverflowError):
+            self.unreadable["/groundV1"] = ground
+            warnings.append("背景設定を読み込めませんでした。")
+            self.base.setCurrentIndex(0)
+            self.dem.setCurrentIndex(0)
+            self.base_alpha.setValue(100)
+            self.relief.setValue(1)
+            self.ground_only.setChecked(False)
+        try:
+            entries = json.loads(text)
+            if not isinstance(entries, list):
+                raise ValueError()
+        except (TypeError, ValueError):
+            self.unreadable["/analysesV1"] = text
+            warnings.append("保存済みの分析設定が不正です。")
+            entries = []
+        for entry in entries:
+            try:
+                plan, enabled = entry
+                validate_plan(plan)
+                if not isinstance(enabled, bool):
+                    raise ValueError()
+                self.put(plan, enabled)
+            except (TypeError, KeyError, ValueError, AttributeError, OverflowError, IndexError):
+                self.rejected.append(entry)
+        if self.rejected:
+            warnings.append(f"{len(entries)}件中{len(self.rejected)}件を読み込めませんでした。")
+        self.update_controls()
+        if warnings:
+            self.status.setText(" ".join(warnings))
+
+    def prepare(self):
+        exe = Path(self.cli.text().strip()).expanduser()
+        plans = [p for p, enabled in self.plans() if enabled]
+        if self.ground_only.isChecked() or (not self.analyses.count() and not self.layers.count()):
+            if not (self.base.currentData() or self.dem.currentData()):
+                raise ValueError("背景またはDEMを選択してください。")
+            self.exe = ""
+            return []
+        if not self.analyses.count():
+            plans = [self.recipe()]
+        if not plans:
+            raise ValueError("表示する分析をチェックしてください。")
+        if any(p["method"] != "original" for p in plans) and (
+                not exe.is_absolute() or not exe.is_file() or not os.access(exe, os.X_OK)):
+            raise ValueError("参照から Amenonu Spatial CLI の実行ファイルを指定してください。")
+        self.exe = str(exe) if self.cli.text().strip() else ""
+        validate_axes(plans)
+        return plans
+
+    def close_view(self):
+        view, self.view_dock = self.view_dock, None
+        if view:
+            view.detach()
+
+    def show_view(self, url, live=False):
+        if self.external.isChecked():
+            if not QDesktopServices.openUrl(url):
+                raise ValueError("既定のブラウザを開けません。")
+            self.close_view()
+            return
+        from .view_dock import ViewDock
+        try:
+            if self.view_dock is None:
+                self.view_dock = ViewDock(self)
+                self.iface.addDockWidget(Qt.DockWidgetArea.BottomDockWidgetArea, self.view_dock)
+                window = self.iface.mainWindow()
+                window.resizeDocks([self.view_dock], [int(window.height()*0.48)], Qt.Orientation.Vertical)
+            self.view_dock.display(url, live)
+        except Exception as e:
+            self.close_view()
+            raise ValueError(f"QGIS内で表示できません。「外部ブラウザで開く」を選択してください。 {e}") from e
+
+    def toggle_live(self):
+        if self.live:
+            self.stop_live()
+            return
+        if self.job:
+            return
+        try:
+            if self.probe:
+                return
+            plans = self.prepare()
+            if any(p["method"] != "original" for p in plans):
+                exe = self.exe
+                self.status.setText("CLI を確認中…")
+                probe(self, exe, lambda: self.open_live(plans, exe), self.status.setText)
+            else:
+                self.open_live(plans, self.exe)
+        except Exception as error:
+            self.status.setText(str(error))
+
+    def open_live(self, plans, exe):
+        try:
+            from .live import Live
+            if (self.prepare(), self.exe) != (plans, exe):
+                raise ValueError("設定が変更されました。再実行してください。")
+            self.live = Live(self, self.exe, plans)
+            url = self.live.start()
+            self.show_view(QUrl(url), live=True)
+            if self.exe:
+                QSettings().setValue(CLI_KEY, self.exe)
+            self.update_controls()
+        except Exception as error:
+            self.stop_live()
+            self.status.setText(str(error))
+
+    def stop_live(self):
+        if self.live:
+            live, self.live = self.live, None
+            live.stop()
+            self.close_view()
+            self.update_controls()
+            self.status.setText("ライブを停止しました。")
+
+    def start(self, *, export=False, wide=False):
+        if self.job or self.live or self.probe:
+            return
+        try:
+            plans = self.prepare()
+            if wide and any(p["method"] != "original" for p in plans):
+                raise ValueError("広域配信は背景・DEM・原形に対応します。格子・時空間集計を外してください。")
+            if export:
+                from .source import camera
+                options = self.ground_options()
+                keys = [key + ":" + options[key] for key in ("base", "dem") if options[key]]
+                keys.extend(json.dumps([p["source"], p["method"], p["field"], p["grid"]["type"],
+                                       sorted(p.get("axes", {}))]) for p in plans)
+                self.scene_request = (camera(self.canvas), keys, dict(options, scene_export=True, wide=wide))
+            self.queue, self.results = [], []
+            if export:
+                self.scene_tmp = TemporaryDirectory(prefix="amenonu-export-")
+            else:
+                self.cleanup_files()
+                self.tmp = TemporaryDirectory(prefix="amenonu-")
+            watched = set()
+            for p in plans:
+                validate_plan(p)
+                layer = QgsProject.instance().mapLayer(p["source"])
+                if not (drawable(layer) if p["method"] == "original" else supports(layer)) or layer not in self.canvas.layers() or not layer.isInScaleRange(self.canvas.scale()):
+                    raise ValueError(f'{p["name"]} の元レイヤーを表示するか、チェックを外してください。')
+                if p["field"] and p["field"] not in [f.name() for f in layer.fields() if f.isNumeric()]:
+                    raise ValueError(f'{p["name"]} の数値列を再設定してください。')
+                self.queue.append((dict(p, visible=True, clip=True) if export else p, layer))
+                if layer.id() not in watched:
+                    watched.add(layer.id())
+                    for signal in (layer.featureAdded, layer.featureDeleted, layer.geometryChanged,
+                                   layer.attributeValueChanged, layer.subsetStringChanged,
+                                   layer.updatedFields, layer.crsChanged):
+                        signal.connect(self.changed)
+                        self.watch.append(signal)
+            if wide:
+                self.wide = self.prepare_wide()
+                if not self.wide:
+                    self.reset_jobs()
+                    self.status.setText("広域書き出しを中止しました。")
+                    return
+                self.wide_plans = self.queue
+            for signal in (self.canvas.extentsChanged, self.canvas.layersChanged):
+                signal.connect(self.changed)
+                self.watch.append(signal)
+            if wide:
+                self.next_tile()
+            else:
+                self.next_job()
+        except Exception as error:
+            self.fail(str(error))
+
+    def prepare_wide(self):
+        from .ground import backgrounds
+        from .scene_dialog import SceneDialog
+        view, keys, options = self.scene_request
+        layers = backgrounds(self.canvas, options)
+        dem = QgsProject.instance().mapLayer(options["dem"])
+        if not layers and not dem:
+            raise ValueError("広域配信には背景またはDEMを選択してください。")
+        # Review public metadata before starting any extraction across the region.
+        info = dict(names=[layer.name() for layer in layers], image=bool(layers),
+                    dem=dem.name() if dem else "", samples=bool(dem))
+        sources = [dict(dataset=dict(grid=dict(type="original")), name=p["name"],
+                        labelSource=(p["source"], {})) for p, _ in self.queue]
+        dialog = SceneDialog(self, view, sources, info, keys, options["scale"], wide=True)
+        dialog.exec()
+        dialog.deleteLater()
+        return dialog.output
+
+    def next_tile(self):
+        tile, _ = self.wide.current
+        options = self.wide.options
+        self.results = []
+        self.queue = [] if options.get("detailOnly") and tile["z"] < options["depth"] else [
+            (dict(p, tile=tile["bounds"]), layer) for p, layer in self.wide_plans]
+        self.next_job()
+
+    def write_tile(self, ground):
+        from .scene_dialog import public_labels
+        assets = [dict(a) for a in self.wide.options["assets"]]
+        offset = len(assets) - len(self.wide_plans)
+        for item, meta in zip(self.results, assets[offset:]):
+            column = meta.pop("labelColumn", None)
+            if column is not None:
+                meta["labels"] = public_labels(QgsProject.instance(), item["labelSource"], column)
+        if self.wide.write(self.results, ground, assets[:offset+len(self.results)]):
+            self.status.setText(f"広域書き出し完了 {self.wide.position}領域 · {self.wide.output}")
+            self.reset_jobs()
+        else:
+            self.next_tile()
+
+    def next_job(self):
+        if not self.queue:
+            self.complete_scene()
+            return
+        p, layer = self.queue.pop(0)
+        self.current = p
+        if p["method"] == "original":
+            from .original import Original
+            self.plan = None
+            self.job = Original(self, 0, p, layer, self.canvas)
+            self.job.done.connect(self.finished)
+            self.job.progress.connect(self.progress)
+            self.update_controls()
+            self.job.start()
+            return
+        self.plan = cube_config(p) if "axes" in p else config(10, p["method"], p["grid"])
+        rows = extract(layer, self.canvas, p["field"], p["visible"],
+                       **({"axes": p["axes"]} if "axes" in p else {}))
+        self.job = Job(self, (self.scene_tmp or self.tmp).name, rows)
+        self.job.done.connect(self.finished)
+        self.job.progress.connect(self.progress)
+        self.update_controls()
+        self.progress(0)
+        self.job.start(self.exe, self.plan)
+
+    def progress(self, count):
+        index = len(self.results) + 1
+        unit = "地物" if self.current["method"] == "original" else "点"
+        self.status.setText(f'{index}/{index + len(self.queue)}  {self.current["name"]} · {count:,} {unit}')
+
+    def changed(self, *_):
+        if self.job:
+            self.job.cancel("抽出中に層または表示範囲が変更されました。再実行してください。")
+
+    def cancel(self, *_):
+        if self.job:
+            self.job.cancel()
+
+    def reset_jobs(self):
+        if self.wide:
+            self.wide.close()
+            self.wide = None
+            self.wide_plans = []
+        self.scene_request = None
+        if self.scene_tmp:
+            self.scene_tmp.cleanup()
+            self.scene_tmp = None
+        for signal in self.watch:
+            try:
+                signal.disconnect(self.changed)
+            except (TypeError, RuntimeError):
+                pass
+        self.watch.clear()
+        self.queue = []
+        self.results = []
+        self.update_controls()
+
+    def fail(self, message):
+        if self.job:
+            self.job.cancel(message)
+            return
+        if self.scene_request is None:
+            self.cleanup_files()
+        self.reset_jobs()
+        self.status.setText(message)
+
+    def finished(self, data, error):
+        job, self.job = self.job, None
+        p = self.current
+        if p["method"] == "original":
+            job.deleteLater()
+        try:
+            if error:
+                raise ValueError(error)
+            if not self.wide and (not job.count or not data["cells"]):
+                if not self.plan:
+                    raise ValueError("対象範囲に表示できる地物がありません。")
+                raise ValueError("対象範囲に点がありません。格子の中心と範囲も確認してください。")
+            if self.plan and 'axes' not in p and any(data[key] != value for key, value in self.plan.items() if key != "cells"):
+                raise ValueError("CLIの集計設定と出力が一致しません。")
+            caption = (p["field"] + " · " if p["field"] else "") + METHODS.get(p["method"], "原形")
+            self.results.append(dict(dataset=data, name=p["name"], caption=caption,
+                                     rows=job.count-job.outside, outside=job.outside,
+                                     palette=p["palette"], height=p["height"], opacity=p["opacity"]))
+            if self.scene_request and p["method"] == "original":
+                self.results[-1]["labelSource"] = (p["source"], job.reverse)
+            if self.queue:
+                self.next_job()
+                return
+            self.complete_scene()
+        except Exception as e:
+            self.fail(f'{p["name"]} · {e}')
+
+    def complete_scene(self):
+        options = self.scene_request[2] if self.scene_request else self.ground_options()
+        if options["base"] or options["dem"]:
+            from .ground import Ground
+            from .source import camera
+            view = self.wide.current[1] if self.wide else camera(self.canvas)
+            self.job = Ground(self, self.canvas, view, options)
+            self.job.done.connect(self.open_scene)
+            self.update_controls()
+            prefix = f"領域 {self.wide.position+1}/{len(self.wide.tiles)} · " if self.wide else ""
+            self.status.setText(prefix + "背景・地形を描画中…")
+            self.job.start()
+        else:
+            self.open_scene(None, "")
+
+    def open_scene(self, ground, error):
+        self.job = None
+        try:
+            if error:
+                raise ValueError(error)
+            if self.wide:
+                self.write_tile(ground)
+                return
+            if self.scene_request:
+                from .scene_dialog import SceneDialog
+                view, keys, options = self.scene_request
+                dialog = SceneDialog(self, view, self.results, ground, keys, options["scale"])
+                dialog.exec()
+                self.status.setText(f"書き出し完了 {dialog.output}" if dialog.output else "書き出しを中止しました。")
+                dialog.deleteLater()
+                self.reset_jobs()
+                return
+            output = Path(self.tmp.name) / "view.html"
+            render_scene(output, self.results, ground)
+            self.show_view(QUrl.fromLocalFile(str(output)))
+            if self.exe:
+                QSettings().setValue(CLI_KEY, self.exe)
+            counts = " / ".join(f'{v["name"]} {v["rows"]:,} ' +
+                                ("地物" if v["dataset"].get("grid", {}).get("type") == "original" else "点")
+                                for v in self.results)
+            self.status.setText(f"{len(self.results)} 分析を表示 · {counts}" if counts else "背景・地形を表示")
+            self.reset_jobs()
+        except Exception as e:
+            self.fail(str(e))
+
+    def cleanup_files(self):
+        if self.tmp:
+            self.tmp.cleanup()
+            self.tmp = None
+
+    def release(self):
+        self.close_view()
+        cancel_probe(self)
+        self.stop_live()
+        self.cancel()
+        self.cleanup_files()
+
+    def clear(self, *_):
+        self.release()
+        self.rejected = []
+        self.unreadable = {}
+        self.base.setCurrentIndex(0)
+        self.dem.setCurrentIndex(0)
+        self.ground_only.setChecked(False)
+        self.analyses.clear()
+        self.title.clear()
+        self.center.clear()
+
+    def shutdown(self):
+        self.clear()
+        QgsProject.instance().readProject.disconnect(self.restore_plans)
+        self.canvas.layersChanged.disconnect(self.refresh)
+        self.canvas.scaleChanged.disconnect(self.refresh)
+        QgsProject.instance().cleared.disconnect(self.clear)
+        QgsProject.instance().layersWillBeRemoved.disconnect(self.cancel)
+
+    def closeEvent(self, event):
+        self.release()
+        super().closeEvent(event)

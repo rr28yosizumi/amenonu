@@ -1,0 +1,9 @@
+{
+  "urlEnv": "AMENONU_MYSQL_URL",
+  "table": "amenonu_points",
+  "key": "id",
+  "geometry": "geom",
+  "srid": 4326,
+  "value": "amount",
+  "time": "time_ms"
+}

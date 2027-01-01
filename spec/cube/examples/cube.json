@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "atlas-cube/1.0",
+  "config": {
+    "dataset": {
+      "schemaVersion": "1.0",
+      "crs": "OGC:CRS84",
+      "grid": {
+        "type": "h3",
+        "resolution": 10
+      },
+      "metric": {
+        "name": "sample_total",
+        "unit": "件",
+        "aggregation": "sum"
+      },
+      "time": {
+        "startMs": 1735689600000,
+        "endMs": 1735693200000
+      },
+      "cells": []
+    },
+    "timeStepMs": 900000,
+    "vertical": {
+      "minM": -10,
+      "maxM": 25,
+      "stepM": 10,
+      "reference": "ground"
+    }
+  },
+  "cells": [
+    {
+      "id": "8a2f5a32d95ffff",
+      "timeIndex": 0,
+      "zIndex": 0,
+      "value": 5
+    },
+    {
+      "id": "8a2f5a32d95ffff",
+      "timeIndex": 0,
+      "zIndex": 1,
+      "value": 0
+    },
+    {
+      "id": "8a2f5a32d95ffff",
+      "timeIndex": 1,
+      "zIndex": 1,
+      "value": null
+    },
+    {
+      "id": "8a2f5a32d95ffff",
+      "timeIndex": 3,
+      "zIndex": 3,
+      "value": 8
+    }
+  ]
+}

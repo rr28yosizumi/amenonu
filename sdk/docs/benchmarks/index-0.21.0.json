@@ -1,0 +1,133 @@
+{
+  "node": "v24.24.0",
+  "rows": [
+    {
+      "count": 20000,
+      "backend": "vt",
+      "build": 28.209167,
+      "firstQuery": 0.24312499999999915,
+      "firstTile": 0.049458000000001334,
+      "features": 1
+    },
+    {
+      "count": 20000,
+      "backend": "wasm",
+      "build": 8.608375000000002,
+      "firstQuery": 0.3343749999999943,
+      "firstTile": 0.14541599999999733,
+      "features": 1
+    },
+    {
+      "count": 20000,
+      "backend": "wasm",
+      "build": 5.853291999999996,
+      "firstQuery": 0.03891699999999787,
+      "firstTile": 0.05875000000000341,
+      "features": 1
+    },
+    {
+      "count": 20000,
+      "backend": "vt",
+      "build": 13.40625,
+      "firstQuery": 0.07066600000000278,
+      "firstTile": 0.023624999999995566,
+      "features": 1
+    },
+    {
+      "count": 20000,
+      "backend": "vt",
+      "build": 22.879166999999995,
+      "firstQuery": 0.08208300000001145,
+      "firstTile": 0.018624999999985903,
+      "features": 1
+    },
+    {
+      "count": 20000,
+      "backend": "wasm",
+      "build": 7.076290999999998,
+      "firstQuery": 0.03212500000000773,
+      "firstTile": 0.04570899999998801,
+      "features": 1
+    },
+    {
+      "count": 20000,
+      "backend": "wasm",
+      "build": 5.156125000000003,
+      "firstQuery": 0.04012500000001751,
+      "firstTile": 0.05724999999998204,
+      "features": 1
+    },
+    {
+      "count": 20000,
+      "backend": "vt",
+      "build": 15.56774999999999,
+      "firstQuery": 0.10166699999999196,
+      "firstTile": 0.028582999999997583,
+      "features": 1
+    },
+    {
+      "count": 100000,
+      "backend": "vt",
+      "build": 102.20145900000003,
+      "firstQuery": 0.1049579999999537,
+      "firstTile": 0.022208000000034644,
+      "features": 1
+    },
+    {
+      "count": 100000,
+      "backend": "wasm",
+      "build": 25.71995800000002,
+      "firstQuery": 0.042374999999992724,
+      "firstTile": 0.04270800000000463,
+      "features": 1
+    },
+    {
+      "count": 100000,
+      "backend": "wasm",
+      "build": 20.90858300000002,
+      "firstQuery": 0.03683399999999892,
+      "firstTile": 0.03074999999995498,
+      "features": 1
+    },
+    {
+      "count": 100000,
+      "backend": "vt",
+      "build": 112.84558399999997,
+      "firstQuery": 0.08899999999999864,
+      "firstTile": 0.020375000000001364,
+      "features": 1
+    },
+    {
+      "count": 100000,
+      "backend": "vt",
+      "build": 102.112708,
+      "firstQuery": 0.09804200000007768,
+      "firstTile": 0.024416999999971267,
+      "features": 1
+    },
+    {
+      "count": 100000,
+      "backend": "wasm",
+      "build": 26.692499999999995,
+      "firstQuery": 0.053666000000021086,
+      "firstTile": 0.059708999999998014,
+      "features": 1
+    },
+    {
+      "count": 100000,
+      "backend": "wasm",
+      "build": 23.322667000000024,
+      "firstQuery": 0.041707999999971435,
+      "firstTile": 0.0350420000000895,
+      "features": 1
+    },
+    {
+      "count": 100000,
+      "backend": "vt",
+      "build": 97.76595799999996,
+      "firstQuery": 0.09950000000003456,
+      "firstTile": 0.019125000000030923,
+      "features": 1
+    }
+  ]
+}

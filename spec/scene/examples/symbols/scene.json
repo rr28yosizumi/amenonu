@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "amenonu-scene/1.0-draft.2",
+  "id": "symbols",
+  "revision": 1,
+  "title": "案内図の公開記号",
+  "crs": "OGC:CRS84",
+  "vertical": {"datum": "local-demo", "unit": "m"},
+  "bounds": [[139.0, 35.0], [139.002, 35.002]],
+  "origin": [139.001, 35.001],
+  "delivery": "package",
+  "assets": [
+    {"id": "places", "revision": 1, "format": "geojson", "path": "assets/places.geojson", "credit": "Amenonu 合成データ", "license": "Apache-2.0", "redistributable": true}
+  ],
+  "layers": [
+    {
+      "id": "guide", "name": "案内図", "asset": "places", "opacity": 0.8,
+      "colorField": "color", "labelField": "label",
+      "styleFields": {
+        "opacity": "opacity", "widthPx": "width", "sizePx": "size",
+        "shape": "shape", "angleDeg": "angle", "fill": "fill",
+        "strokeColor": "stroke", "strokeWidthPx": "stroke_width"
+      }
+    }
+  ],
+  "presets": [
+    {"id": "overview", "mode": "desktop", "center": [139.001, 35.001], "zoom": 18, "bearingDeg": 0, "relief": 1, "visible": ["guide"], "quality": "high", "requires": []},
+    {"id": "model", "mode": "vr-table", "center": [139.001, 35.001], "zoom": 18, "bearingDeg": 0, "relief": 1, "visible": ["guide"], "modelWidthM": 0.8, "quality": "medium", "requires": ["local-floor"]},
+    {"id": "desk", "mode": "ar-table", "center": [139.001, 35.001], "zoom": 18, "bearingDeg": 0, "relief": 1, "visible": ["guide"], "modelWidthM": 0.8, "placement":"fixed", "quality": "medium", "requires": ["local-floor"]}
+  ],
+  "defaultPreset": "overview"
+}

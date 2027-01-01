@@ -1,0 +1,132 @@
+{
+  ".": [
+    "AmenonuError",
+    "GridStack",
+    "IdleRenderGate",
+    "MapSketch",
+    "MapTimeline",
+    "SharedNotes",
+    "Trajectory",
+    "XRComfort",
+    "XRFrameWindow",
+    "analyzeGrid",
+    "attachMapUI",
+    "bands",
+    "bindPointer",
+    "bindXRInput",
+    "classifyLayer",
+    "createCubeLayer",
+    "createGeoLayer",
+    "createMapScene",
+    "createXRLocomotion",
+    "createXRMap",
+    "createXRMapEngine",
+    "createXRMenu",
+    "createXRPanel",
+    "destination",
+    "diagnoseXR",
+    "distanceMeters",
+    "ecef",
+    "enterImmersive",
+    "geoJSON",
+    "gridCells",
+    "intersects",
+    "isAmenonuError",
+    "lengthMeters",
+    "localFrame",
+    "localPoint",
+    "locationAt",
+    "mapMethods",
+    "measureMapFeature",
+    "parseSpatialCube",
+    "parseSpatialGrid",
+    "plateauDEM",
+    "plateauLOD2",
+    "plateauLight",
+    "plateauURL",
+    "rad",
+    "sourceCRS",
+    "span",
+    "startXR",
+    "stats",
+    "terrainCredit",
+    "toLngLat",
+    "wrapped",
+    "xrError",
+    "xrMenuHit",
+    "xrSessionInfo"
+  ],
+  "./field": [
+    "Character",
+    "Crowd",
+    "FieldJourney",
+    "FieldRig",
+    "FieldStream",
+    "FieldWalk",
+    "FieldZone",
+    "GeoField",
+    "createField",
+    "drawMinimap",
+    "minimapPoint",
+    "walkingRoute",
+    "walkingRouteAsync"
+  ],
+  "./engine": [
+    "MapEngine",
+    "MapObject",
+    "createXRMapEngine",
+    "shown"
+  ],
+  "./ui": [
+    "attachMapUI"
+  ],
+  "./geo": [
+    "converter",
+    "createGeoLayer",
+    "geoJSON",
+    "sourceCRS",
+    "toLngLat"
+  ],
+  "./grid": [
+    "GridStack",
+    "analyzeGrid",
+    "createCubeLayer",
+    "gridCells",
+    "parseSpatialCube",
+    "parseSpatialGrid"
+  ],
+  "./timeline": [
+    "MapTimeline",
+    "Trajectory",
+    "checkTrack"
+  ],
+  "./diagnostics": [
+    "Profiler"
+  ],
+  "./scene": [
+    "XRComfort",
+    "XRFrameWindow",
+    "bindPointer",
+    "bindXRInput",
+    "createMapScene",
+    "createXRLocomotion",
+    "createXRMenu",
+    "createXRPanel",
+    "diagnoseXR",
+    "enterImmersive",
+    "startXR",
+    "xrError",
+    "xrMenuHit",
+    "xrSessionInfo"
+  ],
+  "./ar": [
+    "ARDepth",
+    "ARPlacement",
+    "arSessionInit",
+    "createARScene"
+  ],
+  "./scene-loader": [
+    "loadAmenonuScene",
+    "validateSceneManifest"
+  ]
+}

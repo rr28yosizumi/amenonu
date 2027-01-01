@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ja">
+  <meta charset="utf-8" />
+  <link rel="icon" href="data:," />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Amenonu | XR 動作確認</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #0c1923;
+      color: #edf6f7;
+      font:
+        15px/1.6 system-ui,
+        sans-serif;
+    }
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 370px;
+      min-height: 100dvh;
+    }
+    #view {
+      position: relative;
+      min-height: 52dvh;
+      background: radial-gradient(ellipse at center, #355967, #102331 75%);
+      overflow: hidden;
+    }
+    #view canvas {
+      display: block;
+    }
+    aside {
+      padding: 28px 24px;
+      background: #10212e;
+    }
+    header,
+    small {
+      color: #8fdacb;
+      letter-spacing: 0.08em;
+    }
+    h1 {
+      font-size: 25px;
+      margin: 4px 0 20px;
+    }
+    h2 {
+      font-size: 16px;
+      margin: 22px 0 8px;
+    }
+    p {
+      color: #b9cfd8;
+      margin: 8px 0;
+    }
+    button,
+    select {
+      font: inherit;
+      padding: 9px 14px;
+      border: 1px solid #51737e;
+      border-radius: 8px;
+      background: #193746;
+      color: inherit;
+      cursor: pointer;
+    }
+    button:disabled,
+    select:disabled {
+      opacity: 0.55;
+      cursor: default;
+    }
+    button:focus-visible,
+    select:focus-visible {
+      outline: 3px solid white;
+    }
+    button:hover:enabled {
+      border-color: #94edda;
+    }
+    #run {
+      background: #74e6cc;
+      color: #0a2632;
+      font-weight: 700;
+    }
+    section {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    output {
+      display: block;
+      white-space: pre-line;
+      font-variant-numeric: tabular-nums;
+      padding: 14px;
+      background: #091921;
+      border-radius: 10px;
+      margin: 12px 0;
+    }
+    #error {
+      color: #ffb199;
+      overflow-wrap: anywhere;
+    }
+    #hint {
+      position: absolute;
+      top: 16px;
+      left: 20px;
+      padding: 6px 12px;
+      background: #0a1a26db;
+      border-radius: 20px;
+      pointer-events: none;
+    }
+    @media (max-width: 800px) {
+      main {
+        display: block;
+      }
+      #view {
+        height: 52dvh;
+      }
+      aside {
+        padding: 18px;
+      }
+    }
+  </style>
+  <main>
+    <div id="view">
+      <span id="hint">合成都市 · ドラッグで移動、ホイールで拡大</span>
+    </div>
+    <aside>
+      <header>AMENONU　/　0.34</header>
+      <h1>XR 動作確認</h1>
+      <a style="color: #80e7ce" href="../lab/">都市ラボ・共同作業</a> ／
+      <a style="color: #80e7ce" href="../wide/">広域地図</a><br />
+      <a style="color: #80e7ce" href="../ar/">卓上ARとQGIS Scene</a><br />
+      <a style="color: #80e7ce" href="../walk/"
+        >卓上と街歩き・空間メニューを試す →</a
+      >
+      <p id="support">環境を確認しています…</p>
+      <section>
+        <button disabled id="vr">VR 開始</button
+        ><button disabled id="ar">AR 開始</button
+        ><button disabled id="exit">終了</button>
+      </section>
+      <p id="status" role="status">地図を準備中</p>
+      <p id="error" role="alert"></p>
+      <h2>描画ベンチマーク</h2>
+      <section>
+        <select id="load" aria-label="負荷">
+          <option value="1">地図 1 枚</option>
+          <option value="4">地図 4 枚</option></select
+        ><select id="duration" aria-label="計測時間">
+          <option value="30">30秒</option>
+          <option value="600">10分</option>
+          <option value="1800">30分</option>
+          <option value="3600">60分</option>
+        </select>
+        <button id="run" disabled>計測</button
+        ><button id="stop" disabled>停止</button>
+      </section>
+      <output id="metrics">計測待ち</output>
+      <button disabled id="save">記録を保存（JSON）</button>
+      <p>
+        XR
+        開始時は自動計測します。終了後、ここから結果を保存できます。通常画面でも計測可能です。
+      </p>
+      <h2>地図と視点</h2>
+      <section>
+        <button id="store">状態を保存</button><button id="restore">復元</button>
+      </section>
+      <small>外部地図不要 · 架空の建物と道路</small>
+    </aside>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</html>

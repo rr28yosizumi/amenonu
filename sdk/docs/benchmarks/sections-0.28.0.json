@@ -1,0 +1,3736 @@
+{
+  "versions": [
+    "0.26.0",
+    "0.27.0",
+    "0.28.0"
+  ],
+  "viewport": [
+    1320,
+    850
+  ],
+  "comparison": {
+    "browser": "159.0.8154.113",
+    "builds": [
+      "version26/build",
+      "v27bench",
+      "build"
+    ],
+    "places": [
+      {
+        "place": "fuji",
+        "loads": [
+          {
+            "dem": 4,
+            "tiles": 0,
+            "buildings": 0,
+            "demRequests": 4
+          },
+          {
+            "dem": 4,
+            "tiles": 0,
+            "buildings": 0,
+            "demRequests": 4
+          },
+          {
+            "dem": 4,
+            "tiles": 0,
+            "buildings": 0,
+            "demRequests": 4
+          }
+        ],
+        "runs": [
+          {
+            "round": 0,
+            "i": 0,
+            "rows": [
+              {
+                "mode": "base",
+                "gpuTotalMs": 50.11391699999998,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.369874,
+                "gpuP99": 1.947916,
+                "gpuMax": 1.947916,
+                "cpuP95": 0.3000001907348633,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.813,
+                "gpuP95": 1.813,
+                "frameP95": 16.700000000000728,
+                "updateP95": 0.20000004768371582,
+                "draws": 1,
+                "triangles": 8192
+              },
+              {
+                "mode": "moving",
+                "gpuTotalMs": 66.839207,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.543124,
+                "gpuP99": 2.604791,
+                "gpuMax": 2.604791,
+                "cpuP95": 0.40000009536743164,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 2.042958,
+                "gpuP95": 2.042958,
+                "frameP95": 16.700000000000728,
+                "updateP95": 0.5,
+                "draws": 3,
+                "triangles": 8392.777777777777
+              }
+            ],
+            "caps": [],
+            "demRequests": 4,
+            "heap": 12058848
+          },
+          {
+            "round": 0,
+            "i": 1,
+            "rows": [
+              {
+                "mode": "base",
+                "gpuTotalMs": 25.036325999999995,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.196249,
+                "gpuP99": 0.994541,
+                "gpuMax": 0.994541,
+                "cpuP95": 0.39999985694885254,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 0.629333,
+                "gpuP95": 0.629333,
+                "frameP95": 16.700000000000728,
+                "updateP95": 0.20000004768371582,
+                "draws": 1,
+                "triangles": 8192
+              },
+              {
+                "mode": "moving",
+                "gpuTotalMs": 25.589453999999996,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.217083,
+                "gpuP99": 1.247166,
+                "gpuMax": 1.247166,
+                "cpuP95": 0.40000009536743164,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 0.624208,
+                "gpuP95": 0.624208,
+                "frameP95": 16.799999999999272,
+                "updateP95": 0.7000000476837158,
+                "draws": 2,
+                "triangles": 8392.777777777777
+              }
+            ],
+            "caps": [],
+            "demRequests": 4,
+            "heap": 12038140
+          },
+          {
+            "round": 0,
+            "i": 2,
+            "rows": [
+              {
+                "mode": "base",
+                "gpuTotalMs": 19.031037,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.193374,
+                "gpuP99": 0.497833,
+                "gpuMax": 0.497833,
+                "cpuP95": 0.39999985694885254,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 0.3525,
+                "gpuP95": 0.3525,
+                "frameP95": 16.799999999999272,
+                "updateP95": 0.20000004768371582,
+                "draws": 1,
+                "triangles": 8192
+              },
+              {
+                "mode": "moving",
+                "gpuTotalMs": 19.507580000000008,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.215624,
+                "gpuP99": 0.533166,
+                "gpuMax": 0.533166,
+                "cpuP95": 0.40000009536743164,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 0.283624,
+                "gpuP95": 0.283624,
+                "frameP95": 16.80000000000109,
+                "updateP95": 0.5,
+                "draws": 2,
+                "triangles": 5623.711111111111
+              }
+            ],
+            "caps": [],
+            "demRequests": 4,
+            "heap": 12115144
+          },
+          {
+            "round": 1,
+            "i": 2,
+            "rows": [
+              {
+                "mode": "moving",
+                "gpuTotalMs": 19.875997,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.204583,
+                "gpuP99": 1.382749,
+                "gpuMax": 1.382749,
+                "cpuP95": 0.39999985694885254,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 0.411499,
+                "gpuP95": 0.411499,
+                "frameP95": 16.799999999999272,
+                "updateP95": 0.5,
+                "draws": 2,
+                "triangles": 5623.711111111111
+              },
+              {
+                "mode": "base",
+                "gpuTotalMs": 19.582993000000002,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.201249,
+                "gpuP99": 0.438125,
+                "gpuMax": 0.438125,
+                "cpuP95": 0.3000001907348633,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 0.335375,
+                "gpuP95": 0.335375,
+                "frameP95": 16.700000000000728,
+                "updateP95": 0.20000004768371582,
+                "draws": 1,
+                "triangles": 8192
+              }
+            ],
+            "caps": [],
+            "demRequests": 4,
+            "heap": 12208012
+          },
+          {
+            "round": 1,
+            "i": 1,
+            "rows": [
+              {
+                "mode": "moving",
+                "gpuTotalMs": 24.078742,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.232041,
+                "gpuP99": 1.703999,
+                "gpuMax": 1.703999,
+                "cpuP95": 0.40000009536743164,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 0.556125,
+                "gpuP95": 0.556125,
+                "frameP95": 16.799999999999272,
+                "updateP95": 0.6000001430511475,
+                "draws": 2,
+                "triangles": 8392.777777777777
+              },
+              {
+                "mode": "base",
+                "gpuTotalMs": 38.224619,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.360041,
+                "gpuP99": 1.736499,
+                "gpuMax": 1.736499,
+                "cpuP95": 0.40000009536743164,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 0.9045,
+                "gpuP95": 0.9045,
+                "frameP95": 16.700000000000728,
+                "updateP95": 0.20000004768371582,
+                "draws": 1,
+                "triangles": 8192
+              }
+            ],
+            "caps": [],
+            "demRequests": 4,
+            "heap": 12141012
+          },
+          {
+            "round": 1,
+            "i": 0,
+            "rows": [
+              {
+                "mode": "moving",
+                "gpuTotalMs": 38.77237299999999,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.248958,
+                "gpuP99": 1.848208,
+                "gpuMax": 1.848208,
+                "cpuP95": 0.5,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.389833,
+                "gpuP95": 1.389833,
+                "frameP95": 16.700000000000728,
+                "updateP95": 0.5,
+                "draws": 3,
+                "triangles": 8392.777777777777
+              },
+              {
+                "mode": "base",
+                "gpuTotalMs": 59.472332,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.664249,
+                "gpuP99": 1.443749,
+                "gpuMax": 1.443749,
+                "cpuP95": 0.2999999523162842,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.404749,
+                "gpuP95": 1.404749,
+                "frameP95": 16.799999999999272,
+                "updateP95": 0.20000004768371582,
+                "draws": 1,
+                "triangles": 8192
+              }
+            ],
+            "caps": [],
+            "demRequests": 4,
+            "heap": 12145900
+          },
+          {
+            "round": 2,
+            "i": 1,
+            "rows": [
+              {
+                "mode": "base",
+                "gpuTotalMs": 30.442537999999995,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.273666,
+                "gpuP99": 0.926375,
+                "gpuMax": 0.926375,
+                "cpuP95": 0.3000001907348633,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 0.84,
+                "gpuP95": 0.84,
+                "frameP95": 16.700000000000728,
+                "updateP95": 0.20000004768371582,
+                "draws": 1,
+                "triangles": 8192
+              },
+              {
+                "mode": "moving",
+                "gpuTotalMs": 30.948833999999994,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.259708,
+                "gpuP99": 1.574458,
+                "gpuMax": 1.574458,
+                "cpuP95": 0.39999985694885254,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 0.838249,
+                "gpuP95": 0.838249,
+                "frameP95": 16.799999999999272,
+                "updateP95": 0.5999999046325684,
+                "draws": 2,
+                "triangles": 8392.777777777777
+              }
+            ],
+            "caps": [],
+            "demRequests": 4,
+            "heap": 12286556
+          },
+          {
+            "round": 2,
+            "i": 2,
+            "rows": [
+              {
+                "mode": "base",
+                "gpuTotalMs": 20.317622000000007,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.196333,
+                "gpuP99": 0.829374,
+                "gpuMax": 0.829374,
+                "cpuP95": 0.2999999523162842,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 0.415124,
+                "gpuP95": 0.415124,
+                "frameP95": 16.700000000000728,
+                "updateP95": 0.20000004768371582,
+                "draws": 1,
+                "triangles": 8192
+              },
+              {
+                "mode": "moving",
+                "gpuTotalMs": 19.877823000000003,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.191041,
+                "gpuP99": 0.756624,
+                "gpuMax": 0.756624,
+                "cpuP95": 0.2999999523162842,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 0.402999,
+                "gpuP95": 0.402999,
+                "frameP95": 16.700000000000728,
+                "updateP95": 0.40000009536743164,
+                "draws": 2,
+                "triangles": 5623.711111111111
+              }
+            ],
+            "caps": [],
+            "demRequests": 4,
+            "heap": 12361140
+          },
+          {
+            "round": 2,
+            "i": 0,
+            "rows": [
+              {
+                "mode": "base",
+                "gpuTotalMs": 98.06266200000003,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.981124,
+                "gpuP99": 3.035875,
+                "gpuMax": 3.035875,
+                "cpuP95": 0.2999999523162842,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 2.246625,
+                "gpuP95": 2.246625,
+                "frameP95": 16.700000000004366,
+                "updateP95": 0.20000004768371582,
+                "draws": 1,
+                "triangles": 8192
+              },
+              {
+                "mode": "moving",
+                "gpuTotalMs": 58.975790999999994,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.605875,
+                "gpuP99": 2.712208,
+                "gpuMax": 2.712208,
+                "cpuP95": 0.40000009536743164,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.591375,
+                "gpuP95": 1.591375,
+                "frameP95": 16.799999999995634,
+                "updateP95": 0.5,
+                "draws": 3,
+                "triangles": 8392.777777777777
+              }
+            ],
+            "caps": [],
+            "demRequests": 4,
+            "heap": 12288680
+          },
+          {
+            "round": 3,
+            "i": 0,
+            "rows": [
+              {
+                "mode": "moving",
+                "gpuTotalMs": 66.14237100000001,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.633125,
+                "gpuP99": 2.5885,
+                "gpuMax": 2.5885,
+                "cpuP95": 0.3000001907348633,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.66175,
+                "gpuP95": 1.66175,
+                "frameP95": 16.700000000004366,
+                "updateP95": 0.5,
+                "draws": 3,
+                "triangles": 8392.777777777777
+              },
+              {
+                "mode": "base",
+                "gpuTotalMs": 86.44462100000001,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.996166,
+                "gpuP99": 2.963708,
+                "gpuMax": 2.963708,
+                "cpuP95": 0.3000001907348633,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.999249,
+                "gpuP95": 1.999249,
+                "frameP95": 16.80000000000291,
+                "updateP95": 0.20000004768371582,
+                "draws": 1,
+                "triangles": 8192
+              }
+            ],
+            "caps": [],
+            "demRequests": 4,
+            "heap": 12327828
+          },
+          {
+            "round": 3,
+            "i": 2,
+            "rows": [
+              {
+                "mode": "moving",
+                "gpuTotalMs": 24.32050099999999,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.25475,
+                "gpuP99": 0.903083,
+                "gpuMax": 0.903083,
+                "cpuP95": 0.40000009536743164,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 0.586,
+                "gpuP95": 0.586,
+                "frameP95": 16.700000000004366,
+                "updateP95": 0.5,
+                "draws": 2,
+                "triangles": 5623.711111111111
+              },
+              {
+                "mode": "base",
+                "gpuTotalMs": 36.862165999999995,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.244458,
+                "gpuP99": 2.706625,
+                "gpuMax": 2.706625,
+                "cpuP95": 0.2999999523162842,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.237374,
+                "gpuP95": 1.237374,
+                "frameP95": 16.799999999995634,
+                "updateP95": 0.20000004768371582,
+                "draws": 1,
+                "triangles": 8192
+              }
+            ],
+            "caps": [],
+            "demRequests": 4,
+            "heap": 12400680
+          },
+          {
+            "round": 3,
+            "i": 1,
+            "rows": [
+              {
+                "mode": "moving",
+                "gpuTotalMs": 45.220447,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.389124,
+                "gpuP99": 1.497791,
+                "gpuMax": 1.497791,
+                "cpuP95": 0.39999985694885254,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.065874,
+                "gpuP95": 1.065874,
+                "frameP95": 16.799999999995634,
+                "updateP95": 0.6000001430511475,
+                "draws": 2,
+                "triangles": 8392.777777777777
+              },
+              {
+                "mode": "base",
+                "gpuTotalMs": 31.374036000000004,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.196,
+                "gpuP99": 1.936916,
+                "gpuMax": 1.936916,
+                "cpuP95": 0.20000004768371582,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 0.989458,
+                "gpuP95": 0.989458,
+                "frameP95": 16.700000000004366,
+                "updateP95": 0.10000014305114746,
+                "draws": 1,
+                "triangles": 8192
+              }
+            ],
+            "caps": [],
+            "demRequests": 4,
+            "heap": 12336564
+          },
+          {
+            "round": 4,
+            "i": 2,
+            "rows": [
+              {
+                "mode": "base",
+                "gpuTotalMs": 53.431372999999994,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.473125,
+                "gpuP99": 1.747833,
+                "gpuMax": 1.747833,
+                "cpuP95": 0.2999999523162842,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.356874,
+                "gpuP95": 1.356874,
+                "frameP95": 16.700000000004366,
+                "updateP95": 0.20000004768371582,
+                "draws": 1,
+                "triangles": 8192
+              },
+              {
+                "mode": "moving",
+                "gpuTotalMs": 44.04066499999999,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.4015,
+                "gpuP99": 1.79175,
+                "gpuMax": 1.79175,
+                "cpuP95": 0.2999999523162842,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.331833,
+                "gpuP95": 1.331833,
+                "frameP95": 16.799999999995634,
+                "updateP95": 0.40000009536743164,
+                "draws": 2,
+                "triangles": 5623.711111111111
+              }
+            ],
+            "caps": [],
+            "demRequests": 4,
+            "heap": 12421712
+          },
+          {
+            "round": 4,
+            "i": 0,
+            "rows": [
+              {
+                "mode": "base",
+                "gpuTotalMs": 107.64966799999996,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 1.1395,
+                "gpuP99": 2.854624,
+                "gpuMax": 2.854624,
+                "cpuP95": 0.2999999523162842,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 2.193666,
+                "gpuP95": 2.193666,
+                "frameP95": 16.700000000004366,
+                "updateP95": 0.20000004768371582,
+                "draws": 1,
+                "triangles": 8192
+              },
+              {
+                "mode": "moving",
+                "gpuTotalMs": 87.379786,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.862541,
+                "gpuP99": 2.995624,
+                "gpuMax": 2.995624,
+                "cpuP95": 0.3000001907348633,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 2.185333,
+                "gpuP95": 2.185333,
+                "frameP95": 16.700000000004366,
+                "updateP95": 0.40000009536743164,
+                "draws": 3,
+                "triangles": 8392.777777777777
+              }
+            ],
+            "caps": [],
+            "demRequests": 4,
+            "heap": 12333140
+          },
+          {
+            "round": 4,
+            "i": 1,
+            "rows": [
+              {
+                "mode": "base",
+                "gpuTotalMs": 35.902662000000014,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.224583,
+                "gpuP99": 1.595166,
+                "gpuMax": 1.595166,
+                "cpuP95": 0.2999999523162842,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.259791,
+                "gpuP95": 1.259791,
+                "frameP95": 16.700000000004366,
+                "updateP95": 0.10000014305114746,
+                "draws": 1,
+                "triangles": 8192
+              },
+              {
+                "mode": "moving",
+                "gpuTotalMs": 40.266334000000015,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.223916,
+                "gpuP99": 1.924874,
+                "gpuMax": 1.924874,
+                "cpuP95": 0.3000001907348633,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.275375,
+                "gpuP95": 1.275375,
+                "frameP95": 16.799999999995634,
+                "updateP95": 0.40000009536743164,
+                "draws": 2,
+                "triangles": 8392.777777777777
+              }
+            ],
+            "caps": [],
+            "demRequests": 4,
+            "heap": 12348996
+          },
+          {
+            "round": 5,
+            "i": 1,
+            "rows": [
+              {
+                "mode": "moving",
+                "gpuTotalMs": 30.30162099999999,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.183249,
+                "gpuP99": 1.681249,
+                "gpuMax": 1.681249,
+                "cpuP95": 0.3000001907348633,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 0.96775,
+                "gpuP95": 0.96775,
+                "frameP95": 16.80000000000291,
+                "updateP95": 0.40000009536743164,
+                "draws": 2,
+                "triangles": 8392.777777777777
+              },
+              {
+                "mode": "base",
+                "gpuTotalMs": 38.79499300000002,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.242791,
+                "gpuP99": 2.123833,
+                "gpuMax": 2.123833,
+                "cpuP95": 0.2999999523162842,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.49225,
+                "gpuP95": 1.49225,
+                "frameP95": 16.700000000004366,
+                "updateP95": 0.10000014305114746,
+                "draws": 1,
+                "triangles": 8192
+              }
+            ],
+            "caps": [],
+            "demRequests": 4,
+            "heap": 12359528
+          },
+          {
+            "round": 5,
+            "i": 0,
+            "rows": [
+              {
+                "mode": "moving",
+                "gpuTotalMs": 131.002577,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 1.563249,
+                "gpuP99": 2.488125,
+                "gpuMax": 2.488125,
+                "cpuP95": 0.2999999523162842,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 2.283208,
+                "gpuP95": 2.283208,
+                "frameP95": 16.80000000000291,
+                "updateP95": 0.2999999523162842,
+                "draws": 3,
+                "triangles": 8392.777777777777
+              },
+              {
+                "mode": "base",
+                "gpuTotalMs": 114.76240300000002,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 1.205583,
+                "gpuP99": 2.689624,
+                "gpuMax": 2.689624,
+                "cpuP95": 0.3000001907348633,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 2.188583,
+                "gpuP95": 2.188583,
+                "frameP95": 16.700000000004366,
+                "updateP95": 0.20000004768371582,
+                "draws": 1,
+                "triangles": 8192
+              }
+            ],
+            "caps": [],
+            "demRequests": 4,
+            "heap": 12339232
+          },
+          {
+            "round": 5,
+            "i": 2,
+            "rows": [
+              {
+                "mode": "moving",
+                "gpuTotalMs": 47.68941799999997,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.4055,
+                "gpuP99": 1.438,
+                "gpuMax": 1.438,
+                "cpuP95": 0.40000009536743164,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.343666,
+                "gpuP95": 1.343666,
+                "frameP95": 16.799999999995634,
+                "updateP95": 0.5,
+                "draws": 2,
+                "triangles": 5623.711111111111
+              },
+              {
+                "mode": "base",
+                "gpuTotalMs": 37.040127,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.280624,
+                "gpuP99": 2.222,
+                "gpuMax": 2.222,
+                "cpuP95": 0.20000004768371582,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.12625,
+                "gpuP95": 1.12625,
+                "frameP95": 16.700000000004366,
+                "updateP95": 0.10000014305114746,
+                "draws": 1,
+                "triangles": 8192
+              }
+            ],
+            "caps": [],
+            "demRequests": 4,
+            "heap": 12422040
+          }
+        ],
+        "errors": []
+      },
+      {
+        "place": "city",
+        "loads": [
+          {
+            "dem": 2,
+            "tiles": 55,
+            "buildings": 365,
+            "demRequests": 2
+          },
+          {
+            "dem": 2,
+            "tiles": 55,
+            "buildings": 365,
+            "demRequests": 2
+          },
+          {
+            "dem": 2,
+            "tiles": 55,
+            "buildings": 365,
+            "demRequests": 2
+          }
+        ],
+        "runs": [
+          {
+            "round": 0,
+            "i": 0,
+            "rows": [
+              {
+                "mode": "base",
+                "gpuTotalMs": 47.840331,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.531208,
+                "gpuP99": 1.31625,
+                "gpuMax": 1.31625,
+                "cpuP95": 0.2999999523162842,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.04125,
+                "gpuP95": 1.04125,
+                "frameP95": 16.799999999995634,
+                "updateP95": 0.3000001907348633,
+                "draws": 39,
+                "triangles": 119723
+              },
+              {
+                "mode": "moving",
+                "gpuTotalMs": 43.20620499999998,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.471249,
+                "gpuP99": 1.485625,
+                "gpuMax": 1.485625,
+                "cpuP95": 0.2999999523162842,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 0.856583,
+                "gpuP95": 0.856583,
+                "frameP95": 16.799999999995634,
+                "updateP95": 0.40000009536743164,
+                "draws": 41,
+                "triangles": 119923.77777777778
+              }
+            ],
+            "caps": [],
+            "demRequests": 2,
+            "heap": 39053468
+          },
+          {
+            "round": 0,
+            "i": 1,
+            "rows": [
+              {
+                "mode": "base",
+                "gpuTotalMs": 53.30628999999999,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.515999,
+                "gpuP99": 2.079625,
+                "gpuMax": 2.079625,
+                "cpuP95": 0.40000009536743164,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.300333,
+                "gpuP95": 1.300333,
+                "frameP95": 16.700000000000728,
+                "updateP95": 0.5,
+                "draws": 39,
+                "triangles": 119723
+              },
+              {
+                "mode": "moving",
+                "gpuTotalMs": 42.181000999999995,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.375125,
+                "gpuP99": 1.575249,
+                "gpuMax": 1.575249,
+                "cpuP95": 0.3000001907348633,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.019874,
+                "gpuP95": 1.019874,
+                "frameP95": 16.80000000000291,
+                "updateP95": 0.5999999046325684,
+                "draws": 30.855555555555554,
+                "triangles": 84980.55555555556
+              }
+            ],
+            "caps": [
+              {
+                "offset": 0,
+                "ms": 3.3000001907348633,
+                "triangles": 1170
+              },
+              {
+                "offset": 0.15,
+                "ms": 3.700000047683716,
+                "triangles": 1782
+              },
+              {
+                "offset": -0.35,
+                "ms": 4.299999952316284,
+                "triangles": 2924
+              },
+              {
+                "offset": 0.45,
+                "ms": 3.8999998569488525,
+                "triangles": 2316
+              },
+              {
+                "offset": -0.2,
+                "ms": 2.5999999046325684,
+                "triangles": 1114
+              },
+              {
+                "offset": 0.23,
+                "ms": 2.4000000953674316,
+                "triangles": 834
+              }
+            ],
+            "demRequests": 2,
+            "heap": 39395416
+          },
+          {
+            "round": 0,
+            "i": 2,
+            "rows": [
+              {
+                "mode": "base",
+                "gpuTotalMs": 42.145371999999995,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.482999,
+                "gpuP99": 1.606625,
+                "gpuMax": 1.606625,
+                "cpuP95": 0.3000001907348633,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 0.598374,
+                "gpuP95": 0.598374,
+                "frameP95": 16.700000000000728,
+                "updateP95": 0.39999985694885254,
+                "draws": 39,
+                "triangles": 119723
+              },
+              {
+                "mode": "moving",
+                "gpuTotalMs": 29.21003600000001,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.312249,
+                "gpuP99": 1.201833,
+                "gpuMax": 1.201833,
+                "cpuP95": 0.2999999523162842,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 0.516666,
+                "gpuP95": 0.516666,
+                "frameP95": 16.700000000000728,
+                "updateP95": 0.5,
+                "draws": 30.855555555555554,
+                "triangles": 82211.48888888888
+              }
+            ],
+            "caps": [
+              {
+                "offset": 0,
+                "ms": 2.700000047683716,
+                "triangles": 1170,
+                "repairs": 0
+              },
+              {
+                "offset": 0.15,
+                "ms": 2.799999952316284,
+                "triangles": 1782,
+                "repairs": 2
+              },
+              {
+                "offset": -0.35,
+                "ms": 2.0999999046325684,
+                "triangles": 2924,
+                "repairs": 0
+              },
+              {
+                "offset": 0.45,
+                "ms": 1.7000000476837158,
+                "triangles": 2316,
+                "repairs": 0
+              },
+              {
+                "offset": -0.2,
+                "ms": 1.5,
+                "triangles": 1054,
+                "repairs": 0
+              },
+              {
+                "offset": 0.23,
+                "ms": 1.5,
+                "triangles": 830,
+                "repairs": 0
+              }
+            ],
+            "demRequests": 2,
+            "heap": 39418712
+          },
+          {
+            "round": 1,
+            "i": 2,
+            "rows": [
+              {
+                "mode": "moving",
+                "gpuTotalMs": 29.167626,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.332208,
+                "gpuP99": 1.811125,
+                "gpuMax": 1.811125,
+                "cpuP95": 0.2999999523162842,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 0.516291,
+                "gpuP95": 0.516291,
+                "frameP95": 16.700000000000728,
+                "updateP95": 0.40000009536743164,
+                "draws": 30.855555555555554,
+                "triangles": 82211.48888888888
+              },
+              {
+                "mode": "base",
+                "gpuTotalMs": 38.931372999999994,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.410583,
+                "gpuP99": 1.239333,
+                "gpuMax": 1.239333,
+                "cpuP95": 0.2999999523162842,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 0.575499,
+                "gpuP95": 0.575499,
+                "frameP95": 16.700000000000728,
+                "updateP95": 0.3000001907348633,
+                "draws": 39,
+                "triangles": 119723
+              }
+            ],
+            "caps": [
+              {
+                "offset": 0,
+                "ms": 2,
+                "triangles": 1170,
+                "repairs": 0
+              },
+              {
+                "offset": 0.15,
+                "ms": 1.9000000953674316,
+                "triangles": 1782,
+                "repairs": 2
+              },
+              {
+                "offset": -0.35,
+                "ms": 1.5,
+                "triangles": 2924,
+                "repairs": 0
+              },
+              {
+                "offset": 0.45,
+                "ms": 1.2999999523162842,
+                "triangles": 2316,
+                "repairs": 0
+              },
+              {
+                "offset": -0.2,
+                "ms": 0.7000000476837158,
+                "triangles": 1054,
+                "repairs": 0
+              },
+              {
+                "offset": 0.23,
+                "ms": 0.6000001430511475,
+                "triangles": 830,
+                "repairs": 0
+              }
+            ],
+            "demRequests": 2,
+            "heap": 39476392
+          },
+          {
+            "round": 1,
+            "i": 1,
+            "rows": [
+              {
+                "mode": "moving",
+                "gpuTotalMs": 48.76766900000002,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.397124,
+                "gpuP99": 2.092875,
+                "gpuMax": 2.092875,
+                "cpuP95": 0.2999999523162842,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.415,
+                "gpuP95": 1.415,
+                "frameP95": 16.700000000004366,
+                "updateP95": 0.5,
+                "draws": 30.855555555555554,
+                "triangles": 84980.55555555556
+              },
+              {
+                "mode": "base",
+                "gpuTotalMs": 61.91062200000001,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.600499,
+                "gpuP99": 1.673083,
+                "gpuMax": 1.673083,
+                "cpuP95": 0.3000001907348633,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.502416,
+                "gpuP95": 1.502416,
+                "frameP95": 16.80000000000291,
+                "updateP95": 0.40000009536743164,
+                "draws": 39,
+                "triangles": 119723
+              }
+            ],
+            "caps": [
+              {
+                "offset": 0,
+                "ms": 2.9000000953674316,
+                "triangles": 1170
+              },
+              {
+                "offset": 0.15,
+                "ms": 3.0999999046325684,
+                "triangles": 1782
+              },
+              {
+                "offset": -0.35,
+                "ms": 2.799999952316284,
+                "triangles": 2924
+              },
+              {
+                "offset": 0.45,
+                "ms": 2.9000000953674316,
+                "triangles": 2316
+              },
+              {
+                "offset": -0.2,
+                "ms": 2.4000000953674316,
+                "triangles": 1114
+              },
+              {
+                "offset": 0.23,
+                "ms": 2.299999952316284,
+                "triangles": 834
+              }
+            ],
+            "demRequests": 2,
+            "heap": 39401160
+          },
+          {
+            "round": 1,
+            "i": 0,
+            "rows": [
+              {
+                "mode": "moving",
+                "gpuTotalMs": 48.02186800000001,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.458291,
+                "gpuP99": 1.454833,
+                "gpuMax": 1.454833,
+                "cpuP95": 0.2999999523162842,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.046791,
+                "gpuP95": 1.046791,
+                "frameP95": 16.80000000000291,
+                "updateP95": 0.40000009536743164,
+                "draws": 41,
+                "triangles": 119923.77777777778
+              },
+              {
+                "mode": "base",
+                "gpuTotalMs": 45.20633300000001,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.410916,
+                "gpuP99": 1.916249,
+                "gpuMax": 1.916249,
+                "cpuP95": 0.2999999523162842,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.06275,
+                "gpuP95": 1.06275,
+                "frameP95": 16.700000000004366,
+                "updateP95": 0.3000001907348633,
+                "draws": 39,
+                "triangles": 119723
+              }
+            ],
+            "caps": [],
+            "demRequests": 2,
+            "heap": 39073380
+          },
+          {
+            "round": 2,
+            "i": 1,
+            "rows": [
+              {
+                "mode": "base",
+                "gpuTotalMs": 67.378832,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.604624,
+                "gpuP99": 2.264333,
+                "gpuMax": 2.264333,
+                "cpuP95": 0.40000009536743164,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.775749,
+                "gpuP95": 1.775749,
+                "frameP95": 16.799999999995634,
+                "updateP95": 0.40000009536743164,
+                "draws": 39,
+                "triangles": 119723
+              },
+              {
+                "mode": "moving",
+                "gpuTotalMs": 55.061250999999984,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.452124,
+                "gpuP99": 1.887125,
+                "gpuMax": 1.887125,
+                "cpuP95": 0.3000001907348633,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.548625,
+                "gpuP95": 1.548625,
+                "frameP95": 16.700000000004366,
+                "updateP95": 0.5999999046325684,
+                "draws": 30.855555555555554,
+                "triangles": 84980.55555555556
+              }
+            ],
+            "caps": [
+              {
+                "offset": 0,
+                "ms": 2.799999952316284,
+                "triangles": 1170
+              },
+              {
+                "offset": 0.15,
+                "ms": 2.5,
+                "triangles": 1782
+              },
+              {
+                "offset": -0.35,
+                "ms": 2.6000001430511475,
+                "triangles": 2924
+              },
+              {
+                "offset": 0.45,
+                "ms": 2.5,
+                "triangles": 2316
+              },
+              {
+                "offset": -0.2,
+                "ms": 2.1000001430511475,
+                "triangles": 1114
+              },
+              {
+                "offset": 0.23,
+                "ms": 2.3000001907348633,
+                "triangles": 834
+              }
+            ],
+            "demRequests": 2,
+            "heap": 39461264
+          },
+          {
+            "round": 2,
+            "i": 2,
+            "rows": [
+              {
+                "mode": "base",
+                "gpuTotalMs": 41.280957000000015,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.415791,
+                "gpuP99": 1.6685,
+                "gpuMax": 1.6685,
+                "cpuP95": 0.2999999523162842,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 0.747083,
+                "gpuP95": 0.747083,
+                "frameP95": 16.700000000004366,
+                "updateP95": 0.40000009536743164,
+                "draws": 39,
+                "triangles": 119723
+              },
+              {
+                "mode": "moving",
+                "gpuTotalMs": 27.802789,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.311333,
+                "gpuP99": 0.840291,
+                "gpuMax": 0.840291,
+                "cpuP95": 0.20000004768371582,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 0.513333,
+                "gpuP95": 0.513333,
+                "frameP95": 16.700000000004366,
+                "updateP95": 0.40000009536743164,
+                "draws": 30.855555555555554,
+                "triangles": 82211.48888888888
+              }
+            ],
+            "caps": [
+              {
+                "offset": 0,
+                "ms": 2.1000001430511475,
+                "triangles": 1170,
+                "repairs": 0
+              },
+              {
+                "offset": 0.15,
+                "ms": 1.2999999523162842,
+                "triangles": 1782,
+                "repairs": 2
+              },
+              {
+                "offset": -0.35,
+                "ms": 1.9000000953674316,
+                "triangles": 2924,
+                "repairs": 0
+              },
+              {
+                "offset": 0.45,
+                "ms": 1.2999999523162842,
+                "triangles": 2316,
+                "repairs": 0
+              },
+              {
+                "offset": -0.2,
+                "ms": 0.8000001907348633,
+                "triangles": 1054,
+                "repairs": 0
+              },
+              {
+                "offset": 0.23,
+                "ms": 0.5999999046325684,
+                "triangles": 830,
+                "repairs": 0
+              }
+            ],
+            "demRequests": 2,
+            "heap": 39568952
+          },
+          {
+            "round": 2,
+            "i": 0,
+            "rows": [
+              {
+                "mode": "base",
+                "gpuTotalMs": 63.37424800000002,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.493541,
+                "gpuP99": 2.059875,
+                "gpuMax": 2.059875,
+                "cpuP95": 0.2999999523162842,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.831624,
+                "gpuP95": 1.831624,
+                "frameP95": 16.799999999995634,
+                "updateP95": 0.40000009536743164,
+                "draws": 39,
+                "triangles": 119723
+              },
+              {
+                "mode": "moving",
+                "gpuTotalMs": 48.226157000000015,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.396624,
+                "gpuP99": 1.777624,
+                "gpuMax": 1.777624,
+                "cpuP95": 0.2999999523162842,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.417666,
+                "gpuP95": 1.417666,
+                "frameP95": 16.700000000004366,
+                "updateP95": 0.40000009536743164,
+                "draws": 41,
+                "triangles": 119923.77777777778
+              }
+            ],
+            "caps": [],
+            "demRequests": 2,
+            "heap": 39112252
+          },
+          {
+            "round": 3,
+            "i": 0,
+            "rows": [
+              {
+                "mode": "moving",
+                "gpuTotalMs": 51.947205,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.406499,
+                "gpuP99": 1.694499,
+                "gpuMax": 1.694499,
+                "cpuP95": 0.3000001907348633,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.295125,
+                "gpuP95": 1.295125,
+                "frameP95": 16.799999999995634,
+                "updateP95": 0.40000009536743164,
+                "draws": 41,
+                "triangles": 119923.77777777778
+              },
+              {
+                "mode": "base",
+                "gpuTotalMs": 60.449122,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.502833,
+                "gpuP99": 3.128875,
+                "gpuMax": 3.128875,
+                "cpuP95": 0.2999999523162842,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.394958,
+                "gpuP95": 1.394958,
+                "frameP95": 16.79999999998836,
+                "updateP95": 0.40000009536743164,
+                "draws": 39,
+                "triangles": 119723
+              }
+            ],
+            "caps": [],
+            "demRequests": 2,
+            "heap": 39116384
+          },
+          {
+            "round": 3,
+            "i": 2,
+            "rows": [
+              {
+                "mode": "moving",
+                "gpuTotalMs": 33.41186799999999,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.321625,
+                "gpuP99": 1.917291,
+                "gpuMax": 1.917291,
+                "cpuP95": 0.2999999523162842,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 0.766,
+                "gpuP95": 0.766,
+                "frameP95": 16.700000000004366,
+                "updateP95": 0.5,
+                "draws": 30.855555555555554,
+                "triangles": 82211.48888888888
+              },
+              {
+                "mode": "base",
+                "gpuTotalMs": 50.023749000000024,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.485666,
+                "gpuP99": 1.256458,
+                "gpuMax": 1.256458,
+                "cpuP95": 0.3000001907348633,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.145958,
+                "gpuP95": 1.145958,
+                "frameP95": 16.700000000004366,
+                "updateP95": 0.3000001907348633,
+                "draws": 39,
+                "triangles": 119723
+              }
+            ],
+            "caps": [
+              {
+                "offset": 0,
+                "ms": 2.200000047683716,
+                "triangles": 1170,
+                "repairs": 0
+              },
+              {
+                "offset": 0.15,
+                "ms": 1.5999999046325684,
+                "triangles": 1782,
+                "repairs": 2
+              },
+              {
+                "offset": -0.35,
+                "ms": 1.9000000953674316,
+                "triangles": 2924,
+                "repairs": 0
+              },
+              {
+                "offset": 0.45,
+                "ms": 1.5,
+                "triangles": 2316,
+                "repairs": 0
+              },
+              {
+                "offset": -0.2,
+                "ms": 0.8000001907348633,
+                "triangles": 1054,
+                "repairs": 0
+              },
+              {
+                "offset": 0.23,
+                "ms": 0.7000000476837158,
+                "triangles": 830,
+                "repairs": 0
+              }
+            ],
+            "demRequests": 2,
+            "heap": 39562668
+          },
+          {
+            "round": 3,
+            "i": 1,
+            "rows": [
+              {
+                "mode": "moving",
+                "gpuTotalMs": 58.21616100000001,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.564958,
+                "gpuP99": 1.885375,
+                "gpuMax": 1.885375,
+                "cpuP95": 0.40000009536743164,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.429125,
+                "gpuP95": 1.429125,
+                "frameP95": 16.80000000000291,
+                "updateP95": 0.5,
+                "draws": 30.855555555555554,
+                "triangles": 84980.55555555556
+              },
+              {
+                "mode": "base",
+                "gpuTotalMs": 64.19407600000001,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.637874,
+                "gpuP99": 1.771916,
+                "gpuMax": 1.771916,
+                "cpuP95": 0.7000000476837158,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.379749,
+                "gpuP95": 1.379749,
+                "frameP95": 16.700000000004366,
+                "updateP95": 0.9000000953674316,
+                "draws": 39,
+                "triangles": 119723
+              }
+            ],
+            "caps": [
+              {
+                "offset": 0,
+                "ms": 7,
+                "triangles": 1170
+              },
+              {
+                "offset": 0.15,
+                "ms": 6.299999952316284,
+                "triangles": 1782
+              },
+              {
+                "offset": -0.35,
+                "ms": 4.200000047683716,
+                "triangles": 2924
+              },
+              {
+                "offset": 0.45,
+                "ms": 4.799999952316284,
+                "triangles": 2316
+              },
+              {
+                "offset": -0.2,
+                "ms": 3.299999952316284,
+                "triangles": 1114
+              },
+              {
+                "offset": 0.23,
+                "ms": 3.3999998569488525,
+                "triangles": 834
+              }
+            ],
+            "demRequests": 2,
+            "heap": 39467384
+          },
+          {
+            "round": 4,
+            "i": 2,
+            "rows": [
+              {
+                "mode": "base",
+                "gpuTotalMs": 56.450073,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.558374,
+                "gpuP99": 1.950124,
+                "gpuMax": 1.950124,
+                "cpuP95": 0.5999999046325684,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.245583,
+                "gpuP95": 1.245583,
+                "frameP95": 16.80000000000291,
+                "updateP95": 0.7999999523162842,
+                "draws": 39,
+                "triangles": 119723
+              },
+              {
+                "mode": "moving",
+                "gpuTotalMs": 54.211245,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.486708,
+                "gpuP99": 1.697791,
+                "gpuMax": 1.697791,
+                "cpuP95": 0.40000009536743164,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.261499,
+                "gpuP95": 1.261499,
+                "frameP95": 16.700000000004366,
+                "updateP95": 0.8999998569488525,
+                "draws": 30.855555555555554,
+                "triangles": 82211.48888888888
+              }
+            ],
+            "caps": [
+              {
+                "offset": 0,
+                "ms": 1.8000001907348633,
+                "triangles": 1170,
+                "repairs": 0
+              },
+              {
+                "offset": 0.15,
+                "ms": 1.5,
+                "triangles": 1782,
+                "repairs": 2
+              },
+              {
+                "offset": -0.35,
+                "ms": 1.7999999523162842,
+                "triangles": 2924,
+                "repairs": 0
+              },
+              {
+                "offset": 0.45,
+                "ms": 1.3999998569488525,
+                "triangles": 2316,
+                "repairs": 0
+              },
+              {
+                "offset": -0.2,
+                "ms": 0.9000000953674316,
+                "triangles": 1054,
+                "repairs": 0
+              },
+              {
+                "offset": 0.23,
+                "ms": 0.5999999046325684,
+                "triangles": 830,
+                "repairs": 0
+              }
+            ],
+            "demRequests": 2,
+            "heap": 39582976
+          },
+          {
+            "round": 4,
+            "i": 0,
+            "rows": [
+              {
+                "mode": "base",
+                "gpuTotalMs": 71.649751,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.693416,
+                "gpuP99": 2.391374,
+                "gpuMax": 2.391374,
+                "cpuP95": 0.6000001430511475,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.393833,
+                "gpuP95": 1.393833,
+                "frameP95": 16.79999999998836,
+                "updateP95": 0.7999999523162842,
+                "draws": 39,
+                "triangles": 119723
+              },
+              {
+                "mode": "moving",
+                "gpuTotalMs": 62.279625999999986,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.598208,
+                "gpuP99": 1.653624,
+                "gpuMax": 1.653624,
+                "cpuP95": 0.7999999523162842,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.265999,
+                "gpuP95": 1.265999,
+                "frameP95": 16.80000000000291,
+                "updateP95": 1,
+                "draws": 41,
+                "triangles": 119923.77777777778
+              }
+            ],
+            "caps": [],
+            "demRequests": 2,
+            "heap": 39126252
+          },
+          {
+            "round": 4,
+            "i": 1,
+            "rows": [
+              {
+                "mode": "base",
+                "gpuTotalMs": 66.61694999999999,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.672166,
+                "gpuP99": 1.562083,
+                "gpuMax": 1.562083,
+                "cpuP95": 0.7000000476837158,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.398583,
+                "gpuP95": 1.398583,
+                "frameP95": 16.70000000001164,
+                "updateP95": 0.9000000953674316,
+                "draws": 39,
+                "triangles": 119723
+              },
+              {
+                "mode": "moving",
+                "gpuTotalMs": 44.67816200000001,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.450249,
+                "gpuP99": 1.18275,
+                "gpuMax": 1.18275,
+                "cpuP95": 0.5,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 0.896083,
+                "gpuP95": 0.896083,
+                "frameP95": 16.70000000001164,
+                "updateP95": 0.7999999523162842,
+                "draws": 30.855555555555554,
+                "triangles": 84980.55555555556
+              }
+            ],
+            "caps": [
+              {
+                "offset": 0,
+                "ms": 6.299999952316284,
+                "triangles": 1170
+              },
+              {
+                "offset": 0.15,
+                "ms": 4.3999998569488525,
+                "triangles": 1782
+              },
+              {
+                "offset": -0.35,
+                "ms": 3.299999952316284,
+                "triangles": 2924
+              },
+              {
+                "offset": 0.45,
+                "ms": 3.299999952316284,
+                "triangles": 2316
+              },
+              {
+                "offset": -0.2,
+                "ms": 2.6999998092651367,
+                "triangles": 1114
+              },
+              {
+                "offset": 0.23,
+                "ms": 3.200000047683716,
+                "triangles": 834
+              }
+            ],
+            "demRequests": 2,
+            "heap": 39477564
+          },
+          {
+            "round": 5,
+            "i": 1,
+            "rows": [
+              {
+                "mode": "moving",
+                "gpuTotalMs": 40.957579999999986,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.393791,
+                "gpuP99": 1.303958,
+                "gpuMax": 1.303958,
+                "cpuP95": 0.9000000953674316,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 0.935166,
+                "gpuP95": 0.935166,
+                "frameP95": 16.70000000001164,
+                "updateP95": 1.4000000953674316,
+                "draws": 30.855555555555554,
+                "triangles": 84980.55555555556
+              },
+              {
+                "mode": "base",
+                "gpuTotalMs": 70.16737199999999,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.720333,
+                "gpuP99": 1.783,
+                "gpuMax": 1.783,
+                "cpuP95": 0.7999999523162842,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.598791,
+                "gpuP95": 1.598791,
+                "frameP95": 16.80000000000291,
+                "updateP95": 0.7999999523162842,
+                "draws": 39,
+                "triangles": 119723
+              }
+            ],
+            "caps": [
+              {
+                "offset": 0,
+                "ms": 2.799999952316284,
+                "triangles": 1170
+              },
+              {
+                "offset": 0.15,
+                "ms": 2.799999952316284,
+                "triangles": 1782
+              },
+              {
+                "offset": -0.35,
+                "ms": 2.799999952316284,
+                "triangles": 2924
+              },
+              {
+                "offset": 0.45,
+                "ms": 2.4000000953674316,
+                "triangles": 2316
+              },
+              {
+                "offset": -0.2,
+                "ms": 2,
+                "triangles": 1114
+              },
+              {
+                "offset": 0.23,
+                "ms": 2.0999999046325684,
+                "triangles": 834
+              }
+            ],
+            "demRequests": 2,
+            "heap": 39509168
+          },
+          {
+            "round": 5,
+            "i": 0,
+            "rows": [
+              {
+                "mode": "moving",
+                "gpuTotalMs": 54.39141399999999,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.487249,
+                "gpuP99": 1.659374,
+                "gpuMax": 1.659374,
+                "cpuP95": 0.6000001430511475,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.334249,
+                "gpuP95": 1.334249,
+                "frameP95": 16.80000000000291,
+                "updateP95": 0.8999998569488525,
+                "draws": 41,
+                "triangles": 119923.77777777778
+              },
+              {
+                "mode": "base",
+                "gpuTotalMs": 75.85487900000001,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.771583,
+                "gpuP99": 1.890541,
+                "gpuMax": 1.890541,
+                "cpuP95": 0.5999999046325684,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.564208,
+                "gpuP95": 1.564208,
+                "frameP95": 16.79999999998836,
+                "updateP95": 0.7000000476837158,
+                "draws": 39,
+                "triangles": 119723
+              }
+            ],
+            "caps": [],
+            "demRequests": 2,
+            "heap": 39147248
+          },
+          {
+            "round": 5,
+            "i": 2,
+            "rows": [
+              {
+                "mode": "moving",
+                "gpuTotalMs": 59.267539000000006,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.560583,
+                "gpuP99": 2.068874,
+                "gpuMax": 2.068874,
+                "cpuP95": 0.40000009536743164,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.413666,
+                "gpuP95": 1.413666,
+                "frameP95": 16.70000000001164,
+                "updateP95": 0.7999999523162842,
+                "draws": 30.855555555555554,
+                "triangles": 82211.48888888888
+              },
+              {
+                "mode": "base",
+                "gpuTotalMs": 79.57466899999999,
+                "gpuSamples": 89,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 89,
+                "gpuP50": 0.776958,
+                "gpuP99": 2.210708,
+                "gpuMax": 2.210708,
+                "cpuP95": 0.5999999046325684,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.801999,
+                "gpuP95": 1.801999,
+                "frameP95": 16.70000000001164,
+                "updateP95": 0.6000001430511475,
+                "draws": 39,
+                "triangles": 119723
+              }
+            ],
+            "caps": [
+              {
+                "offset": 0,
+                "ms": 2.0999999046325684,
+                "triangles": 1170,
+                "repairs": 0
+              },
+              {
+                "offset": 0.15,
+                "ms": 1.2999999523162842,
+                "triangles": 1782,
+                "repairs": 2
+              },
+              {
+                "offset": -0.35,
+                "ms": 1.7999999523162842,
+                "triangles": 2924,
+                "repairs": 0
+              },
+              {
+                "offset": 0.45,
+                "ms": 1.7000000476837158,
+                "triangles": 2316,
+                "repairs": 0
+              },
+              {
+                "offset": -0.2,
+                "ms": 0.7999999523162842,
+                "triangles": 1054,
+                "repairs": 0
+              },
+              {
+                "offset": 0.23,
+                "ms": 0.7000000476837158,
+                "triangles": 830,
+                "repairs": 0
+              }
+            ],
+            "demRequests": 2,
+            "heap": 39596400
+          }
+        ],
+        "errors": []
+      }
+    ]
+  },
+  "effects": {
+    "browser": "159.0.8154.113",
+    "places": [
+      {
+        "place": "fuji",
+        "errors": [],
+        "rows": [
+          {
+            "name": "off",
+            "gpuTotalMs": 23.77807399999999,
+            "gpuSamples": 90,
+            "gpuWithUploadSamples": 0,
+            "gpuWithoutUploadSamples": 90,
+            "gpuP50": 0.208833,
+            "gpuP99": 0.839499,
+            "gpuMax": 0.839499,
+            "cpuP95": 0.5,
+            "gpuWithUploadP95": null,
+            "gpuWithoutUploadP95": 0.53775,
+            "gpuP95": 0.53775,
+            "frameP95": 16.799999999999727,
+            "width": 966,
+            "height": 788,
+            "geometries": 4,
+            "textures": 1
+          },
+          {
+            "name": "shadows",
+            "gpuTotalMs": 37.81095799999999,
+            "gpuSamples": 90,
+            "gpuWithUploadSamples": 0,
+            "gpuWithoutUploadSamples": 90,
+            "gpuP50": 0.327499,
+            "gpuP99": 1.115374,
+            "gpuMax": 1.115374,
+            "cpuP95": 0.5,
+            "gpuWithUploadP95": null,
+            "gpuWithoutUploadP95": 0.933708,
+            "gpuP95": 0.933708,
+            "frameP95": 16.799999999999272,
+            "width": 966,
+            "height": 788,
+            "geometries": 5,
+            "textures": 3
+          },
+          {
+            "name": "bloom",
+            "gpuTotalMs": 47.304705999999996,
+            "gpuSamples": 90,
+            "gpuWithUploadSamples": 0,
+            "gpuWithoutUploadSamples": 90,
+            "gpuP50": 0.427375,
+            "gpuP99": 2.100124,
+            "gpuMax": 2.100124,
+            "cpuP95": 0.3000001907348633,
+            "gpuWithUploadP95": null,
+            "gpuWithoutUploadP95": 1.297,
+            "gpuP95": 1.297,
+            "frameP95": 16.800000000000182,
+            "width": 966,
+            "height": 788,
+            "geometries": 5,
+            "textures": 3
+          },
+          {
+            "name": "air",
+            "gpuTotalMs": 77.35612399999998,
+            "gpuSamples": 90,
+            "gpuWithUploadSamples": 0,
+            "gpuWithoutUploadSamples": 90,
+            "gpuP50": 0.639083,
+            "gpuP99": 2.613333,
+            "gpuMax": 2.613333,
+            "cpuP95": 0.2999999523162842,
+            "gpuWithUploadP95": null,
+            "gpuWithoutUploadP95": 2.329708,
+            "gpuP95": 2.329708,
+            "frameP95": 16.799999999999272,
+            "width": 966,
+            "height": 788,
+            "geometries": 5,
+            "textures": 3
+          },
+          {
+            "name": "all",
+            "gpuTotalMs": 39.859075000000004,
+            "gpuSamples": 90,
+            "gpuWithUploadSamples": 0,
+            "gpuWithoutUploadSamples": 90,
+            "gpuP50": 0.357999,
+            "gpuP99": 2.002499,
+            "gpuMax": 2.002499,
+            "cpuP95": 0.40000009536743164,
+            "gpuWithUploadP95": null,
+            "gpuWithoutUploadP95": 1.035124,
+            "gpuP95": 1.035124,
+            "frameP95": 16.700000000000728,
+            "width": 966,
+            "height": 788,
+            "geometries": 5,
+            "textures": 3
+          },
+          {
+            "name": "restored",
+            "gpuTotalMs": 18.605414000000007,
+            "gpuSamples": 90,
+            "gpuWithUploadSamples": 0,
+            "gpuWithoutUploadSamples": 90,
+            "gpuP50": 0.1425,
+            "gpuP99": 0.917416,
+            "gpuMax": 0.917416,
+            "cpuP95": 0.3000001907348633,
+            "gpuWithUploadP95": null,
+            "gpuWithoutUploadP95": 0.631291,
+            "gpuP95": 0.631291,
+            "frameP95": 16.700000000000728,
+            "width": 966,
+            "height": 788,
+            "geometries": 4,
+            "textures": 1
+          }
+        ]
+      },
+      {
+        "place": "city",
+        "errors": [],
+        "rows": [
+          {
+            "name": "off",
+            "gpuTotalMs": 39.615753000000005,
+            "gpuSamples": 90,
+            "gpuWithUploadSamples": 0,
+            "gpuWithoutUploadSamples": 90,
+            "gpuP50": 0.30325,
+            "gpuP99": 1.759041,
+            "gpuMax": 1.759041,
+            "cpuP95": 0.40000009536743164,
+            "gpuWithUploadP95": null,
+            "gpuWithoutUploadP95": 1.181624,
+            "gpuP95": 1.181624,
+            "frameP95": 16.700000000000728,
+            "width": 966,
+            "height": 788,
+            "geometries": 45,
+            "textures": 2
+          },
+          {
+            "name": "shadows",
+            "gpuTotalMs": 54.594458999999986,
+            "gpuSamples": 90,
+            "gpuWithUploadSamples": 0,
+            "gpuWithoutUploadSamples": 90,
+            "gpuP50": 0.387625,
+            "gpuP99": 2.791458,
+            "gpuMax": 2.791458,
+            "cpuP95": 0.40000009536743164,
+            "gpuWithUploadP95": null,
+            "gpuWithoutUploadP95": 2.107083,
+            "gpuP95": 2.107083,
+            "frameP95": 16.700000000000728,
+            "width": 966,
+            "height": 788,
+            "geometries": 46,
+            "textures": 4
+          },
+          {
+            "name": "bloom",
+            "gpuTotalMs": 62.914124,
+            "gpuSamples": 90,
+            "gpuWithUploadSamples": 0,
+            "gpuWithoutUploadSamples": 90,
+            "gpuP50": 0.417874,
+            "gpuP99": 2.453624,
+            "gpuMax": 2.453624,
+            "cpuP95": 0.5,
+            "gpuWithUploadP95": null,
+            "gpuWithoutUploadP95": 2.361375,
+            "gpuP95": 2.361375,
+            "frameP95": 16.700000000000728,
+            "width": 966,
+            "height": 788,
+            "geometries": 46,
+            "textures": 4
+          },
+          {
+            "name": "air",
+            "gpuTotalMs": 64.29457800000002,
+            "gpuSamples": 90,
+            "gpuWithUploadSamples": 0,
+            "gpuWithoutUploadSamples": 90,
+            "gpuP50": 0.391874,
+            "gpuP99": 2.610499,
+            "gpuMax": 2.610499,
+            "cpuP95": 0.40000009536743164,
+            "gpuWithUploadP95": null,
+            "gpuWithoutUploadP95": 2.173874,
+            "gpuP95": 2.173874,
+            "frameP95": 16.700000000000728,
+            "width": 966,
+            "height": 788,
+            "geometries": 46,
+            "textures": 4
+          },
+          {
+            "name": "all",
+            "gpuTotalMs": 82.510916,
+            "gpuSamples": 90,
+            "gpuWithUploadSamples": 0,
+            "gpuWithoutUploadSamples": 90,
+            "gpuP50": 0.538583,
+            "gpuP99": 3.018625,
+            "gpuMax": 3.018625,
+            "cpuP95": 0.5,
+            "gpuWithUploadP95": null,
+            "gpuWithoutUploadP95": 2.551999,
+            "gpuP95": 2.551999,
+            "frameP95": 16.700000000000728,
+            "width": 966,
+            "height": 788,
+            "geometries": 46,
+            "textures": 4
+          },
+          {
+            "name": "restored",
+            "gpuTotalMs": 46.49866599999999,
+            "gpuSamples": 90,
+            "gpuWithUploadSamples": 0,
+            "gpuWithoutUploadSamples": 90,
+            "gpuP50": 0.30675,
+            "gpuP99": 2.203374,
+            "gpuMax": 2.203374,
+            "cpuP95": 0.40000009536743164,
+            "gpuWithUploadP95": null,
+            "gpuWithoutUploadP95": 2.045541,
+            "gpuP95": 2.045541,
+            "frameP95": 16.700000000000728,
+            "width": 966,
+            "height": 788,
+            "geometries": 45,
+            "textures": 2
+          }
+        ]
+      }
+    ]
+  },
+  "exploration": {
+    "browser": "159.0.8154.113",
+    "builds": [
+      "version26/build",
+      "v27bench",
+      "v28bench"
+    ],
+    "places": [
+      {
+        "place": "fuji",
+        "loads": [
+          {
+            "dem": 4,
+            "tiles": 0,
+            "buildings": 0,
+            "demRequests": 4
+          },
+          {
+            "dem": 4,
+            "tiles": 0,
+            "buildings": 0,
+            "demRequests": 4
+          },
+          {
+            "dem": 4,
+            "tiles": 0,
+            "buildings": 0,
+            "demRequests": 4
+          }
+        ],
+        "runs": [
+          {
+            "round": 0,
+            "i": 0,
+            "rows": [
+              {
+                "mode": "base",
+                "gpuTotalMs": 79.71622500000001,
+                "gpuSamples": 119,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 119,
+                "gpuP50": 0.536458,
+                "gpuP99": 1.8405,
+                "gpuMax": 1.848333,
+                "cpuP95": 0.20000004768371582,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.705416,
+                "gpuP95": 1.705416,
+                "frameP95": 16.700000000000728,
+                "updateP95": 0.20000004768371582,
+                "draws": 1,
+                "triangles": 8192
+              },
+              {
+                "mode": "moving",
+                "gpuTotalMs": 68.40952399999999,
+                "gpuSamples": 119,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 119,
+                "gpuP50": 0.46975,
+                "gpuP99": 1.562541,
+                "gpuMax": 1.61725,
+                "cpuP95": 0.20000004768371582,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.380333,
+                "gpuP95": 1.380333,
+                "frameP95": 16.799999999999272,
+                "updateP95": 0.20000004768371582,
+                "draws": 3,
+                "triangles": 8394.066666666668
+              }
+            ],
+            "caps": [],
+            "demRequests": 4,
+            "heap": 12116844
+          },
+          {
+            "round": 0,
+            "i": 1,
+            "rows": [
+              {
+                "mode": "base",
+                "gpuTotalMs": 20.045727,
+                "gpuSamples": 119,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 119,
+                "gpuP50": 0.143791,
+                "gpuP99": 0.676333,
+                "gpuMax": 0.990499,
+                "cpuP95": 0.10000014305114746,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 0.209124,
+                "gpuP95": 0.209124,
+                "frameP95": 16.700000000000728,
+                "updateP95": 0.10000014305114746,
+                "draws": 1,
+                "triangles": 8192
+              },
+              {
+                "mode": "moving",
+                "gpuTotalMs": 22.55834800000001,
+                "gpuSamples": 119,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 119,
+                "gpuP50": 0.182499,
+                "gpuP99": 0.790541,
+                "gpuMax": 0.870499,
+                "cpuP95": 0.20000004768371582,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 0.404541,
+                "gpuP95": 0.404541,
+                "frameP95": 16.799999999999272,
+                "updateP95": 0.20000004768371582,
+                "draws": 2,
+                "triangles": 8394.066666666668
+              }
+            ],
+            "caps": [],
+            "demRequests": 4,
+            "heap": 12138012
+          },
+          {
+            "round": 0,
+            "i": 2,
+            "rows": [
+              {
+                "mode": "base",
+                "gpuTotalMs": 56.248364000000024,
+                "gpuSamples": 119,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 119,
+                "gpuP50": 0.429625,
+                "gpuP99": 1.354708,
+                "gpuMax": 1.912708,
+                "cpuP95": 0.20000004768371582,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.148458,
+                "gpuP95": 1.148458,
+                "frameP95": 16.799999999999272,
+                "updateP95": 0.10000014305114746,
+                "draws": 1,
+                "triangles": 8192
+              },
+              {
+                "mode": "moving",
+                "gpuTotalMs": 56.170604,
+                "gpuSamples": 119,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 119,
+                "gpuP50": 0.3615,
+                "gpuP99": 1.534499,
+                "gpuMax": 1.693499,
+                "cpuP95": 0.20000004768371582,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.263583,
+                "gpuP95": 1.263583,
+                "frameP95": 16.799999999999272,
+                "updateP95": 0.20000004768371582,
+                "draws": 2,
+                "triangles": 8394.066666666668
+              }
+            ],
+            "caps": [],
+            "demRequests": 4,
+            "heap": 12155316
+          },
+          {
+            "round": 1,
+            "i": 2,
+            "rows": [
+              {
+                "mode": "moving",
+                "gpuTotalMs": 92.61286200000002,
+                "gpuSamples": 119,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 119,
+                "gpuP50": 0.637041,
+                "gpuP99": 2.207333,
+                "gpuMax": 3.127249,
+                "cpuP95": 0.20000004768371582,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.781125,
+                "gpuP95": 1.781125,
+                "frameP95": 16.700000000000728,
+                "updateP95": 0.20000004768371582,
+                "draws": 2,
+                "triangles": 8394.066666666668
+              },
+              {
+                "mode": "base",
+                "gpuTotalMs": 50.05711099999999,
+                "gpuSamples": 119,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 119,
+                "gpuP50": 0.360375,
+                "gpuP99": 1.303458,
+                "gpuMax": 1.424833,
+                "cpuP95": 0.20000004768371582,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.021249,
+                "gpuP95": 1.021249,
+                "frameP95": 16.700000000000728,
+                "updateP95": 0.10000014305114746,
+                "draws": 1,
+                "triangles": 8192
+              }
+            ],
+            "caps": [],
+            "demRequests": 4,
+            "heap": 12312696
+          },
+          {
+            "round": 1,
+            "i": 1,
+            "rows": [
+              {
+                "mode": "moving",
+                "gpuTotalMs": 19.73269300000001,
+                "gpuSamples": 119,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 119,
+                "gpuP50": 0.136499,
+                "gpuP99": 0.761499,
+                "gpuMax": 0.902583,
+                "cpuP95": 0.20000004768371582,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 0.468,
+                "gpuP95": 0.468,
+                "frameP95": 16.700000000000728,
+                "updateP95": 0.20000004768371582,
+                "draws": 2,
+                "triangles": 8394.066666666668
+              },
+              {
+                "mode": "base",
+                "gpuTotalMs": 28.578356,
+                "gpuSamples": 119,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 119,
+                "gpuP50": 0.179375,
+                "gpuP99": 1.170124,
+                "gpuMax": 1.751,
+                "cpuP95": 0.19999980926513672,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 0.682833,
+                "gpuP95": 0.682833,
+                "frameP95": 16.700000000000728,
+                "updateP95": 0.10000014305114746,
+                "draws": 1,
+                "triangles": 8192
+              }
+            ],
+            "caps": [],
+            "demRequests": 4,
+            "heap": 12296692
+          },
+          {
+            "round": 1,
+            "i": 0,
+            "rows": [
+              {
+                "mode": "moving",
+                "gpuTotalMs": 41.617565,
+                "gpuSamples": 119,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 119,
+                "gpuP50": 0.284624,
+                "gpuP99": 1.036333,
+                "gpuMax": 1.398375,
+                "cpuP95": 0.20000004768371582,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 0.793999,
+                "gpuP95": 0.793999,
+                "frameP95": 16.700000000000728,
+                "updateP95": 0.20000004768371582,
+                "draws": 3,
+                "triangles": 8394.066666666668
+              },
+              {
+                "mode": "base",
+                "gpuTotalMs": 47.597722999999995,
+                "gpuSamples": 119,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 119,
+                "gpuP50": 0.311541,
+                "gpuP99": 1.482458,
+                "gpuMax": 1.679791,
+                "cpuP95": 0.20000004768371582,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.103624,
+                "gpuP95": 1.103624,
+                "frameP95": 16.700000000004366,
+                "updateP95": 0.10000014305114746,
+                "draws": 1,
+                "triangles": 8192
+              }
+            ],
+            "caps": [],
+            "demRequests": 4,
+            "heap": 12289680
+          },
+          {
+            "round": 2,
+            "i": 0,
+            "rows": [
+              {
+                "mode": "base",
+                "gpuTotalMs": 32.519898000000005,
+                "gpuSamples": 119,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 119,
+                "gpuP50": 0.184,
+                "gpuP99": 1.559958,
+                "gpuMax": 1.580083,
+                "cpuP95": 0.20000004768371582,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 0.802333,
+                "gpuP95": 0.802333,
+                "frameP95": 16.799999999995634,
+                "updateP95": 0.10000014305114746,
+                "draws": 1,
+                "triangles": 8192
+              },
+              {
+                "mode": "moving",
+                "gpuTotalMs": 31.953643999999983,
+                "gpuSamples": 119,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 119,
+                "gpuP50": 0.175458,
+                "gpuP99": 1.058,
+                "gpuMax": 1.100125,
+                "cpuP95": 0.3000001907348633,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 0.725624,
+                "gpuP95": 0.725624,
+                "frameP95": 16.799999999995634,
+                "updateP95": 0.3000001907348633,
+                "draws": 3,
+                "triangles": 8394.066666666668
+              }
+            ],
+            "caps": [],
+            "demRequests": 4,
+            "heap": 12311908
+          },
+          {
+            "round": 2,
+            "i": 1,
+            "rows": [
+              {
+                "mode": "base",
+                "gpuTotalMs": 42.28527400000004,
+                "gpuSamples": 119,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 119,
+                "gpuP50": 0.199374,
+                "gpuP99": 1.535624,
+                "gpuMax": 1.601374,
+                "cpuP95": 0.20000004768371582,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.128,
+                "gpuP95": 1.128,
+                "frameP95": 16.700000000004366,
+                "updateP95": 0.10000014305114746,
+                "draws": 1,
+                "triangles": 8192
+              },
+              {
+                "mode": "moving",
+                "gpuTotalMs": 33.63093899999999,
+                "gpuSamples": 119,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 119,
+                "gpuP50": 0.14575,
+                "gpuP99": 1.592125,
+                "gpuMax": 1.7045,
+                "cpuP95": 0.20000004768371582,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.048166,
+                "gpuP95": 1.048166,
+                "frameP95": 16.799999999995634,
+                "updateP95": 0.20000004768371582,
+                "draws": 2,
+                "triangles": 8394.066666666668
+              }
+            ],
+            "caps": [],
+            "demRequests": 4,
+            "heap": 12326744
+          },
+          {
+            "round": 2,
+            "i": 2,
+            "rows": [
+              {
+                "mode": "base",
+                "gpuTotalMs": 90.71689500000005,
+                "gpuSamples": 119,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 119,
+                "gpuP50": 0.719541,
+                "gpuP99": 1.698,
+                "gpuMax": 1.904624,
+                "cpuP95": 0.20000004768371582,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.398124,
+                "gpuP95": 1.398124,
+                "frameP95": 16.700000000004366,
+                "updateP95": 0.10000014305114746,
+                "draws": 1,
+                "triangles": 8192
+              },
+              {
+                "mode": "moving",
+                "gpuTotalMs": 136.15061099999997,
+                "gpuSamples": 119,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 119,
+                "gpuP50": 1.167416,
+                "gpuP99": 2.484375,
+                "gpuMax": 2.686375,
+                "cpuP95": 0.20000004768371582,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 2.324,
+                "gpuP95": 2.324,
+                "frameP95": 16.700000000004366,
+                "updateP95": 0.2999999523162842,
+                "draws": 2,
+                "triangles": 8394.066666666668
+              }
+            ],
+            "caps": [],
+            "demRequests": 4,
+            "heap": 12342856
+          },
+          {
+            "round": 3,
+            "i": 2,
+            "rows": [
+              {
+                "mode": "moving",
+                "gpuTotalMs": 74.03548700000002,
+                "gpuSamples": 119,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 119,
+                "gpuP50": 0.465,
+                "gpuP99": 1.77325,
+                "gpuMax": 2.27875,
+                "cpuP95": 0.20000004768371582,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.662333,
+                "gpuP95": 1.662333,
+                "frameP95": 16.700000000004366,
+                "updateP95": 0.20000004768371582,
+                "draws": 2,
+                "triangles": 8394.066666666668
+              },
+              {
+                "mode": "base",
+                "gpuTotalMs": 67.34328000000001,
+                "gpuSamples": 119,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 119,
+                "gpuP50": 0.522874,
+                "gpuP99": 1.387249,
+                "gpuMax": 1.579291,
+                "cpuP95": 0.20000004768371582,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.276999,
+                "gpuP95": 1.276999,
+                "frameP95": 16.700000000004366,
+                "updateP95": 0.10000014305114746,
+                "draws": 1,
+                "triangles": 8192
+              }
+            ],
+            "caps": [],
+            "demRequests": 4,
+            "heap": 12382868
+          },
+          {
+            "round": 3,
+            "i": 1,
+            "rows": [
+              {
+                "mode": "moving",
+                "gpuTotalMs": 51.773149000000025,
+                "gpuSamples": 119,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 119,
+                "gpuP50": 0.212666,
+                "gpuP99": 1.567375,
+                "gpuMax": 1.583124,
+                "cpuP95": 0.19999980926513672,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.258416,
+                "gpuP95": 1.258416,
+                "frameP95": 16.700000000004366,
+                "updateP95": 0.20000004768371582,
+                "draws": 2,
+                "triangles": 8394.066666666668
+              },
+              {
+                "mode": "base",
+                "gpuTotalMs": 49.719525000000004,
+                "gpuSamples": 119,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 119,
+                "gpuP50": 0.300166,
+                "gpuP99": 1.397874,
+                "gpuMax": 1.415833,
+                "cpuP95": 0.10000014305114746,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.194375,
+                "gpuP95": 1.194375,
+                "frameP95": 16.700000000004366,
+                "updateP95": 0.10000014305114746,
+                "draws": 1,
+                "triangles": 8192
+              }
+            ],
+            "caps": [],
+            "demRequests": 4,
+            "heap": 12368532
+          },
+          {
+            "round": 3,
+            "i": 0,
+            "rows": [
+              {
+                "mode": "moving",
+                "gpuTotalMs": 59.772479999999995,
+                "gpuSamples": 119,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 119,
+                "gpuP50": 0.471833,
+                "gpuP99": 1.392333,
+                "gpuMax": 2.215499,
+                "cpuP95": 0.20000004768371582,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.031833,
+                "gpuP95": 1.031833,
+                "frameP95": 16.799999999995634,
+                "updateP95": 0.20000004768371582,
+                "draws": 3,
+                "triangles": 8394.066666666668
+              },
+              {
+                "mode": "base",
+                "gpuTotalMs": 131.86653200000003,
+                "gpuSamples": 119,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 119,
+                "gpuP50": 0.990374,
+                "gpuP99": 2.402374,
+                "gpuMax": 2.52375,
+                "cpuP95": 0.20000004768371582,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 2.320333,
+                "gpuP95": 2.320333,
+                "frameP95": 16.700000000004366,
+                "updateP95": 0.10000014305114746,
+                "draws": 1,
+                "triangles": 8192
+              }
+            ],
+            "caps": [],
+            "demRequests": 4,
+            "heap": 12341864
+          }
+        ],
+        "errors": []
+      },
+      {
+        "place": "city",
+        "loads": [
+          {
+            "dem": 2,
+            "tiles": 55,
+            "buildings": 365,
+            "demRequests": 2
+          },
+          {
+            "dem": 2,
+            "tiles": 55,
+            "buildings": 365,
+            "demRequests": 2
+          },
+          {
+            "dem": 2,
+            "tiles": 55,
+            "buildings": 365,
+            "demRequests": 2
+          }
+        ],
+        "runs": [
+          {
+            "round": 0,
+            "i": 0,
+            "rows": [
+              {
+                "mode": "base",
+                "gpuTotalMs": 94.093737,
+                "gpuSamples": 119,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 119,
+                "gpuP50": 0.730374,
+                "gpuP99": 2.218999,
+                "gpuMax": 3.993083,
+                "cpuP95": 0.5,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.243958,
+                "gpuP95": 1.243958,
+                "frameP95": 16.700000000000728,
+                "updateP95": 0.6000001430511475,
+                "draws": 39,
+                "triangles": 119723
+              },
+              {
+                "mode": "moving",
+                "gpuTotalMs": 95.48747899999996,
+                "gpuSamples": 119,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 119,
+                "gpuP50": 0.693625,
+                "gpuP99": 2.930166,
+                "gpuMax": 4.017625,
+                "cpuP95": 0.5999999046325684,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.974583,
+                "gpuP95": 1.974583,
+                "frameP95": 16.700000000000728,
+                "updateP95": 0.7999999523162842,
+                "draws": 41,
+                "triangles": 119925.08333333333
+              }
+            ],
+            "caps": [],
+            "demRequests": 2,
+            "heap": 39178512
+          },
+          {
+            "round": 0,
+            "i": 1,
+            "rows": [
+              {
+                "mode": "base",
+                "gpuTotalMs": 209.356816,
+                "gpuSamples": 119,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 119,
+                "gpuP50": 0.943124,
+                "gpuP99": 7.012791,
+                "gpuMax": 7.156791,
+                "cpuP95": 0.7000000476837158,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 4.622833,
+                "gpuP95": 4.622833,
+                "frameP95": 16.700000000000728,
+                "updateP95": 0.7000000476837158,
+                "draws": 39,
+                "triangles": 119723
+              },
+              {
+                "mode": "moving",
+                "gpuTotalMs": 146.830935,
+                "gpuSamples": 119,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 119,
+                "gpuP50": 0.742291,
+                "gpuP99": 6.0765,
+                "gpuMax": 7.027874,
+                "cpuP95": 0.6000001430511475,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 3.607583,
+                "gpuP95": 3.607583,
+                "frameP95": 16.700000000000728,
+                "updateP95": 0.9000000953674316,
+                "draws": 32.13333333333333,
+                "triangles": 89866.41666666667
+              }
+            ],
+            "caps": [
+              {
+                "offset": 0,
+                "ms": 3.799999952316284,
+                "triangles": 1170
+              },
+              {
+                "offset": 0.15,
+                "ms": 4,
+                "triangles": 1782
+              },
+              {
+                "offset": -0.35,
+                "ms": 3.6000001430511475,
+                "triangles": 2924
+              },
+              {
+                "offset": 0.45,
+                "ms": 3.700000047683716,
+                "triangles": 2316
+              },
+              {
+                "offset": -0.2,
+                "ms": 3,
+                "triangles": 1114
+              },
+              {
+                "offset": 0.23,
+                "ms": 3.5,
+                "triangles": 834
+              }
+            ],
+            "demRequests": 2,
+            "heap": 39421200
+          },
+          {
+            "round": 0,
+            "i": 2,
+            "rows": [
+              {
+                "mode": "base",
+                "gpuTotalMs": 106.51498399999997,
+                "gpuSamples": 119,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 119,
+                "gpuP50": 0.7685,
+                "gpuP99": 1.958916,
+                "gpuMax": 2.011124,
+                "cpuP95": 0.9000000953674316,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.721583,
+                "gpuP95": 1.721583,
+                "frameP95": 16.700000000000728,
+                "updateP95": 1.2999999523162842,
+                "draws": 39,
+                "triangles": 119723
+              },
+              {
+                "mode": "moving",
+                "gpuTotalMs": 94.62723499999996,
+                "gpuSamples": 119,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 119,
+                "gpuP50": 0.682583,
+                "gpuP99": 2.476125,
+                "gpuMax": 3.059125,
+                "cpuP95": 0.5,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.669458,
+                "gpuP95": 1.669458,
+                "frameP95": 16.799999999999272,
+                "updateP95": 0.8000001907348633,
+                "draws": 32.13333333333333,
+                "triangles": 89866.41666666667
+              }
+            ],
+            "caps": [
+              {
+                "offset": 0,
+                "ms": 5.5,
+                "triangles": 1170
+              },
+              {
+                "offset": 0.15,
+                "ms": 4.700000047683716,
+                "triangles": 1782
+              },
+              {
+                "offset": -0.35,
+                "ms": 4.200000047683716,
+                "triangles": 2924
+              },
+              {
+                "offset": 0.45,
+                "ms": 1.5999999046325684,
+                "triangles": 2316
+              },
+              {
+                "offset": -0.2,
+                "ms": 0.7000000476837158,
+                "triangles": 1054
+              },
+              {
+                "offset": 0.23,
+                "ms": 0.5999999046325684,
+                "triangles": 830
+              }
+            ],
+            "demRequests": 2,
+            "heap": 39597848
+          },
+          {
+            "round": 1,
+            "i": 2,
+            "rows": [
+              {
+                "mode": "moving",
+                "gpuTotalMs": 92.04123399999999,
+                "gpuSamples": 119,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 119,
+                "gpuP50": 0.698041,
+                "gpuP99": 1.839958,
+                "gpuMax": 2.062499,
+                "cpuP95": 0.9000000953674316,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.502958,
+                "gpuP95": 1.502958,
+                "frameP95": 16.700000000000728,
+                "updateP95": 1.9000000953674316,
+                "draws": 32.13333333333333,
+                "triangles": 89866.41666666667
+              },
+              {
+                "mode": "base",
+                "gpuTotalMs": 125.44298200000001,
+                "gpuSamples": 119,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 119,
+                "gpuP50": 0.985749,
+                "gpuP99": 2.188416,
+                "gpuMax": 2.309249,
+                "cpuP95": 1.1000001430511475,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.789208,
+                "gpuP95": 1.789208,
+                "frameP95": 16.799999999999272,
+                "updateP95": 1.5,
+                "draws": 39,
+                "triangles": 119723
+              }
+            ],
+            "caps": [
+              {
+                "offset": 0,
+                "ms": 2.700000047683716,
+                "triangles": 1170
+              },
+              {
+                "offset": 0.15,
+                "ms": 1.8000001907348633,
+                "triangles": 1782
+              },
+              {
+                "offset": -0.35,
+                "ms": 1.7999999523162842,
+                "triangles": 2924
+              },
+              {
+                "offset": 0.45,
+                "ms": 1.7999999523162842,
+                "triangles": 2316
+              },
+              {
+                "offset": -0.2,
+                "ms": 1.4000000953674316,
+                "triangles": 1054
+              },
+              {
+                "offset": 0.23,
+                "ms": 1.4000000953674316,
+                "triangles": 830
+              }
+            ],
+            "demRequests": 2,
+            "heap": 39673912
+          },
+          {
+            "round": 1,
+            "i": 1,
+            "rows": [
+              {
+                "mode": "moving",
+                "gpuTotalMs": 69.53606199999999,
+                "gpuSamples": 119,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 119,
+                "gpuP50": 0.527374,
+                "gpuP99": 1.165708,
+                "gpuMax": 1.589208,
+                "cpuP95": 0.5,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 0.924041,
+                "gpuP95": 0.924041,
+                "frameP95": 16.700000000004366,
+                "updateP95": 0.8000001907348633,
+                "draws": 32.13333333333333,
+                "triangles": 89866.41666666667
+              },
+              {
+                "mode": "base",
+                "gpuTotalMs": 98.301729,
+                "gpuSamples": 119,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 119,
+                "gpuP50": 0.814541,
+                "gpuP99": 2.137125,
+                "gpuMax": 3.05775,
+                "cpuP95": 0.6000001430511475,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.182124,
+                "gpuP95": 1.182124,
+                "frameP95": 16.799999999995634,
+                "updateP95": 0.7000000476837158,
+                "draws": 39,
+                "triangles": 119723
+              }
+            ],
+            "caps": [
+              {
+                "offset": 0,
+                "ms": 5.900000095367432,
+                "triangles": 1170
+              },
+              {
+                "offset": 0.15,
+                "ms": 4.8999998569488525,
+                "triangles": 1782
+              },
+              {
+                "offset": -0.35,
+                "ms": 3.799999952316284,
+                "triangles": 2924
+              },
+              {
+                "offset": 0.45,
+                "ms": 3.799999952316284,
+                "triangles": 2316
+              },
+              {
+                "offset": -0.2,
+                "ms": 2.799999952316284,
+                "triangles": 1114
+              },
+              {
+                "offset": 0.23,
+                "ms": 3.200000047683716,
+                "triangles": 834
+              }
+            ],
+            "demRequests": 2,
+            "heap": 39496008
+          },
+          {
+            "round": 1,
+            "i": 0,
+            "rows": [
+              {
+                "mode": "moving",
+                "gpuTotalMs": 85.03931499999997,
+                "gpuSamples": 119,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 119,
+                "gpuP50": 0.605416,
+                "gpuP99": 2.255958,
+                "gpuMax": 2.281999,
+                "cpuP95": 0.5,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.647791,
+                "gpuP95": 1.647791,
+                "frameP95": 16.799999999995634,
+                "updateP95": 0.8000001907348633,
+                "draws": 41,
+                "triangles": 119925.08333333333
+              },
+              {
+                "mode": "base",
+                "gpuTotalMs": 83.81827800000002,
+                "gpuSamples": 119,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 119,
+                "gpuP50": 0.627374,
+                "gpuP99": 1.675625,
+                "gpuMax": 1.781291,
+                "cpuP95": 0.7000000476837158,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.236875,
+                "gpuP95": 1.236875,
+                "frameP95": 16.700000000004366,
+                "updateP95": 1.1000001430511475,
+                "draws": 39,
+                "triangles": 119723
+              }
+            ],
+            "caps": [],
+            "demRequests": 2,
+            "heap": 39260672
+          },
+          {
+            "round": 2,
+            "i": 0,
+            "rows": [
+              {
+                "mode": "base",
+                "gpuTotalMs": 79.94472599999999,
+                "gpuSamples": 119,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 119,
+                "gpuP50": 0.552499,
+                "gpuP99": 1.605333,
+                "gpuMax": 1.637583,
+                "cpuP95": 0.7000000476837158,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.303249,
+                "gpuP95": 1.303249,
+                "frameP95": 16.700000000004366,
+                "updateP95": 1.0999999046325684,
+                "draws": 39,
+                "triangles": 119723
+              },
+              {
+                "mode": "moving",
+                "gpuTotalMs": 76.375902,
+                "gpuSamples": 119,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 119,
+                "gpuP50": 0.533291,
+                "gpuP99": 1.905624,
+                "gpuMax": 2.67175,
+                "cpuP95": 0.7000000476837158,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.354208,
+                "gpuP95": 1.354208,
+                "frameP95": 16.700000000004366,
+                "updateP95": 1.2000000476837158,
+                "draws": 41,
+                "triangles": 119925.08333333333
+              }
+            ],
+            "caps": [],
+            "demRequests": 2,
+            "heap": 39262720
+          },
+          {
+            "round": 2,
+            "i": 1,
+            "rows": [
+              {
+                "mode": "base",
+                "gpuTotalMs": 79.72548200000003,
+                "gpuSamples": 119,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 119,
+                "gpuP50": 0.543999,
+                "gpuP99": 2.106499,
+                "gpuMax": 2.347999,
+                "cpuP95": 0.5,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.170958,
+                "gpuP95": 1.170958,
+                "frameP95": 16.700000000004366,
+                "updateP95": 0.6000001430511475,
+                "draws": 39,
+                "triangles": 119723
+              },
+              {
+                "mode": "moving",
+                "gpuTotalMs": 70.486774,
+                "gpuSamples": 119,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 119,
+                "gpuP50": 0.537333,
+                "gpuP99": 1.195375,
+                "gpuMax": 1.896499,
+                "cpuP95": 0.5,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.062666,
+                "gpuP95": 1.062666,
+                "frameP95": 16.799999999995634,
+                "updateP95": 0.9000000953674316,
+                "draws": 32.13333333333333,
+                "triangles": 89866.41666666667
+              }
+            ],
+            "caps": [
+              {
+                "offset": 0,
+                "ms": 2.799999952316284,
+                "triangles": 1170
+              },
+              {
+                "offset": 0.15,
+                "ms": 2.799999952316284,
+                "triangles": 1782
+              },
+              {
+                "offset": -0.35,
+                "ms": 2,
+                "triangles": 2924
+              },
+              {
+                "offset": 0.45,
+                "ms": 2.4000000953674316,
+                "triangles": 2316
+              },
+              {
+                "offset": -0.2,
+                "ms": 2.0999999046325684,
+                "triangles": 1114
+              },
+              {
+                "offset": 0.23,
+                "ms": 2.0999999046325684,
+                "triangles": 834
+              }
+            ],
+            "demRequests": 2,
+            "heap": 39517932
+          },
+          {
+            "round": 2,
+            "i": 2,
+            "rows": [
+              {
+                "mode": "base",
+                "gpuTotalMs": 112.406656,
+                "gpuSamples": 119,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 119,
+                "gpuP50": 0.696875,
+                "gpuP99": 2.576,
+                "gpuMax": 3.691124,
+                "cpuP95": 0.6000001430511475,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 2.16525,
+                "gpuP95": 2.16525,
+                "frameP95": 16.799999999995634,
+                "updateP95": 0.9000000953674316,
+                "draws": 39,
+                "triangles": 119723
+              },
+              {
+                "mode": "moving",
+                "gpuTotalMs": 87.17281200000001,
+                "gpuSamples": 119,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 119,
+                "gpuP50": 0.526875,
+                "gpuP99": 2.743624,
+                "gpuMax": 2.79125,
+                "cpuP95": 0.7000000476837158,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.808624,
+                "gpuP95": 1.808624,
+                "frameP95": 16.700000000004366,
+                "updateP95": 1.2999999523162842,
+                "draws": 32.13333333333333,
+                "triangles": 89866.41666666667
+              }
+            ],
+            "caps": [
+              {
+                "offset": 0,
+                "ms": 5.799999952316284,
+                "triangles": 1170
+              },
+              {
+                "offset": 0.15,
+                "ms": 4.900000095367432,
+                "triangles": 1782
+              },
+              {
+                "offset": -0.35,
+                "ms": 4.400000095367432,
+                "triangles": 2924
+              },
+              {
+                "offset": 0.45,
+                "ms": 1.5,
+                "triangles": 2316
+              },
+              {
+                "offset": -0.2,
+                "ms": 0.7000000476837158,
+                "triangles": 1054
+              },
+              {
+                "offset": 0.23,
+                "ms": 0.5,
+                "triangles": 830
+              }
+            ],
+            "demRequests": 2,
+            "heap": 39700092
+          },
+          {
+            "round": 3,
+            "i": 2,
+            "rows": [
+              {
+                "mode": "moving",
+                "gpuTotalMs": 86.15210599999999,
+                "gpuSamples": 119,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 119,
+                "gpuP50": 0.525125,
+                "gpuP99": 2.426416,
+                "gpuMax": 2.505624,
+                "cpuP95": 0.7000000476837158,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.689624,
+                "gpuP95": 1.689624,
+                "frameP95": 16.80000000000291,
+                "updateP95": 1.2999999523162842,
+                "draws": 32.13333333333333,
+                "triangles": 89866.41666666667
+              },
+              {
+                "mode": "base",
+                "gpuTotalMs": 116.00318799999995,
+                "gpuSamples": 119,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 119,
+                "gpuP50": 0.673916,
+                "gpuP99": 2.701999,
+                "gpuMax": 2.964125,
+                "cpuP95": 0.7000000476837158,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 2.068958,
+                "gpuP95": 2.068958,
+                "frameP95": 16.799999999995634,
+                "updateP95": 1,
+                "draws": 39,
+                "triangles": 119723
+              }
+            ],
+            "caps": [
+              {
+                "offset": 0,
+                "ms": 5.599999904632568,
+                "triangles": 1170
+              },
+              {
+                "offset": 0.15,
+                "ms": 4.5,
+                "triangles": 1782
+              },
+              {
+                "offset": -0.35,
+                "ms": 4.200000047683716,
+                "triangles": 2924
+              },
+              {
+                "offset": 0.45,
+                "ms": 2.799999952316284,
+                "triangles": 2316
+              },
+              {
+                "offset": -0.2,
+                "ms": 0.7999999523162842,
+                "triangles": 1054
+              },
+              {
+                "offset": 0.23,
+                "ms": 0.5999999046325684,
+                "triangles": 830
+              }
+            ],
+            "demRequests": 2,
+            "heap": 39708720
+          },
+          {
+            "round": 3,
+            "i": 1,
+            "rows": [
+              {
+                "mode": "moving",
+                "gpuTotalMs": 60.555347000000005,
+                "gpuSamples": 119,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 119,
+                "gpuP50": 0.466375,
+                "gpuP99": 1.083124,
+                "gpuMax": 3.002249,
+                "cpuP95": 0.5,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 0.607749,
+                "gpuP95": 0.607749,
+                "frameP95": 16.80000000000291,
+                "updateP95": 1.1000001430511475,
+                "draws": 32.13333333333333,
+                "triangles": 89866.41666666667
+              },
+              {
+                "mode": "base",
+                "gpuTotalMs": 72.32960899999999,
+                "gpuSamples": 119,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 119,
+                "gpuP50": 0.601624,
+                "gpuP99": 0.713333,
+                "gpuMax": 0.725625,
+                "cpuP95": 0.5999999046325684,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 0.638041,
+                "gpuP95": 0.638041,
+                "frameP95": 16.80000000000291,
+                "updateP95": 0.8000001907348633,
+                "draws": 39,
+                "triangles": 119723
+              }
+            ],
+            "caps": [
+              {
+                "offset": 0,
+                "ms": 2.4000000953674316,
+                "triangles": 1170
+              },
+              {
+                "offset": 0.15,
+                "ms": 2.0999999046325684,
+                "triangles": 1782
+              },
+              {
+                "offset": -0.35,
+                "ms": 1.9000000953674316,
+                "triangles": 2924
+              },
+              {
+                "offset": 0.45,
+                "ms": 2,
+                "triangles": 2316
+              },
+              {
+                "offset": -0.2,
+                "ms": 1.7999999523162842,
+                "triangles": 1114
+              },
+              {
+                "offset": 0.23,
+                "ms": 2.1999998092651367,
+                "triangles": 834
+              }
+            ],
+            "demRequests": 2,
+            "heap": 39527088
+          },
+          {
+            "round": 3,
+            "i": 0,
+            "rows": [
+              {
+                "mode": "moving",
+                "gpuTotalMs": 62.267266,
+                "gpuSamples": 119,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 119,
+                "gpuP50": 0.502124,
+                "gpuP99": 1.033499,
+                "gpuMax": 1.050499,
+                "cpuP95": 0.5,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 0.8155,
+                "gpuP95": 0.8155,
+                "frameP95": 16.79999999998836,
+                "updateP95": 1.0999999046325684,
+                "draws": 41,
+                "triangles": 119925.08333333333
+              },
+              {
+                "mode": "base",
+                "gpuTotalMs": 89.380852,
+                "gpuSamples": 119,
+                "gpuWithUploadSamples": 0,
+                "gpuWithoutUploadSamples": 119,
+                "gpuP50": 0.569541,
+                "gpuP99": 2.084041,
+                "gpuMax": 2.316625,
+                "cpuP95": 0.2999999523162842,
+                "gpuWithUploadP95": null,
+                "gpuWithoutUploadP95": 1.91625,
+                "gpuP95": 1.91625,
+                "frameP95": 16.70000000001164,
+                "updateP95": 0.2999999523162842,
+                "draws": 39,
+                "triangles": 119723
+              }
+            ],
+            "caps": [],
+            "demRequests": 2,
+            "heap": 39289596
+          }
+        ],
+        "errors": []
+      }
+    ]
+  }
+}

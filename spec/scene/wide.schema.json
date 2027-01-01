@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://amenonu-spatial.invalid/spec/scene/wide.schema.json",
+  "title": "Amenonu Wide 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "kind", "id", "revision", "bounds", "tiles"],
+  "properties": {
+    "version": {"const": 1},
+    "kind": {"const": "amenonu-wide"},
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9_-]{0,63}$"},
+    "revision": {"type": "integer", "minimum": 1, "maximum": 9007199254740991},
+    "bounds": {"$ref": "#/$defs/bounds"},
+    "tiles": {
+      "type": "array",
+      "oneOf": [
+        {"minItems": 5, "maxItems": 5},
+        {"minItems": 21, "maxItems": 21},
+        {"minItems": 85, "maxItems": 85}
+      ],
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "z", "x", "y", "zoom", "bounds"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^t[0-3]-[0-7]-[0-7]$"},
+          "z": {"type": "integer", "minimum": 0, "maximum": 3},
+          "x": {"type": "integer", "minimum": 0, "maximum": 7},
+          "y": {"type": "integer", "minimum": 0, "maximum": 7},
+          "zoom": {"type": "number", "minimum": 2, "maximum": 22},
+          "bounds": {"$ref": "#/$defs/bounds"}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "point": {
+      "type": "array", "minItems": 2, "maxItems": 2,
+      "prefixItems": [{"type":"number","minimum":-180,"maximum":180},{"type":"number","minimum":-85.05112878,"maximum":85.05112878}]
+    },
+    "bounds": {"type":"array","minItems":2,"maxItems":2,"items":{"$ref":"#/$defs/point"}}
+  }
+}

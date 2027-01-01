@@ -1,0 +1,6 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "paths": { "amenonu": ["../dist/index.d.ts"], "amenonu/*": ["../dist/*"] }
+  }
+}

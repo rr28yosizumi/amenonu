@@ -1,0 +1,141 @@
+{
+  "version": "0.10.0",
+  "browser": "159.0.8154.113",
+  "rows": [
+    {
+      "size": 1024,
+      "n": 2,
+      "dem": false,
+      "cpuP95": 1.2000000476837158,
+      "gpuWithUploadP95": null,
+      "gpuWithoutUploadP95": 2.531749,
+      "gpuP95": 2.531749,
+      "frames": 90,
+      "fps": 60,
+      "p95": 16.799999999999955,
+      "missedRatio": 0,
+      "draws": 4,
+      "tex": 6,
+      "bytes": 33554432,
+      "layers": 2,
+      "samples": [
+        {
+          "count": 8653,
+          "hash": 3731469581
+        },
+        {
+          "count": 8640,
+          "hash": 499157967
+        }
+      ]
+    },
+    {
+      "size": 2048,
+      "n": 2,
+      "dem": false,
+      "cpuP95": 0.8999998569488525,
+      "gpuWithUploadP95": null,
+      "gpuWithoutUploadP95": 4.141416,
+      "gpuP95": 4.141416,
+      "frames": 90,
+      "fps": 60.00400026668444,
+      "p95": 16.799999999999955,
+      "missedRatio": 0,
+      "draws": 4,
+      "tex": 6,
+      "bytes": 134217728,
+      "layers": 2,
+      "samples": [
+        {
+          "count": 17300,
+          "hash": 3805783299
+        },
+        {
+          "count": 17267,
+          "hash": 2416232049
+        }
+      ]
+    },
+    {
+      "size": 2048,
+      "n": 4,
+      "dem": false,
+      "cpuP95": 1,
+      "gpuWithUploadP95": null,
+      "gpuWithoutUploadP95": 5.962749,
+      "gpuP95": 5.962749,
+      "frames": 90,
+      "fps": 60.00400026668445,
+      "p95": 16.700000000000273,
+      "missedRatio": 0,
+      "draws": 8,
+      "tex": 12,
+      "bytes": 268435456,
+      "layers": 4,
+      "samples": [
+        {
+          "count": 18532,
+          "hash": 404555656
+        },
+        {
+          "count": 18503,
+          "hash": 1428001089
+        }
+      ]
+    },
+    {
+      "size": 1024,
+      "n": 8,
+      "dem": false,
+      "cpuP95": 1.7000000476837158,
+      "gpuWithUploadP95": null,
+      "gpuWithoutUploadP95": 5.115666,
+      "gpuP95": 5.115666,
+      "frames": 90,
+      "fps": 59.99999999999999,
+      "p95": 16.700000000000273,
+      "missedRatio": 0,
+      "draws": 16,
+      "tex": 24,
+      "bytes": 134217728,
+      "layers": 8,
+      "samples": [
+        {
+          "count": 9652,
+          "hash": 2634516163
+        },
+        {
+          "count": 9640,
+          "hash": 1114161628
+        }
+      ]
+    },
+    {
+      "size": 1536,
+      "n": 2,
+      "dem": true,
+      "cpuP95": 0.7999999523162842,
+      "gpuWithUploadP95": null,
+      "gpuWithoutUploadP95": 6.094666,
+      "gpuP95": 6.094666,
+      "frames": 90,
+      "fps": 60.004000266684436,
+      "p95": 16.700000000000273,
+      "missedRatio": 0,
+      "draws": 4,
+      "tex": 6,
+      "bytes": 75497472,
+      "layers": 2,
+      "samples": [
+        {
+          "count": 12905,
+          "hash": 2113946719
+        },
+        {
+          "count": 12877,
+          "hash": 1811582148
+        }
+      ]
+    }
+  ]
+}

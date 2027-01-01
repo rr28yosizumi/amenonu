@@ -1,0 +1,123 @@
+{
+  "name": "amenonu",
+  "type": "module",
+  "version": "0.34.0",
+  "license": "Apache-2.0",
+  "author": "Amenonu contributors",
+  "dependencies": {
+    "3d-tiles-renderer": "0.5.5",
+    "@mapbox/vector-tile": "2.0.5",
+    "@maplibre/geojson-vt": "6.3.3",
+    "h3-js": "4.5.0",
+    "pbf": "4.0.2",
+    "pmtiles": "4.4.1",
+    "proj4": "2.23.1"
+  },
+  "devDependencies": {
+    "@types/three": "0.188.0",
+    "@types/webxr": "0.5.24",
+    "playwright-core": "1.66.1",
+    "prettier": "3.10.3",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "three": "0.188.0",
+    "maplibre-gl": "5.24.0"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "NOTICE",
+    "THIRD_PARTY_NOTICES.txt",
+    "dependencies.json",
+    "public/draco"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./field": {
+      "types": "./dist/field.d.ts",
+      "import": "./dist/field.js"
+    },
+    "./engine": {
+      "types": "./dist/engine-core.d.ts",
+      "import": "./dist/engine-core.js"
+    },
+    "./ui": {
+      "types": "./dist/ui-api.d.ts",
+      "import": "./dist/ui-api.js"
+    },
+    "./geo": {
+      "types": "./dist/geo-api.d.ts",
+      "import": "./dist/geo-api.js"
+    },
+    "./grid": {
+      "types": "./dist/grid-api.d.ts",
+      "import": "./dist/grid-api.js"
+    },
+    "./timeline": {
+      "types": "./dist/timeline.d.ts",
+      "import": "./dist/timeline.js"
+    },
+    "./diagnostics": {
+      "types": "./dist/profiler.d.ts",
+      "import": "./dist/profiler.js"
+    },
+    "./scene": {
+      "types": "./dist/scene.d.ts",
+      "import": "./dist/scene.js"
+    },
+    "./draco/*": "./public/draco/*",
+    "./package.json": "./package.json",
+    "./ar": {
+      "types": "./dist/ar.d.ts",
+      "import": "./dist/ar.js"
+    },
+    "./scene-loader": {
+      "types": "./dist/scene-loader.d.ts",
+      "import": "./dist/scene-loader.js"
+    },
+    "./delivery": {
+      "types": "./dist/delivery.d.ts",
+      "import": "./dist/delivery.js"
+    },
+    "./collaboration": {
+      "types": "./dist/collaboration.d.ts",
+      "import": "./dist/collaboration.js"
+    },
+    "./spatial-xr": {
+      "types": "./dist/spatial-xr.d.ts",
+      "import": "./dist/spatial-xr.js"
+    }
+  },
+  "scripts": {
+    "test:spatial-interop": "node ../tests/integration/spatial-interop.mjs",
+    "dev": "vite",
+    "check": "tsc --noEmit && tsc -p tests/tsconfig.json",
+    "check:architecture": "tsc && node tools/check-architecture.mjs",
+    "test": "tsc && node --test tests/*.test.mjs",
+    "build:wasm": "node tools/search-wasm.mjs && node tools/section-wasm.mjs && node tools/field-wasm.mjs",
+    "build:sdk": "node tools/clean-sdk.mjs && tsc && node tools/licenses.mjs",
+    "build:hello": "vite build --mode hello && node tools/hello-notices.mjs",
+    "build": "pnpm run build:sdk && vite build && node tools/copy.mjs",
+    "data": "sh tools/download.sh",
+    "check:size": "node tools/check-size.mjs",
+    "test:browser": "node tools/run.mjs test",
+    "bench": "node tools/run.mjs bench"
+  },
+  "peerDependencies": {
+    "three": "~0.188.0",
+    "maplibre-gl": "^5.24.0",
+    "@types/three": "~0.188.0"
+  },
+  "peerDependenciesMeta": {
+    "@types/three": {
+      "optional": true
+    }
+  },
+  "sideEffects": [
+    "./dist/geo-worker.js",
+    "./dist/archive.js"
+  ]
+}

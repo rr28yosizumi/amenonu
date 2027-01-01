@@ -1,0 +1,2682 @@
+{
+  "initial": {
+    "browser": "159.0.8154.113",
+    "size": 2048,
+    "frames": 60,
+    "places": [
+      {
+        "place": "fuji",
+        "errors": [],
+        "dem": 4,
+        "tiles": 0,
+        "runs": [
+          {
+            "mode": "off",
+            "gpuTotalMs": 94.64038600000002,
+            "gpuSamples": 60,
+            "gpuWithUploadSamples": 0,
+            "gpuWithoutUploadSamples": 60,
+            "gpuP50": 1.533624,
+            "gpuP99": 4.50625,
+            "gpuMax": 4.50625,
+            "cpuP95": 0.39999985694885254,
+            "gpuWithUploadP95": null,
+            "gpuWithoutUploadP95": 1.935083,
+            "gpuP95": 1.935083,
+            "frameP95": 16.700000000000273,
+            "geometries": 4,
+            "textures": 1,
+            "requests": 4,
+            "differences": 207,
+            "unique": [
+              127,
+              127
+            ],
+            "heap": 13281408
+          },
+          {
+            "mode": "high",
+            "gpuTotalMs": 253.160717,
+            "gpuSamples": 60,
+            "gpuWithUploadSamples": 0,
+            "gpuWithoutUploadSamples": 60,
+            "gpuP50": 3.810458,
+            "gpuP99": 6.961208,
+            "gpuMax": 6.961208,
+            "cpuP95": 0.3000001907348633,
+            "gpuWithUploadP95": null,
+            "gpuWithoutUploadP95": 5.770083,
+            "gpuP95": 5.770083,
+            "frameP95": 16.700000000000728,
+            "geometries": 5,
+            "textures": 4,
+            "effects": {
+              "quality": "high",
+              "width": 2048,
+              "height": 2048,
+              "bytes": 39150934
+            },
+            "requests": 4,
+            "differences": 193,
+            "unique": [
+              107,
+              109
+            ],
+            "heap": 13512024
+          },
+          {
+            "mode": "low",
+            "gpuTotalMs": 240.32030699999996,
+            "gpuSamples": 60,
+            "gpuWithUploadSamples": 0,
+            "gpuWithoutUploadSamples": 60,
+            "gpuP50": 3.382708,
+            "gpuP99": 6.447625,
+            "gpuMax": 6.447625,
+            "cpuP95": 0.20000004768371582,
+            "gpuWithUploadP95": null,
+            "gpuWithoutUploadP95": 5.357666,
+            "gpuP95": 5.357666,
+            "frameP95": 16.699999999999818,
+            "geometries": 5,
+            "textures": 4,
+            "effects": {
+              "quality": "low",
+              "width": 1270,
+              "height": 1270,
+              "bytes": 15057830
+            },
+            "requests": 4,
+            "differences": 225,
+            "unique": [
+              113,
+              112
+            ],
+            "heap": 13574992
+          },
+          {
+            "mode": "low",
+            "gpuTotalMs": 229.53697600000004,
+            "gpuSamples": 60,
+            "gpuWithUploadSamples": 0,
+            "gpuWithoutUploadSamples": 60,
+            "gpuP50": 3.535583,
+            "gpuP99": 6.66425,
+            "gpuMax": 6.66425,
+            "cpuP95": 0.20000004768371582,
+            "gpuWithUploadP95": null,
+            "gpuWithoutUploadP95": 5.526375,
+            "gpuP95": 5.526375,
+            "frameP95": 16.700000000000728,
+            "geometries": 5,
+            "textures": 4,
+            "effects": {
+              "quality": "low",
+              "width": 1270,
+              "height": 1270,
+              "bytes": 15057830
+            },
+            "requests": 4,
+            "differences": 225,
+            "unique": [
+              113,
+              112
+            ],
+            "heap": 13580080
+          },
+          {
+            "mode": "high",
+            "gpuTotalMs": 254.140641,
+            "gpuSamples": 60,
+            "gpuWithUploadSamples": 0,
+            "gpuWithoutUploadSamples": 60,
+            "gpuP50": 4.056208,
+            "gpuP99": 7.868,
+            "gpuMax": 7.868,
+            "cpuP95": 0.3000001907348633,
+            "gpuWithUploadP95": null,
+            "gpuWithoutUploadP95": 5.812666,
+            "gpuP95": 5.812666,
+            "frameP95": 16.700000000000728,
+            "geometries": 5,
+            "textures": 4,
+            "effects": {
+              "quality": "high",
+              "width": 2048,
+              "height": 2048,
+              "bytes": 39150934
+            },
+            "requests": 4,
+            "differences": 193,
+            "unique": [
+              107,
+              109
+            ],
+            "heap": 13654556
+          },
+          {
+            "mode": "auto",
+            "gpuTotalMs": 312.05714199999994,
+            "gpuSamples": 60,
+            "gpuWithUploadSamples": 0,
+            "gpuWithoutUploadSamples": 60,
+            "gpuP50": 5.41225,
+            "gpuP99": 7.962916,
+            "gpuMax": 7.962916,
+            "cpuP95": 0.2999999523162842,
+            "gpuWithUploadP95": null,
+            "gpuWithoutUploadP95": 6.586875,
+            "gpuP95": 6.586875,
+            "frameP95": 16.700000000000728,
+            "geometries": 5,
+            "textures": 4,
+            "effects": {
+              "quality": "high",
+              "width": 2048,
+              "height": 2048,
+              "bytes": 39150934
+            },
+            "requests": 4,
+            "differences": 193,
+            "unique": [
+              107,
+              109
+            ],
+            "heap": 13702908
+          },
+          {
+            "mode": "scope",
+            "gpuTotalMs": 302.4944330000001,
+            "gpuSamples": 60,
+            "gpuWithUploadSamples": 0,
+            "gpuWithoutUploadSamples": 60,
+            "gpuP50": 4.993875,
+            "gpuP99": 8.426458,
+            "gpuMax": 8.426458,
+            "cpuP95": 0.2999999523162842,
+            "gpuWithUploadP95": null,
+            "gpuWithoutUploadP95": 7.9375,
+            "gpuP95": 7.9375,
+            "frameP95": 16.799999999999272,
+            "geometries": 5,
+            "textures": 6,
+            "effects": {
+              "quality": "balanced",
+              "width": 1638,
+              "height": 1638,
+              "bytes": 46510192
+            },
+            "requests": 4,
+            "differences": 152,
+            "unique": [
+              75,
+              78
+            ],
+            "heap": 13729440
+          },
+          {
+            "mode": "restored",
+            "gpuTotalMs": 91.09468199999996,
+            "gpuSamples": 60,
+            "gpuWithUploadSamples": 0,
+            "gpuWithoutUploadSamples": 60,
+            "gpuP50": 1.402375,
+            "gpuP99": 2.359166,
+            "gpuMax": 2.359166,
+            "cpuP95": 0.20000004768371582,
+            "gpuWithUploadP95": null,
+            "gpuWithoutUploadP95": 2.062666,
+            "gpuP95": 2.062666,
+            "frameP95": 16.700000000000728,
+            "geometries": 4,
+            "textures": 1,
+            "requests": 4,
+            "differences": 207,
+            "unique": [
+              127,
+              127
+            ],
+            "heap": 13678808
+          }
+        ],
+        "load": {
+          "buildings": 0,
+          "requests": 4,
+          "width": 4096,
+          "height": 2048
+        }
+      },
+      {
+        "place": "city",
+        "errors": [],
+        "dem": 2,
+        "tiles": 55,
+        "runs": [
+          {
+            "mode": "off",
+            "gpuTotalMs": 125.91235000000003,
+            "gpuSamples": 60,
+            "gpuWithUploadSamples": 0,
+            "gpuWithoutUploadSamples": 60,
+            "gpuP50": 1.946791,
+            "gpuP99": 3.274375,
+            "gpuMax": 3.274375,
+            "cpuP95": 0.3000001907348633,
+            "gpuWithUploadP95": null,
+            "gpuWithoutUploadP95": 3.1535,
+            "gpuP95": 3.1535,
+            "frameP95": 16.700000000000728,
+            "geometries": 44,
+            "textures": 2,
+            "requests": 2,
+            "differences": 279,
+            "unique": [
+              90,
+              92
+            ],
+            "heap": 40704340
+          },
+          {
+            "mode": "high",
+            "gpuTotalMs": 191.25863499999994,
+            "gpuSamples": 60,
+            "gpuWithUploadSamples": 0,
+            "gpuWithoutUploadSamples": 60,
+            "gpuP50": 2.751874,
+            "gpuP99": 6.57825,
+            "gpuMax": 6.57825,
+            "cpuP95": 0.40000009536743164,
+            "gpuWithUploadP95": null,
+            "gpuWithoutUploadP95": 5.073416,
+            "gpuP95": 5.073416,
+            "frameP95": 16.700000000000728,
+            "geometries": 45,
+            "textures": 5,
+            "effects": {
+              "quality": "high",
+              "width": 2048,
+              "height": 2048,
+              "bytes": 39150934
+            },
+            "requests": 2,
+            "differences": 326,
+            "unique": [
+              101,
+              106
+            ],
+            "heap": 40833008
+          },
+          {
+            "mode": "low",
+            "gpuTotalMs": 209.59680400000002,
+            "gpuSamples": 60,
+            "gpuWithUploadSamples": 0,
+            "gpuWithoutUploadSamples": 60,
+            "gpuP50": 3.357208,
+            "gpuP99": 5.062875,
+            "gpuMax": 5.062875,
+            "cpuP95": 0.3000001907348633,
+            "gpuWithUploadP95": null,
+            "gpuWithoutUploadP95": 4.168416,
+            "gpuP95": 4.168416,
+            "frameP95": 16.700000000000728,
+            "geometries": 45,
+            "textures": 5,
+            "effects": {
+              "quality": "low",
+              "width": 1270,
+              "height": 1270,
+              "bytes": 15057830
+            },
+            "requests": 2,
+            "differences": 370,
+            "unique": [
+              119,
+              122
+            ],
+            "heap": 40895792
+          },
+          {
+            "mode": "low",
+            "gpuTotalMs": 218.15380299999998,
+            "gpuSamples": 60,
+            "gpuWithUploadSamples": 0,
+            "gpuWithoutUploadSamples": 60,
+            "gpuP50": 3.514125,
+            "gpuP99": 6.853624,
+            "gpuMax": 6.853624,
+            "cpuP95": 0.3000001907348633,
+            "gpuWithUploadP95": null,
+            "gpuWithoutUploadP95": 4.517999,
+            "gpuP95": 4.517999,
+            "frameP95": 16.700000000000728,
+            "geometries": 45,
+            "textures": 5,
+            "effects": {
+              "quality": "low",
+              "width": 1270,
+              "height": 1270,
+              "bytes": 15057830
+            },
+            "requests": 2,
+            "differences": 370,
+            "unique": [
+              119,
+              122
+            ],
+            "heap": 40935044
+          },
+          {
+            "mode": "high",
+            "gpuTotalMs": 239.395675,
+            "gpuSamples": 60,
+            "gpuWithUploadSamples": 0,
+            "gpuWithoutUploadSamples": 60,
+            "gpuP50": 3.761458,
+            "gpuP99": 6.166124,
+            "gpuMax": 6.166124,
+            "cpuP95": 0.6999998092651367,
+            "gpuWithUploadP95": null,
+            "gpuWithoutUploadP95": 5.757999,
+            "gpuP95": 5.757999,
+            "frameP95": 16.700000000000728,
+            "geometries": 45,
+            "textures": 5,
+            "effects": {
+              "quality": "high",
+              "width": 2048,
+              "height": 2048,
+              "bytes": 39150934
+            },
+            "requests": 2,
+            "differences": 326,
+            "unique": [
+              101,
+              106
+            ],
+            "heap": 40965588
+          },
+          {
+            "mode": "auto",
+            "gpuTotalMs": 210.33717899999996,
+            "gpuSamples": 60,
+            "gpuWithUploadSamples": 0,
+            "gpuWithoutUploadSamples": 60,
+            "gpuP50": 3.409416,
+            "gpuP99": 6.407875,
+            "gpuMax": 6.407875,
+            "cpuP95": 0.40000009536743164,
+            "gpuWithUploadP95": null,
+            "gpuWithoutUploadP95": 3.9415,
+            "gpuP95": 3.9415,
+            "frameP95": 16.799999999999272,
+            "geometries": 45,
+            "textures": 5,
+            "effects": {
+              "quality": "high",
+              "width": 2048,
+              "height": 2048,
+              "bytes": 39150934
+            },
+            "requests": 2,
+            "differences": 326,
+            "unique": [
+              101,
+              106
+            ],
+            "heap": 40977976
+          },
+          {
+            "mode": "scope",
+            "gpuTotalMs": 218.69209399999997,
+            "gpuSamples": 60,
+            "gpuWithUploadSamples": 0,
+            "gpuWithoutUploadSamples": 60,
+            "gpuP50": 3.694333,
+            "gpuP99": 5.531125,
+            "gpuMax": 5.531125,
+            "cpuP95": 0.5,
+            "gpuWithUploadP95": null,
+            "gpuWithoutUploadP95": 5.072999,
+            "gpuP95": 5.072999,
+            "frameP95": 16.799999999999272,
+            "geometries": 45,
+            "textures": 7,
+            "effects": {
+              "quality": "balanced",
+              "width": 1638,
+              "height": 1638,
+              "bytes": 46510192
+            },
+            "requests": 2,
+            "differences": 339,
+            "unique": [
+              96,
+              103
+            ],
+            "heap": 41261128
+          },
+          {
+            "mode": "restored",
+            "gpuTotalMs": 109.178477,
+            "gpuSamples": 60,
+            "gpuWithUploadSamples": 0,
+            "gpuWithoutUploadSamples": 60,
+            "gpuP50": 1.815875,
+            "gpuP99": 3.071458,
+            "gpuMax": 3.071458,
+            "cpuP95": 0.3000001907348633,
+            "gpuWithUploadP95": null,
+            "gpuWithoutUploadP95": 2.736625,
+            "gpuP95": 2.736625,
+            "frameP95": 16.700000000000728,
+            "geometries": 44,
+            "textures": 2,
+            "requests": 2,
+            "differences": 279,
+            "unique": [
+              90,
+              92
+            ],
+            "heap": 40934600
+          }
+        ],
+        "load": {
+          "id": "bldg_2b101e06-9f9c-488b-b833-26e3ece73683",
+          "buildings": 365,
+          "requests": 2,
+          "width": 4096,
+          "height": 2048
+        }
+      }
+    ]
+  },
+  "intermediate": {
+    "browser": "159.0.8154.113",
+    "size": 2048,
+    "frames": 60,
+    "places": [
+      {
+        "place": "fuji",
+        "errors": [],
+        "dem": 4,
+        "tiles": 0,
+        "runs": [
+          {
+            "mode": "off",
+            "gpuTotalMs": 76.16721999999999,
+            "gpuSamples": 60,
+            "gpuWithUploadSamples": 0,
+            "gpuWithoutUploadSamples": 60,
+            "gpuP50": 1.104374,
+            "gpuP99": 2.784,
+            "gpuMax": 2.784,
+            "cpuP95": 0.2999999523162842,
+            "gpuWithUploadP95": null,
+            "gpuWithoutUploadP95": 2.224875,
+            "gpuP95": 2.224875,
+            "frameP95": 16.799999999999727,
+            "geometries": 4,
+            "textures": 1,
+            "requests": 4,
+            "differences": 207,
+            "unique": [
+              127,
+              127
+            ],
+            "heap": 13250080
+          },
+          {
+            "mode": "high",
+            "gpuTotalMs": 221.20705200000006,
+            "gpuSamples": 60,
+            "gpuWithUploadSamples": 0,
+            "gpuWithoutUploadSamples": 60,
+            "gpuP50": 3.367374,
+            "gpuP99": 5.835416,
+            "gpuMax": 5.835416,
+            "cpuP95": 0.2999999523162842,
+            "gpuWithUploadP95": null,
+            "gpuWithoutUploadP95": 5.467208,
+            "gpuP95": 5.467208,
+            "frameP95": 16.700000000000728,
+            "geometries": 5,
+            "textures": 4,
+            "effects": {
+              "quality": "high",
+              "width": 2048,
+              "height": 2048,
+              "bytes": 39150934
+            },
+            "requests": 4,
+            "differences": 193,
+            "unique": [
+              107,
+              109
+            ],
+            "heap": 13491500
+          },
+          {
+            "mode": "low",
+            "gpuTotalMs": 195.425676,
+            "gpuSamples": 60,
+            "gpuWithUploadSamples": 0,
+            "gpuWithoutUploadSamples": 60,
+            "gpuP50": 2.882541,
+            "gpuP99": 7.683875,
+            "gpuMax": 7.683875,
+            "cpuP95": 0.3000001907348633,
+            "gpuWithUploadP95": null,
+            "gpuWithoutUploadP95": 5.237249,
+            "gpuP95": 5.237249,
+            "frameP95": 16.800000000000182,
+            "geometries": 5,
+            "textures": 5,
+            "effects": {
+              "quality": "low",
+              "width": 1270,
+              "height": 1270,
+              "bytes": 21509430
+            },
+            "requests": 4,
+            "differences": 195,
+            "unique": [
+              109,
+              110
+            ],
+            "heap": 13578704
+          },
+          {
+            "mode": "low",
+            "gpuTotalMs": 208.18480499999993,
+            "gpuSamples": 60,
+            "gpuWithUploadSamples": 0,
+            "gpuWithoutUploadSamples": 60,
+            "gpuP50": 3.050499,
+            "gpuP99": 5.348375,
+            "gpuMax": 5.348375,
+            "cpuP95": 0.40000009536743164,
+            "gpuWithUploadP95": null,
+            "gpuWithoutUploadP95": 5.004666,
+            "gpuP95": 5.004666,
+            "frameP95": 16.700000000000728,
+            "geometries": 5,
+            "textures": 5,
+            "effects": {
+              "quality": "low",
+              "width": 1270,
+              "height": 1270,
+              "bytes": 21509430
+            },
+            "requests": 4,
+            "differences": 195,
+            "unique": [
+              109,
+              110
+            ],
+            "heap": 13605672
+          },
+          {
+            "mode": "high",
+            "gpuTotalMs": 241.83517400000005,
+            "gpuSamples": 60,
+            "gpuWithUploadSamples": 0,
+            "gpuWithoutUploadSamples": 60,
+            "gpuP50": 3.368916,
+            "gpuP99": 7.232541,
+            "gpuMax": 7.232541,
+            "cpuP95": 0.3000001907348633,
+            "gpuWithUploadP95": null,
+            "gpuWithoutUploadP95": 6.526499,
+            "gpuP95": 6.526499,
+            "frameP95": 16.700000000000728,
+            "geometries": 5,
+            "textures": 4,
+            "effects": {
+              "quality": "high",
+              "width": 2048,
+              "height": 2048,
+              "bytes": 39150934
+            },
+            "requests": 4,
+            "differences": 193,
+            "unique": [
+              107,
+              109
+            ],
+            "heap": 13671620
+          },
+          {
+            "mode": "auto",
+            "gpuTotalMs": 247.08475899999996,
+            "gpuSamples": 60,
+            "gpuWithUploadSamples": 0,
+            "gpuWithoutUploadSamples": 60,
+            "gpuP50": 3.537083,
+            "gpuP99": 7.232208,
+            "gpuMax": 7.232208,
+            "cpuP95": 0.2999999523162842,
+            "gpuWithUploadP95": null,
+            "gpuWithoutUploadP95": 6.347249,
+            "gpuP95": 6.347249,
+            "frameP95": 16.799999999999272,
+            "geometries": 5,
+            "textures": 4,
+            "effects": {
+              "quality": "high",
+              "width": 2048,
+              "height": 2048,
+              "bytes": 39150934
+            },
+            "requests": 4,
+            "differences": 193,
+            "unique": [
+              107,
+              109
+            ],
+            "heap": 13690528
+          },
+          {
+            "mode": "scope",
+            "gpuTotalMs": 202.815139,
+            "gpuSamples": 60,
+            "gpuWithUploadSamples": 0,
+            "gpuWithoutUploadSamples": 60,
+            "gpuP50": 2.929208,
+            "gpuP99": 8.334,
+            "gpuMax": 8.334,
+            "cpuP95": 0.39999985694885254,
+            "gpuWithUploadP95": null,
+            "gpuWithoutUploadP95": 5.289874,
+            "gpuP95": 5.289874,
+            "frameP95": 16.700000000000728,
+            "geometries": 5,
+            "textures": 7,
+            "effects": {
+              "quality": "balanced",
+              "width": 1638,
+              "height": 1638,
+              "bytes": 49193236
+            },
+            "requests": 4,
+            "differences": 141,
+            "unique": [
+              77,
+              81
+            ],
+            "heap": 13798468
+          },
+          {
+            "mode": "restored",
+            "gpuTotalMs": 80.727932,
+            "gpuSamples": 60,
+            "gpuWithUploadSamples": 0,
+            "gpuWithoutUploadSamples": 60,
+            "gpuP50": 1.118374,
+            "gpuP99": 4.65125,
+            "gpuMax": 4.65125,
+            "cpuP95": 0.2999999523162842,
+            "gpuWithUploadP95": null,
+            "gpuWithoutUploadP95": 2.416125,
+            "gpuP95": 2.416125,
+            "frameP95": 16.700000000000728,
+            "geometries": 4,
+            "textures": 1,
+            "requests": 4,
+            "differences": 207,
+            "unique": [
+              127,
+              127
+            ],
+            "heap": 13685660
+          }
+        ],
+        "load": {
+          "buildings": 0,
+          "requests": 4,
+          "width": 4096,
+          "height": 2048
+        }
+      },
+      {
+        "place": "city",
+        "errors": [],
+        "dem": 2,
+        "tiles": 55,
+        "runs": [
+          {
+            "mode": "off",
+            "gpuTotalMs": 103.42251000000003,
+            "gpuSamples": 60,
+            "gpuWithUploadSamples": 0,
+            "gpuWithoutUploadSamples": 60,
+            "gpuP50": 1.499041,
+            "gpuP99": 3.39025,
+            "gpuMax": 3.39025,
+            "cpuP95": 0.40000009536743164,
+            "gpuWithUploadP95": null,
+            "gpuWithoutUploadP95": 2.8645,
+            "gpuP95": 2.8645,
+            "frameP95": 16.799999999999272,
+            "geometries": 45,
+            "textures": 2,
+            "requests": 2,
+            "differences": 279,
+            "unique": [
+              90,
+              92
+            ],
+            "heap": 40608564
+          },
+          {
+            "mode": "high",
+            "gpuTotalMs": 229.54784299999997,
+            "gpuSamples": 60,
+            "gpuWithUploadSamples": 0,
+            "gpuWithoutUploadSamples": 60,
+            "gpuP50": 3.707041,
+            "gpuP99": 5.323333,
+            "gpuMax": 5.323333,
+            "cpuP95": 0.40000009536743164,
+            "gpuWithUploadP95": null,
+            "gpuWithoutUploadP95": 4.607833,
+            "gpuP95": 4.607833,
+            "frameP95": 16.799999999999272,
+            "geometries": 46,
+            "textures": 5,
+            "effects": {
+              "quality": "high",
+              "width": 2048,
+              "height": 2048,
+              "bytes": 39150934
+            },
+            "requests": 2,
+            "differences": 326,
+            "unique": [
+              101,
+              106
+            ],
+            "heap": 40761000
+          },
+          {
+            "mode": "low",
+            "gpuTotalMs": 213.856515,
+            "gpuSamples": 60,
+            "gpuWithUploadSamples": 0,
+            "gpuWithoutUploadSamples": 60,
+            "gpuP50": 3.589,
+            "gpuP99": 4.645999,
+            "gpuMax": 4.645999,
+            "cpuP95": 0.5,
+            "gpuWithUploadP95": null,
+            "gpuWithoutUploadP95": 4.328999,
+            "gpuP95": 4.328999,
+            "frameP95": 16.799999999999272,
+            "geometries": 46,
+            "textures": 6,
+            "effects": {
+              "quality": "low",
+              "width": 1270,
+              "height": 1270,
+              "bytes": 21509430
+            },
+            "requests": 2,
+            "differences": 331,
+            "unique": [
+              118,
+              117
+            ],
+            "heap": 40837300
+          },
+          {
+            "mode": "low",
+            "gpuTotalMs": 211.13597499999997,
+            "gpuSamples": 60,
+            "gpuWithUploadSamples": 0,
+            "gpuWithoutUploadSamples": 60,
+            "gpuP50": 3.412625,
+            "gpuP99": 5.360833,
+            "gpuMax": 5.360833,
+            "cpuP95": 0.5,
+            "gpuWithUploadP95": null,
+            "gpuWithoutUploadP95": 4.700875,
+            "gpuP95": 4.700875,
+            "frameP95": 16.799999999999272,
+            "geometries": 46,
+            "textures": 6,
+            "effects": {
+              "quality": "low",
+              "width": 1270,
+              "height": 1270,
+              "bytes": 21509430
+            },
+            "requests": 2,
+            "differences": 331,
+            "unique": [
+              118,
+              117
+            ],
+            "heap": 40874152
+          },
+          {
+            "mode": "high",
+            "gpuTotalMs": 232.51813799999994,
+            "gpuSamples": 60,
+            "gpuWithUploadSamples": 0,
+            "gpuWithoutUploadSamples": 60,
+            "gpuP50": 3.699874,
+            "gpuP99": 6.134666,
+            "gpuMax": 6.134666,
+            "cpuP95": 0.40000009536743164,
+            "gpuWithUploadP95": null,
+            "gpuWithoutUploadP95": 4.780708,
+            "gpuP95": 4.780708,
+            "frameP95": 16.700000000000728,
+            "geometries": 46,
+            "textures": 5,
+            "effects": {
+              "quality": "high",
+              "width": 2048,
+              "height": 2048,
+              "bytes": 39150934
+            },
+            "requests": 2,
+            "differences": 326,
+            "unique": [
+              101,
+              106
+            ],
+            "heap": 40913676
+          },
+          {
+            "mode": "auto",
+            "gpuTotalMs": 228.532929,
+            "gpuSamples": 60,
+            "gpuWithUploadSamples": 0,
+            "gpuWithoutUploadSamples": 60,
+            "gpuP50": 3.685875,
+            "gpuP99": 6.268083,
+            "gpuMax": 6.268083,
+            "cpuP95": 0.5,
+            "gpuWithUploadP95": null,
+            "gpuWithoutUploadP95": 4.558125,
+            "gpuP95": 4.558125,
+            "frameP95": 16.700000000000728,
+            "geometries": 46,
+            "textures": 5,
+            "effects": {
+              "quality": "high",
+              "width": 2048,
+              "height": 2048,
+              "bytes": 39150934
+            },
+            "requests": 2,
+            "differences": 326,
+            "unique": [
+              101,
+              106
+            ],
+            "heap": 40938296
+          },
+          {
+            "mode": "scope",
+            "gpuTotalMs": 227.02005299999996,
+            "gpuSamples": 60,
+            "gpuWithUploadSamples": 0,
+            "gpuWithoutUploadSamples": 60,
+            "gpuP50": 3.731374,
+            "gpuP99": 4.572458,
+            "gpuMax": 4.572458,
+            "cpuP95": 0.6000001430511475,
+            "gpuWithUploadP95": null,
+            "gpuWithoutUploadP95": 4.179249,
+            "gpuP95": 4.179249,
+            "frameP95": 16.700000000000728,
+            "geometries": 46,
+            "textures": 8,
+            "effects": {
+              "quality": "balanced",
+              "width": 1638,
+              "height": 1638,
+              "bytes": 49193236
+            },
+            "requests": 2,
+            "differences": 328,
+            "unique": [
+              97,
+              104
+            ],
+            "heap": 41254384
+          },
+          {
+            "mode": "restored",
+            "gpuTotalMs": 93.60546900000001,
+            "gpuSamples": 60,
+            "gpuWithUploadSamples": 0,
+            "gpuWithoutUploadSamples": 60,
+            "gpuP50": 1.466416,
+            "gpuP99": 2.942916,
+            "gpuMax": 2.942916,
+            "cpuP95": 0.39999985694885254,
+            "gpuWithUploadP95": null,
+            "gpuWithoutUploadP95": 2.728875,
+            "gpuP95": 2.728875,
+            "frameP95": 16.700000000000728,
+            "geometries": 45,
+            "textures": 2,
+            "requests": 2,
+            "differences": 279,
+            "unique": [
+              90,
+              92
+            ],
+            "heap": 40897752
+          }
+        ],
+        "load": {
+          "id": "bldg_2b101e06-9f9c-488b-b833-26e3ece73683",
+          "buildings": 365,
+          "requests": 2,
+          "width": 4096,
+          "height": 2048
+        }
+      }
+    ]
+  },
+  "adjusted": [
+    {
+      "browser": "159.0.8154.113",
+      "size": 2048,
+      "frames": 60,
+      "places": [
+        {
+          "place": "fuji",
+          "errors": [],
+          "dem": 4,
+          "tiles": 0,
+          "runs": [
+            {
+              "mode": "off",
+              "gpuTotalMs": 76.708051,
+              "gpuSamples": 60,
+              "gpuWithUploadSamples": 0,
+              "gpuWithoutUploadSamples": 60,
+              "gpuP50": 1.102749,
+              "gpuP99": 5.782041,
+              "gpuMax": 5.782041,
+              "cpuP95": 0.2999999523162842,
+              "gpuWithUploadP95": null,
+              "gpuWithoutUploadP95": 2.091125,
+              "gpuP95": 2.091125,
+              "frameP95": 16.700000000000273,
+              "geometries": 4,
+              "textures": 1,
+              "requests": 4,
+              "differences": 207,
+              "unique": [
+                127,
+                127
+              ],
+              "heap": 13236948
+            },
+            {
+              "mode": "high",
+              "gpuTotalMs": 176.07201400000005,
+              "gpuSamples": 60,
+              "gpuWithUploadSamples": 0,
+              "gpuWithoutUploadSamples": 60,
+              "gpuP50": 2.809749,
+              "gpuP99": 5.173749,
+              "gpuMax": 5.173749,
+              "cpuP95": 0.39999985694885254,
+              "gpuWithUploadP95": null,
+              "gpuWithoutUploadP95": 3.724041,
+              "gpuP95": 3.724041,
+              "frameP95": 16.700000000000728,
+              "geometries": 5,
+              "textures": 4,
+              "effects": {
+                "quality": "high",
+                "width": 2048,
+                "height": 2048,
+                "bytes": 39150934
+              },
+              "requests": 4,
+              "differences": 193,
+              "unique": [
+                107,
+                109
+              ],
+              "heap": 13471220
+            },
+            {
+              "mode": "low",
+              "gpuTotalMs": 168.05822200000006,
+              "gpuSamples": 60,
+              "gpuWithUploadSamples": 0,
+              "gpuWithoutUploadSamples": 60,
+              "gpuP50": 2.792333,
+              "gpuP99": 4.195749,
+              "gpuMax": 4.195749,
+              "cpuP95": 0.40000009536743164,
+              "gpuWithUploadP95": null,
+              "gpuWithoutUploadP95": 3.326291,
+              "gpuP95": 3.326291,
+              "frameP95": 16.700000000000728,
+              "geometries": 5,
+              "textures": 5,
+              "effects": {
+                "quality": "low",
+                "width": 1147,
+                "height": 1147,
+                "bytes": 17545550
+              },
+              "requests": 4,
+              "differences": 210,
+              "unique": [
+                110,
+                105
+              ],
+              "heap": 13558348
+            },
+            {
+              "mode": "low",
+              "gpuTotalMs": 167.65113900000003,
+              "gpuSamples": 60,
+              "gpuWithUploadSamples": 0,
+              "gpuWithoutUploadSamples": 60,
+              "gpuP50": 2.702,
+              "gpuP99": 4.518124,
+              "gpuMax": 4.518124,
+              "cpuP95": 0.39999985694885254,
+              "gpuWithUploadP95": null,
+              "gpuWithoutUploadP95": 3.713708,
+              "gpuP95": 3.713708,
+              "frameP95": 16.700000000000728,
+              "geometries": 5,
+              "textures": 5,
+              "effects": {
+                "quality": "low",
+                "width": 1147,
+                "height": 1147,
+                "bytes": 17545550
+              },
+              "requests": 4,
+              "differences": 210,
+              "unique": [
+                110,
+                105
+              ],
+              "heap": 13586772
+            },
+            {
+              "mode": "high",
+              "gpuTotalMs": 225.62346599999995,
+              "gpuSamples": 60,
+              "gpuWithUploadSamples": 0,
+              "gpuWithoutUploadSamples": 60,
+              "gpuP50": 3.288208,
+              "gpuP99": 6.129124,
+              "gpuMax": 6.129124,
+              "cpuP95": 0.20000004768371582,
+              "gpuWithUploadP95": null,
+              "gpuWithoutUploadP95": 5.262166,
+              "gpuP95": 5.262166,
+              "frameP95": 16.700000000000728,
+              "geometries": 5,
+              "textures": 4,
+              "effects": {
+                "quality": "high",
+                "width": 2048,
+                "height": 2048,
+                "bytes": 39150934
+              },
+              "requests": 4,
+              "differences": 193,
+              "unique": [
+                107,
+                109
+              ],
+              "heap": 13626840
+            },
+            {
+              "mode": "auto",
+              "gpuTotalMs": 223.01663800000006,
+              "gpuSamples": 60,
+              "gpuWithUploadSamples": 0,
+              "gpuWithoutUploadSamples": 60,
+              "gpuP50": 3.135625,
+              "gpuP99": 7.586499,
+              "gpuMax": 7.586499,
+              "cpuP95": 0.2999999523162842,
+              "gpuWithUploadP95": null,
+              "gpuWithoutUploadP95": 5.450541,
+              "gpuP95": 5.450541,
+              "frameP95": 16.700000000000728,
+              "geometries": 5,
+              "textures": 4,
+              "effects": {
+                "quality": "high",
+                "width": 2048,
+                "height": 2048,
+                "bytes": 39150934
+              },
+              "requests": 4,
+              "differences": 193,
+              "unique": [
+                107,
+                109
+              ],
+              "heap": 13678036
+            },
+            {
+              "mode": "pressure",
+              "gpuTotalMs": 178.09363500000003,
+              "gpuSamples": 60,
+              "gpuWithUploadSamples": 0,
+              "gpuWithoutUploadSamples": 60,
+              "gpuP50": 2.660625,
+              "gpuP99": 8.284208,
+              "gpuMax": 8.284208,
+              "cpuP95": 0.2999999523162842,
+              "gpuWithUploadP95": null,
+              "gpuWithoutUploadP95": 3.927208,
+              "gpuP95": 3.927208,
+              "frameP95": 16.700000000000728,
+              "geometries": 5,
+              "textures": 5,
+              "effects": {
+                "quality": "low",
+                "width": 1147,
+                "height": 1147,
+                "bytes": 17545550
+              },
+              "requests": 4,
+              "differences": 210,
+              "unique": [
+                110,
+                105
+              ],
+              "heap": 13718544
+            },
+            {
+              "mode": "scope",
+              "gpuTotalMs": 211.72288299999994,
+              "gpuSamples": 60,
+              "gpuWithUploadSamples": 0,
+              "gpuWithoutUploadSamples": 60,
+              "gpuP50": 3.263833,
+              "gpuP99": 5.994583,
+              "gpuMax": 5.994583,
+              "cpuP95": 0.3000001907348633,
+              "gpuWithUploadP95": null,
+              "gpuWithoutUploadP95": 5.311624,
+              "gpuP95": 5.311624,
+              "frameP95": 16.700000000000728,
+              "geometries": 5,
+              "textures": 7,
+              "effects": {
+                "quality": "balanced",
+                "width": 1536,
+                "height": 1536,
+                "bytes": 43257856
+              },
+              "requests": 4,
+              "differences": 145,
+              "unique": [
+                70,
+                70
+              ],
+              "heap": 13778164
+            },
+            {
+              "mode": "restored",
+              "gpuTotalMs": 65.68279700000001,
+              "gpuSamples": 60,
+              "gpuWithUploadSamples": 0,
+              "gpuWithoutUploadSamples": 60,
+              "gpuP50": 1.051833,
+              "gpuP99": 1.764999,
+              "gpuMax": 1.764999,
+              "cpuP95": 0.20000004768371582,
+              "gpuWithUploadP95": null,
+              "gpuWithoutUploadP95": 1.61325,
+              "gpuP95": 1.61325,
+              "frameP95": 16.799999999999272,
+              "geometries": 4,
+              "textures": 1,
+              "requests": 4,
+              "differences": 207,
+              "unique": [
+                127,
+                127
+              ],
+              "heap": 13682120
+            }
+          ],
+          "load": {
+            "buildings": 0,
+            "requests": 4,
+            "width": 4096,
+            "height": 2048
+          },
+          "mask": {
+            "0": 2099957,
+            "2": 169793,
+            "4": 89546
+          }
+        },
+        {
+          "place": "city",
+          "errors": [],
+          "dem": 2,
+          "tiles": 55,
+          "runs": [
+            {
+              "mode": "off",
+              "gpuTotalMs": 100.46805300000003,
+              "gpuSamples": 60,
+              "gpuWithUploadSamples": 0,
+              "gpuWithoutUploadSamples": 60,
+              "gpuP50": 1.474791,
+              "gpuP99": 5.557041,
+              "gpuMax": 5.557041,
+              "cpuP95": 0.39999985694885254,
+              "gpuWithUploadP95": null,
+              "gpuWithoutUploadP95": 2.59825,
+              "gpuP95": 2.59825,
+              "frameP95": 16.700000000000728,
+              "geometries": 45,
+              "textures": 2,
+              "requests": 2,
+              "differences": 279,
+              "unique": [
+                90,
+                92
+              ],
+              "heap": 40714772
+            },
+            {
+              "mode": "high",
+              "gpuTotalMs": 268.359305,
+              "gpuSamples": 60,
+              "gpuWithUploadSamples": 0,
+              "gpuWithoutUploadSamples": 60,
+              "gpuP50": 4.298249,
+              "gpuP99": 8.246083,
+              "gpuMax": 8.246083,
+              "cpuP95": 0.39999985694885254,
+              "gpuWithUploadP95": null,
+              "gpuWithoutUploadP95": 7.188958,
+              "gpuP95": 7.188958,
+              "frameP95": 16.700000000000728,
+              "geometries": 46,
+              "textures": 5,
+              "effects": {
+                "quality": "high",
+                "width": 2048,
+                "height": 2048,
+                "bytes": 39150934
+              },
+              "requests": 2,
+              "differences": 326,
+              "unique": [
+                101,
+                106
+              ],
+              "heap": 40853404
+            },
+            {
+              "mode": "low",
+              "gpuTotalMs": 217.32309399999997,
+              "gpuSamples": 60,
+              "gpuWithUploadSamples": 0,
+              "gpuWithoutUploadSamples": 60,
+              "gpuP50": 3.20325,
+              "gpuP99": 8.093916,
+              "gpuMax": 8.093916,
+              "cpuP95": 0.40000009536743164,
+              "gpuWithUploadP95": null,
+              "gpuWithoutUploadP95": 4.826458,
+              "gpuP95": 4.826458,
+              "frameP95": 16.700000000000728,
+              "geometries": 46,
+              "textures": 6,
+              "effects": {
+                "quality": "low",
+                "width": 1147,
+                "height": 1147,
+                "bytes": 17545550
+              },
+              "requests": 2,
+              "differences": 392,
+              "unique": [
+                120,
+                116
+              ],
+              "heap": 40937464
+            },
+            {
+              "mode": "low",
+              "gpuTotalMs": 207.51963299999994,
+              "gpuSamples": 60,
+              "gpuWithUploadSamples": 0,
+              "gpuWithoutUploadSamples": 60,
+              "gpuP50": 3.173791,
+              "gpuP99": 5.5835,
+              "gpuMax": 5.5835,
+              "cpuP95": 0.40000009536743164,
+              "gpuWithUploadP95": null,
+              "gpuWithoutUploadP95": 4.778499,
+              "gpuP95": 4.778499,
+              "frameP95": 16.700000000000728,
+              "geometries": 46,
+              "textures": 6,
+              "effects": {
+                "quality": "low",
+                "width": 1147,
+                "height": 1147,
+                "bytes": 17545550
+              },
+              "requests": 2,
+              "differences": 392,
+              "unique": [
+                120,
+                116
+              ],
+              "heap": 40959984
+            },
+            {
+              "mode": "high",
+              "gpuTotalMs": 270.5523479999998,
+              "gpuSamples": 60,
+              "gpuWithUploadSamples": 0,
+              "gpuWithoutUploadSamples": 60,
+              "gpuP50": 4.258916,
+              "gpuP99": 7.631,
+              "gpuMax": 7.631,
+              "cpuP95": 0.5,
+              "gpuWithUploadP95": null,
+              "gpuWithoutUploadP95": 7.286916,
+              "gpuP95": 7.286916,
+              "frameP95": 16.700000000000728,
+              "geometries": 46,
+              "textures": 5,
+              "effects": {
+                "quality": "high",
+                "width": 2048,
+                "height": 2048,
+                "bytes": 39150934
+              },
+              "requests": 2,
+              "differences": 326,
+              "unique": [
+                101,
+                106
+              ],
+              "heap": 40985292
+            },
+            {
+              "mode": "auto",
+              "gpuTotalMs": 258.32576300000005,
+              "gpuSamples": 60,
+              "gpuWithUploadSamples": 0,
+              "gpuWithoutUploadSamples": 60,
+              "gpuP50": 4.145583,
+              "gpuP99": 7.149833,
+              "gpuMax": 7.149833,
+              "cpuP95": 0.7000000476837158,
+              "gpuWithUploadP95": null,
+              "gpuWithoutUploadP95": 5.926666,
+              "gpuP95": 5.926666,
+              "frameP95": 16.799999999999272,
+              "geometries": 46,
+              "textures": 5,
+              "effects": {
+                "quality": "high",
+                "width": 2048,
+                "height": 2048,
+                "bytes": 39150934
+              },
+              "requests": 2,
+              "differences": 326,
+              "unique": [
+                101,
+                106
+              ],
+              "heap": 41008040
+            },
+            {
+              "mode": "pressure",
+              "gpuTotalMs": 196.38938399999998,
+              "gpuSamples": 60,
+              "gpuWithUploadSamples": 0,
+              "gpuWithoutUploadSamples": 60,
+              "gpuP50": 3.022333,
+              "gpuP99": 6.176458,
+              "gpuMax": 6.176458,
+              "cpuP95": 0.5,
+              "gpuWithUploadP95": null,
+              "gpuWithoutUploadP95": 5.377083,
+              "gpuP95": 5.377083,
+              "frameP95": 16.799999999999272,
+              "geometries": 46,
+              "textures": 6,
+              "effects": {
+                "quality": "low",
+                "width": 1147,
+                "height": 1147,
+                "bytes": 17545550
+              },
+              "requests": 2,
+              "differences": 392,
+              "unique": [
+                120,
+                116
+              ],
+              "heap": 41040184
+            },
+            {
+              "mode": "scope",
+              "gpuTotalMs": 242.194594,
+              "gpuSamples": 60,
+              "gpuWithUploadSamples": 0,
+              "gpuWithoutUploadSamples": 60,
+              "gpuP50": 3.655041,
+              "gpuP99": 9.091624,
+              "gpuMax": 9.091624,
+              "cpuP95": 1.0999999046325684,
+              "gpuWithUploadP95": null,
+              "gpuWithoutUploadP95": 6.174874,
+              "gpuP95": 6.174874,
+              "frameP95": 16.700000000000728,
+              "geometries": 46,
+              "textures": 8,
+              "effects": {
+                "quality": "balanced",
+                "width": 1536,
+                "height": 1536,
+                "bytes": 43257856
+              },
+              "requests": 2,
+              "differences": 320,
+              "unique": [
+                105,
+                97
+              ],
+              "heap": 41354328
+            },
+            {
+              "mode": "restored",
+              "gpuTotalMs": 106.56209700000002,
+              "gpuSamples": 60,
+              "gpuWithUploadSamples": 0,
+              "gpuWithoutUploadSamples": 60,
+              "gpuP50": 1.523583,
+              "gpuP99": 4.525083,
+              "gpuMax": 4.525083,
+              "cpuP95": 0.6000001430511475,
+              "gpuWithUploadP95": null,
+              "gpuWithoutUploadP95": 3.447708,
+              "gpuP95": 3.447708,
+              "frameP95": 16.700000000000728,
+              "geometries": 45,
+              "textures": 2,
+              "requests": 2,
+              "differences": 279,
+              "unique": [
+                90,
+                92
+              ],
+              "heap": 41149688
+            }
+          ],
+          "load": {
+            "id": "bldg_2b101e06-9f9c-488b-b833-26e3ece73683",
+            "buildings": 365,
+            "requests": 2,
+            "width": 4096,
+            "height": 2048
+          },
+          "mask": {
+            "0": 1994438,
+            "1": 70856,
+            "2": 71459,
+            "3": 219904,
+            "4": 2639
+          }
+        }
+      ]
+    },
+    {
+      "browser": "159.0.8154.113",
+      "size": 2048,
+      "frames": 60,
+      "places": [
+        {
+          "place": "fuji",
+          "errors": [],
+          "dem": 4,
+          "tiles": 0,
+          "runs": [
+            {
+              "mode": "off",
+              "gpuTotalMs": 89.10913600000002,
+              "gpuSamples": 60,
+              "gpuWithUploadSamples": 0,
+              "gpuWithoutUploadSamples": 60,
+              "gpuP50": 1.409874,
+              "gpuP99": 2.828666,
+              "gpuMax": 2.828666,
+              "cpuP95": 0.20000004768371582,
+              "gpuWithUploadP95": null,
+              "gpuWithoutUploadP95": 2.18225,
+              "gpuP95": 2.18225,
+              "frameP95": 16.700000000000273,
+              "geometries": 4,
+              "textures": 1,
+              "requests": 4,
+              "differences": 207,
+              "unique": [
+                127,
+                127
+              ],
+              "heap": 13297612
+            },
+            {
+              "mode": "high",
+              "gpuTotalMs": 184.19392699999997,
+              "gpuSamples": 60,
+              "gpuWithUploadSamples": 0,
+              "gpuWithoutUploadSamples": 60,
+              "gpuP50": 2.851999,
+              "gpuP99": 5.314625,
+              "gpuMax": 5.314625,
+              "cpuP95": 0.2999999523162842,
+              "gpuWithUploadP95": null,
+              "gpuWithoutUploadP95": 4.128625,
+              "gpuP95": 4.128625,
+              "frameP95": 16.700000000000728,
+              "geometries": 5,
+              "textures": 4,
+              "effects": {
+                "quality": "high",
+                "width": 2048,
+                "height": 2048,
+                "bytes": 39150934
+              },
+              "requests": 4,
+              "differences": 193,
+              "unique": [
+                107,
+                109
+              ],
+              "heap": 13538116
+            },
+            {
+              "mode": "low",
+              "gpuTotalMs": 150.23280000000003,
+              "gpuSamples": 60,
+              "gpuWithUploadSamples": 0,
+              "gpuWithoutUploadSamples": 60,
+              "gpuP50": 2.563041,
+              "gpuP99": 3.591499,
+              "gpuMax": 3.591499,
+              "cpuP95": 0.3000001907348633,
+              "gpuWithUploadP95": null,
+              "gpuWithoutUploadP95": 3.073083,
+              "gpuP95": 3.073083,
+              "frameP95": 16.800000000000182,
+              "geometries": 5,
+              "textures": 5,
+              "effects": {
+                "quality": "low",
+                "width": 1147,
+                "height": 1147,
+                "bytes": 17545550
+              },
+              "requests": 4,
+              "differences": 210,
+              "unique": [
+                110,
+                105
+              ],
+              "heap": 13624668
+            },
+            {
+              "mode": "low",
+              "gpuTotalMs": 171.873555,
+              "gpuSamples": 60,
+              "gpuWithUploadSamples": 0,
+              "gpuWithoutUploadSamples": 60,
+              "gpuP50": 2.701624,
+              "gpuP99": 5.962458,
+              "gpuMax": 5.962458,
+              "cpuP95": 0.2999999523162842,
+              "gpuWithUploadP95": null,
+              "gpuWithoutUploadP95": 4.066083,
+              "gpuP95": 4.066083,
+              "frameP95": 16.700000000000728,
+              "geometries": 5,
+              "textures": 5,
+              "effects": {
+                "quality": "low",
+                "width": 1147,
+                "height": 1147,
+                "bytes": 17545550
+              },
+              "requests": 4,
+              "differences": 210,
+              "unique": [
+                110,
+                105
+              ],
+              "heap": 13654604
+            },
+            {
+              "mode": "high",
+              "gpuTotalMs": 195.96363399999998,
+              "gpuSamples": 60,
+              "gpuWithUploadSamples": 0,
+              "gpuWithoutUploadSamples": 60,
+              "gpuP50": 3.081958,
+              "gpuP99": 5.001208,
+              "gpuMax": 5.001208,
+              "cpuP95": 0.2999999523162842,
+              "gpuWithUploadP95": null,
+              "gpuWithoutUploadP95": 4.158583,
+              "gpuP95": 4.158583,
+              "frameP95": 16.700000000000728,
+              "geometries": 5,
+              "textures": 4,
+              "effects": {
+                "quality": "high",
+                "width": 2048,
+                "height": 2048,
+                "bytes": 39150934
+              },
+              "requests": 4,
+              "differences": 193,
+              "unique": [
+                107,
+                109
+              ],
+              "heap": 13676736
+            },
+            {
+              "mode": "auto",
+              "gpuTotalMs": 185.835551,
+              "gpuSamples": 60,
+              "gpuWithUploadSamples": 0,
+              "gpuWithoutUploadSamples": 60,
+              "gpuP50": 3.010041,
+              "gpuP99": 5.16525,
+              "gpuMax": 5.16525,
+              "cpuP95": 0.2999999523162842,
+              "gpuWithUploadP95": null,
+              "gpuWithoutUploadP95": 4.608749,
+              "gpuP95": 4.608749,
+              "frameP95": 16.700000000000728,
+              "geometries": 5,
+              "textures": 4,
+              "effects": {
+                "quality": "high",
+                "width": 2048,
+                "height": 2048,
+                "bytes": 39150934
+              },
+              "requests": 4,
+              "differences": 193,
+              "unique": [
+                107,
+                109
+              ],
+              "heap": 13739716
+            },
+            {
+              "mode": "pressure",
+              "gpuTotalMs": 168.326346,
+              "gpuSamples": 60,
+              "gpuWithUploadSamples": 0,
+              "gpuWithoutUploadSamples": 60,
+              "gpuP50": 2.685124,
+              "gpuP99": 4.303416,
+              "gpuMax": 4.303416,
+              "cpuP95": 0.20000004768371582,
+              "gpuWithUploadP95": null,
+              "gpuWithoutUploadP95": 3.789749,
+              "gpuP95": 3.789749,
+              "frameP95": 16.700000000000728,
+              "geometries": 5,
+              "textures": 5,
+              "effects": {
+                "quality": "low",
+                "width": 1147,
+                "height": 1147,
+                "bytes": 17545550
+              },
+              "requests": 4,
+              "differences": 210,
+              "unique": [
+                110,
+                105
+              ],
+              "heap": 13789712
+            },
+            {
+              "mode": "scope",
+              "gpuTotalMs": 179.83084400000004,
+              "gpuSamples": 60,
+              "gpuWithUploadSamples": 0,
+              "gpuWithoutUploadSamples": 60,
+              "gpuP50": 2.916,
+              "gpuP99": 5.52925,
+              "gpuMax": 5.52925,
+              "cpuP95": 0.2999999523162842,
+              "gpuWithUploadP95": null,
+              "gpuWithoutUploadP95": 3.883416,
+              "gpuP95": 3.883416,
+              "frameP95": 16.799999999999272,
+              "geometries": 5,
+              "textures": 7,
+              "effects": {
+                "quality": "balanced",
+                "width": 1536,
+                "height": 1536,
+                "bytes": 43257856
+              },
+              "requests": 4,
+              "differences": 150,
+              "unique": [
+                70,
+                73
+              ],
+              "heap": 13843528
+            },
+            {
+              "mode": "restored",
+              "gpuTotalMs": 97.26176,
+              "gpuSamples": 60,
+              "gpuWithUploadSamples": 0,
+              "gpuWithoutUploadSamples": 60,
+              "gpuP50": 1.578249,
+              "gpuP99": 2.843125,
+              "gpuMax": 2.843125,
+              "cpuP95": 0.20000004768371582,
+              "gpuWithUploadP95": null,
+              "gpuWithoutUploadP95": 2.151624,
+              "gpuP95": 2.151624,
+              "frameP95": 16.700000000000728,
+              "geometries": 4,
+              "textures": 1,
+              "requests": 4,
+              "differences": 207,
+              "unique": [
+                127,
+                127
+              ],
+              "heap": 13749508
+            }
+          ],
+          "load": {
+            "buildings": 0,
+            "requests": 4,
+            "width": 4096,
+            "height": 2048
+          },
+          "mask": {
+            "0": 2099957,
+            "2": 169793,
+            "4": 89546
+          }
+        },
+        {
+          "place": "city",
+          "errors": [],
+          "dem": 2,
+          "tiles": 55,
+          "runs": [
+            {
+              "mode": "off",
+              "gpuTotalMs": 95.67451499999997,
+              "gpuSamples": 60,
+              "gpuWithUploadSamples": 0,
+              "gpuWithoutUploadSamples": 60,
+              "gpuP50": 1.5185,
+              "gpuP99": 2.835,
+              "gpuMax": 2.835,
+              "cpuP95": 0.39999985694885254,
+              "gpuWithUploadP95": null,
+              "gpuWithoutUploadP95": 1.878458,
+              "gpuP95": 1.878458,
+              "frameP95": 16.799999999999272,
+              "geometries": 45,
+              "textures": 2,
+              "requests": 2,
+              "differences": 279,
+              "unique": [
+                90,
+                92
+              ],
+              "heap": 40682112
+            },
+            {
+              "mode": "high",
+              "gpuTotalMs": 271.36243099999996,
+              "gpuSamples": 60,
+              "gpuWithUploadSamples": 0,
+              "gpuWithoutUploadSamples": 60,
+              "gpuP50": 4.486249,
+              "gpuP99": 5.989749,
+              "gpuMax": 5.989749,
+              "cpuP95": 0.40000009536743164,
+              "gpuWithUploadP95": null,
+              "gpuWithoutUploadP95": 5.820708,
+              "gpuP95": 5.820708,
+              "frameP95": 16.700000000000728,
+              "geometries": 46,
+              "textures": 5,
+              "effects": {
+                "quality": "high",
+                "width": 2048,
+                "height": 2048,
+                "bytes": 39150934
+              },
+              "requests": 2,
+              "differences": 326,
+              "unique": [
+                101,
+                106
+              ],
+              "heap": 40841704
+            },
+            {
+              "mode": "low",
+              "gpuTotalMs": 221.78834800000007,
+              "gpuSamples": 60,
+              "gpuWithUploadSamples": 0,
+              "gpuWithoutUploadSamples": 60,
+              "gpuP50": 3.41775,
+              "gpuP99": 6.445291,
+              "gpuMax": 6.445291,
+              "cpuP95": 0.9000000953674316,
+              "gpuWithUploadP95": null,
+              "gpuWithoutUploadP95": 5.601083,
+              "gpuP95": 5.601083,
+              "frameP95": 16.799999999999272,
+              "geometries": 46,
+              "textures": 6,
+              "effects": {
+                "quality": "low",
+                "width": 1147,
+                "height": 1147,
+                "bytes": 17545550
+              },
+              "requests": 2,
+              "differences": 392,
+              "unique": [
+                120,
+                116
+              ],
+              "heap": 40914436
+            },
+            {
+              "mode": "low",
+              "gpuTotalMs": 226.73738900000004,
+              "gpuSamples": 60,
+              "gpuWithUploadSamples": 0,
+              "gpuWithoutUploadSamples": 60,
+              "gpuP50": 3.389958,
+              "gpuP99": 6.735833,
+              "gpuMax": 6.735833,
+              "cpuP95": 0.8999998569488525,
+              "gpuWithUploadP95": null,
+              "gpuWithoutUploadP95": 6.122749,
+              "gpuP95": 6.122749,
+              "frameP95": 16.700000000000728,
+              "geometries": 46,
+              "textures": 6,
+              "effects": {
+                "quality": "low",
+                "width": 1147,
+                "height": 1147,
+                "bytes": 17545550
+              },
+              "requests": 2,
+              "differences": 392,
+              "unique": [
+                120,
+                116
+              ],
+              "heap": 40953684
+            },
+            {
+              "mode": "high",
+              "gpuTotalMs": 265.40126200000003,
+              "gpuSamples": 60,
+              "gpuWithUploadSamples": 0,
+              "gpuWithoutUploadSamples": 60,
+              "gpuP50": 3.91225,
+              "gpuP99": 7.604208,
+              "gpuMax": 7.604208,
+              "cpuP95": 0.7999999523162842,
+              "gpuWithUploadP95": null,
+              "gpuWithoutUploadP95": 6.561625,
+              "gpuP95": 6.561625,
+              "frameP95": 16.700000000000728,
+              "geometries": 46,
+              "textures": 5,
+              "effects": {
+                "quality": "high",
+                "width": 2048,
+                "height": 2048,
+                "bytes": 39150934
+              },
+              "requests": 2,
+              "differences": 326,
+              "unique": [
+                101,
+                106
+              ],
+              "heap": 40993792
+            },
+            {
+              "mode": "auto",
+              "gpuTotalMs": 267.46113599999995,
+              "gpuSamples": 60,
+              "gpuWithUploadSamples": 0,
+              "gpuWithoutUploadSamples": 60,
+              "gpuP50": 4.026999,
+              "gpuP99": 7.671999,
+              "gpuMax": 7.671999,
+              "cpuP95": 0.7000000476837158,
+              "gpuWithUploadP95": null,
+              "gpuWithoutUploadP95": 7.106249,
+              "gpuP95": 7.106249,
+              "frameP95": 16.700000000000728,
+              "geometries": 46,
+              "textures": 5,
+              "effects": {
+                "quality": "high",
+                "width": 2048,
+                "height": 2048,
+                "bytes": 39150934
+              },
+              "requests": 2,
+              "differences": 326,
+              "unique": [
+                101,
+                106
+              ],
+              "heap": 41018460
+            },
+            {
+              "mode": "pressure",
+              "gpuTotalMs": 206.28063400000002,
+              "gpuSamples": 60,
+              "gpuWithUploadSamples": 0,
+              "gpuWithoutUploadSamples": 60,
+              "gpuP50": 2.959124,
+              "gpuP99": 7.181416,
+              "gpuMax": 7.181416,
+              "cpuP95": 0.8999998569488525,
+              "gpuWithUploadP95": null,
+              "gpuWithoutUploadP95": 6.096166,
+              "gpuP95": 6.096166,
+              "frameP95": 16.700000000000728,
+              "geometries": 46,
+              "textures": 6,
+              "effects": {
+                "quality": "low",
+                "width": 1147,
+                "height": 1147,
+                "bytes": 17545550
+              },
+              "requests": 2,
+              "differences": 392,
+              "unique": [
+                120,
+                116
+              ],
+              "heap": 41056680
+            },
+            {
+              "mode": "scope",
+              "gpuTotalMs": 262.03275999999994,
+              "gpuSamples": 60,
+              "gpuWithUploadSamples": 0,
+              "gpuWithoutUploadSamples": 60,
+              "gpuP50": 4.135875,
+              "gpuP99": 6.603833,
+              "gpuMax": 6.603833,
+              "cpuP95": 1.1000001430511475,
+              "gpuWithUploadP95": null,
+              "gpuWithoutUploadP95": 6.458749,
+              "gpuP95": 6.458749,
+              "frameP95": 16.799999999999272,
+              "geometries": 46,
+              "textures": 8,
+              "effects": {
+                "quality": "balanced",
+                "width": 1536,
+                "height": 1536,
+                "bytes": 43257856
+              },
+              "requests": 2,
+              "differences": 323,
+              "unique": [
+                105,
+                97
+              ],
+              "heap": 41348096
+            },
+            {
+              "mode": "restored",
+              "gpuTotalMs": 104.47267900000001,
+              "gpuSamples": 60,
+              "gpuWithUploadSamples": 0,
+              "gpuWithoutUploadSamples": 60,
+              "gpuP50": 1.711374,
+              "gpuP99": 2.129333,
+              "gpuMax": 2.129333,
+              "cpuP95": 0.7000000476837158,
+              "gpuWithUploadP95": null,
+              "gpuWithoutUploadP95": 1.994333,
+              "gpuP95": 1.994333,
+              "frameP95": 16.700000000000728,
+              "geometries": 45,
+              "textures": 2,
+              "requests": 2,
+              "differences": 279,
+              "unique": [
+                90,
+                92
+              ],
+              "heap": 40974916
+            }
+          ],
+          "load": {
+            "id": "bldg_2b101e06-9f9c-488b-b833-26e3ece73683",
+            "buildings": 365,
+            "requests": 2,
+            "width": 4096,
+            "height": 2048
+          },
+          "mask": {
+            "0": 1994438,
+            "1": 70856,
+            "2": 71459,
+            "3": 219904,
+            "4": 2639
+          },
+          "picked": "bldg_df8321c4-9ace-487f-9610-841f61b3d2b0"
+        }
+      ]
+    }
+  ],
+  "release": {
+    "browser": "159.0.8154.113",
+    "size": 2048,
+    "frames": 60,
+    "places": [
+      {
+        "place": "fuji",
+        "errors": [],
+        "dem": 4,
+        "tiles": 0,
+        "runs": [
+          {
+            "mode": "off",
+            "gpuTotalMs": 208.28730299999998,
+            "gpuSamples": 60,
+            "gpuWithUploadSamples": 0,
+            "gpuWithoutUploadSamples": 60,
+            "gpuP50": 3.628916,
+            "gpuP99": 6.145208,
+            "gpuMax": 6.145208,
+            "cpuP95": 0.5999999046325684,
+            "gpuWithUploadP95": null,
+            "gpuWithoutUploadP95": 5.47025,
+            "gpuP95": 5.47025,
+            "frameP95": 16.700000000000273,
+            "geometries": 4,
+            "textures": 1,
+            "requests": 4,
+            "differences": 207,
+            "unique": [
+              127,
+              127
+            ],
+            "heap": 13294288
+          },
+          {
+            "mode": "high",
+            "gpuTotalMs": 425.688348,
+            "gpuSamples": 60,
+            "gpuWithUploadSamples": 0,
+            "gpuWithoutUploadSamples": 60,
+            "gpuP50": 6.680625,
+            "gpuP99": 13.563374,
+            "gpuMax": 13.563374,
+            "cpuP95": 0.7000000476837158,
+            "gpuWithUploadP95": null,
+            "gpuWithoutUploadP95": 9.960249,
+            "gpuP95": 9.960249,
+            "frameP95": 16.800000000000182,
+            "geometries": 5,
+            "textures": 4,
+            "effects": {
+              "quality": "high",
+              "width": 2048,
+              "height": 2048,
+              "bytes": 39150934
+            },
+            "requests": 4,
+            "differences": 193,
+            "unique": [
+              107,
+              109
+            ],
+            "heap": 13530548
+          },
+          {
+            "mode": "low",
+            "gpuTotalMs": 304.66043300000007,
+            "gpuSamples": 60,
+            "gpuWithUploadSamples": 0,
+            "gpuWithoutUploadSamples": 60,
+            "gpuP50": 4.90725,
+            "gpuP99": 10.372,
+            "gpuMax": 10.372,
+            "cpuP95": 0.6000001430511475,
+            "gpuWithUploadP95": null,
+            "gpuWithoutUploadP95": 7.30725,
+            "gpuP95": 7.30725,
+            "frameP95": 16.700000000000728,
+            "geometries": 5,
+            "textures": 5,
+            "effects": {
+              "quality": "low",
+              "width": 1147,
+              "height": 1147,
+              "bytes": 17545550
+            },
+            "requests": 4,
+            "differences": 210,
+            "unique": [
+              110,
+              105
+            ],
+            "heap": 13611108
+          },
+          {
+            "mode": "low",
+            "gpuTotalMs": 343.773763,
+            "gpuSamples": 60,
+            "gpuWithUploadSamples": 0,
+            "gpuWithoutUploadSamples": 60,
+            "gpuP50": 5.622874,
+            "gpuP99": 11.458333,
+            "gpuMax": 11.458333,
+            "cpuP95": 0.6000001430511475,
+            "gpuWithUploadP95": null,
+            "gpuWithoutUploadP95": 7.74325,
+            "gpuP95": 7.74325,
+            "frameP95": 16.800000000000182,
+            "geometries": 5,
+            "textures": 5,
+            "effects": {
+              "quality": "low",
+              "width": 1147,
+              "height": 1147,
+              "bytes": 17545550
+            },
+            "requests": 4,
+            "differences": 210,
+            "unique": [
+              110,
+              105
+            ],
+            "heap": 13634504
+          },
+          {
+            "mode": "high",
+            "gpuTotalMs": 365.75171800000004,
+            "gpuSamples": 60,
+            "gpuWithUploadSamples": 0,
+            "gpuWithoutUploadSamples": 60,
+            "gpuP50": 5.82025,
+            "gpuP99": 11.277416,
+            "gpuMax": 11.277416,
+            "cpuP95": 0.5999999046325684,
+            "gpuWithUploadP95": null,
+            "gpuWithoutUploadP95": 9.588374,
+            "gpuP95": 9.588374,
+            "frameP95": 16.799999999999272,
+            "geometries": 5,
+            "textures": 4,
+            "effects": {
+              "quality": "high",
+              "width": 2048,
+              "height": 2048,
+              "bytes": 39150934
+            },
+            "requests": 4,
+            "differences": 193,
+            "unique": [
+              107,
+              109
+            ],
+            "heap": 13693744
+          },
+          {
+            "mode": "auto",
+            "gpuTotalMs": 377.2033009999999,
+            "gpuSamples": 60,
+            "gpuWithUploadSamples": 0,
+            "gpuWithoutUploadSamples": 60,
+            "gpuP50": 6.357625,
+            "gpuP99": 10.307374,
+            "gpuMax": 10.307374,
+            "cpuP95": 0.6000001430511475,
+            "gpuWithUploadP95": null,
+            "gpuWithoutUploadP95": 8.386624,
+            "gpuP95": 8.386624,
+            "frameP95": 16.799999999999272,
+            "geometries": 5,
+            "textures": 4,
+            "effects": {
+              "quality": "high",
+              "width": 2048,
+              "height": 2048,
+              "bytes": 39150934
+            },
+            "requests": 4,
+            "differences": 193,
+            "unique": [
+              107,
+              109
+            ],
+            "heap": 13726412
+          },
+          {
+            "mode": "pressure",
+            "gpuTotalMs": 300.74888899999996,
+            "gpuSamples": 60,
+            "gpuWithUploadSamples": 0,
+            "gpuWithoutUploadSamples": 60,
+            "gpuP50": 4.559499,
+            "gpuP99": 9.712,
+            "gpuMax": 9.712,
+            "cpuP95": 0.6000001430511475,
+            "gpuWithUploadP95": null,
+            "gpuWithoutUploadP95": 8.585666,
+            "gpuP95": 8.585666,
+            "frameP95": 16.700000000000728,
+            "geometries": 5,
+            "textures": 5,
+            "effects": {
+              "quality": "low",
+              "width": 1147,
+              "height": 1147,
+              "bytes": 17545550
+            },
+            "requests": 4,
+            "differences": 210,
+            "unique": [
+              110,
+              105
+            ],
+            "heap": 13770880
+          },
+          {
+            "mode": "scope",
+            "gpuTotalMs": 380.7067239999999,
+            "gpuSamples": 60,
+            "gpuWithUploadSamples": 0,
+            "gpuWithoutUploadSamples": 60,
+            "gpuP50": 6.564,
+            "gpuP99": 10.201874,
+            "gpuMax": 10.201874,
+            "cpuP95": 0.6000001430511475,
+            "gpuWithUploadP95": null,
+            "gpuWithoutUploadP95": 8.793083,
+            "gpuP95": 8.793083,
+            "frameP95": 16.700000000000728,
+            "geometries": 5,
+            "textures": 7,
+            "effects": {
+              "quality": "balanced",
+              "width": 1536,
+              "height": 1536,
+              "bytes": 43257856
+            },
+            "requests": 4,
+            "differences": 139,
+            "unique": [
+              75,
+              73
+            ],
+            "heap": 13823764
+          },
+          {
+            "mode": "restored",
+            "gpuTotalMs": 205.794469,
+            "gpuSamples": 60,
+            "gpuWithUploadSamples": 0,
+            "gpuWithoutUploadSamples": 60,
+            "gpuP50": 3.298124,
+            "gpuP99": 6.225,
+            "gpuMax": 6.225,
+            "cpuP95": 0.5,
+            "gpuWithUploadP95": null,
+            "gpuWithoutUploadP95": 5.511624,
+            "gpuP95": 5.511624,
+            "frameP95": 16.799999999999272,
+            "geometries": 4,
+            "textures": 1,
+            "requests": 4,
+            "differences": 207,
+            "unique": [
+              127,
+              127
+            ],
+            "heap": 13723440
+          }
+        ],
+        "load": {
+          "buildings": 0,
+          "requests": 4,
+          "width": 4096,
+          "height": 2048
+        },
+        "mask": {
+          "0": 2099957,
+          "2": 169793,
+          "4": 89546
+        }
+      },
+      {
+        "place": "city",
+        "errors": [],
+        "dem": 2,
+        "tiles": 55,
+        "runs": [
+          {
+            "mode": "off",
+            "gpuTotalMs": 220.62809399999998,
+            "gpuSamples": 60,
+            "gpuWithUploadSamples": 0,
+            "gpuWithoutUploadSamples": 60,
+            "gpuP50": 3.760999,
+            "gpuP99": 6.536874,
+            "gpuMax": 6.536874,
+            "cpuP95": 1,
+            "gpuWithUploadP95": null,
+            "gpuWithoutUploadP95": 5.997875,
+            "gpuP95": 5.997875,
+            "frameP95": 16.700000000000728,
+            "geometries": 45,
+            "textures": 2,
+            "requests": 2,
+            "differences": 279,
+            "unique": [
+              90,
+              92
+            ],
+            "heap": 40694764
+          },
+          {
+            "mode": "high",
+            "gpuTotalMs": 392.45447099999996,
+            "gpuSamples": 60,
+            "gpuWithUploadSamples": 0,
+            "gpuWithoutUploadSamples": 60,
+            "gpuP50": 6.456125,
+            "gpuP99": 12.101708,
+            "gpuMax": 12.101708,
+            "cpuP95": 1.2999999523162842,
+            "gpuWithUploadP95": null,
+            "gpuWithoutUploadP95": 9.487833,
+            "gpuP95": 9.487833,
+            "frameP95": 16.700000000000728,
+            "geometries": 46,
+            "textures": 5,
+            "effects": {
+              "quality": "high",
+              "width": 2048,
+              "height": 2048,
+              "bytes": 39150934
+            },
+            "requests": 2,
+            "differences": 326,
+            "unique": [
+              101,
+              106
+            ],
+            "heap": 40828988
+          },
+          {
+            "mode": "low",
+            "gpuTotalMs": 355.489759,
+            "gpuSamples": 60,
+            "gpuWithUploadSamples": 0,
+            "gpuWithoutUploadSamples": 60,
+            "gpuP50": 5.811624,
+            "gpuP99": 12.569458,
+            "gpuMax": 12.569458,
+            "cpuP95": 1.2000000476837158,
+            "gpuWithUploadP95": null,
+            "gpuWithoutUploadP95": 7.343291,
+            "gpuP95": 7.343291,
+            "frameP95": 16.700000000000728,
+            "geometries": 46,
+            "textures": 6,
+            "effects": {
+              "quality": "low",
+              "width": 1147,
+              "height": 1147,
+              "bytes": 17545550
+            },
+            "requests": 2,
+            "differences": 392,
+            "unique": [
+              120,
+              116
+            ],
+            "heap": 40932568
+          },
+          {
+            "mode": "low",
+            "gpuTotalMs": 326.863343,
+            "gpuSamples": 60,
+            "gpuWithUploadSamples": 0,
+            "gpuWithoutUploadSamples": 60,
+            "gpuP50": 5.145374,
+            "gpuP99": 9.973541,
+            "gpuMax": 9.973541,
+            "cpuP95": 1.2000000476837158,
+            "gpuWithUploadP95": null,
+            "gpuWithoutUploadP95": 8.131083,
+            "gpuP95": 8.131083,
+            "frameP95": 16.700000000000728,
+            "geometries": 46,
+            "textures": 6,
+            "effects": {
+              "quality": "low",
+              "width": 1147,
+              "height": 1147,
+              "bytes": 17545550
+            },
+            "requests": 2,
+            "differences": 392,
+            "unique": [
+              120,
+              116
+            ],
+            "heap": 41201352
+          },
+          {
+            "mode": "high",
+            "gpuTotalMs": 394.433846,
+            "gpuSamples": 60,
+            "gpuWithUploadSamples": 0,
+            "gpuWithoutUploadSamples": 60,
+            "gpuP50": 6.335875,
+            "gpuP99": 12.841583,
+            "gpuMax": 12.841583,
+            "cpuP95": 1.2000000476837158,
+            "gpuWithUploadP95": null,
+            "gpuWithoutUploadP95": 9.463791,
+            "gpuP95": 9.463791,
+            "frameP95": 16.799999999999272,
+            "geometries": 46,
+            "textures": 5,
+            "effects": {
+              "quality": "high",
+              "width": 2048,
+              "height": 2048,
+              "bytes": 39150934
+            },
+            "requests": 2,
+            "differences": 326,
+            "unique": [
+              101,
+              106
+            ],
+            "heap": 40980940
+          },
+          {
+            "mode": "auto",
+            "gpuTotalMs": 403.6570120000002,
+            "gpuSamples": 60,
+            "gpuWithUploadSamples": 0,
+            "gpuWithoutUploadSamples": 60,
+            "gpuP50": 6.113625,
+            "gpuP99": 13.178583,
+            "gpuMax": 13.178583,
+            "cpuP95": 1.1000001430511475,
+            "gpuWithUploadP95": null,
+            "gpuWithoutUploadP95": 9.758249,
+            "gpuP95": 9.758249,
+            "frameP95": 16.700000000000728,
+            "geometries": 46,
+            "textures": 5,
+            "effects": {
+              "quality": "high",
+              "width": 2048,
+              "height": 2048,
+              "bytes": 39150934
+            },
+            "requests": 2,
+            "differences": 326,
+            "unique": [
+              101,
+              106
+            ],
+            "heap": 41012532
+          },
+          {
+            "mode": "pressure",
+            "gpuTotalMs": 337.3015930000001,
+            "gpuSamples": 60,
+            "gpuWithUploadSamples": 0,
+            "gpuWithoutUploadSamples": 60,
+            "gpuP50": 5.390458,
+            "gpuP99": 11.510999,
+            "gpuMax": 11.510999,
+            "cpuP95": 1.1999998092651367,
+            "gpuWithUploadP95": null,
+            "gpuWithoutUploadP95": 7.594666,
+            "gpuP95": 7.594666,
+            "frameP95": 16.700000000000728,
+            "geometries": 46,
+            "textures": 6,
+            "effects": {
+              "quality": "low",
+              "width": 1147,
+              "height": 1147,
+              "bytes": 17545550
+            },
+            "requests": 2,
+            "differences": 392,
+            "unique": [
+              120,
+              116
+            ],
+            "heap": 41034060
+          },
+          {
+            "mode": "scope",
+            "gpuTotalMs": 306.2823440000001,
+            "gpuSamples": 60,
+            "gpuWithUploadSamples": 0,
+            "gpuWithoutUploadSamples": 60,
+            "gpuP50": 5.215708,
+            "gpuP99": 7.360625,
+            "gpuMax": 7.360625,
+            "cpuP95": 1,
+            "gpuWithUploadP95": null,
+            "gpuWithoutUploadP95": 6.620791,
+            "gpuP95": 6.620791,
+            "frameP95": 16.700000000000728,
+            "geometries": 46,
+            "textures": 8,
+            "effects": {
+              "quality": "balanced",
+              "width": 1536,
+              "height": 1536,
+              "bytes": 43257856
+            },
+            "requests": 2,
+            "differences": 319,
+            "unique": [
+              103,
+              97
+            ],
+            "heap": 41353472
+          },
+          {
+            "mode": "restored",
+            "gpuTotalMs": 132.40776200000002,
+            "gpuSamples": 60,
+            "gpuWithUploadSamples": 0,
+            "gpuWithoutUploadSamples": 60,
+            "gpuP50": 2.17975,
+            "gpuP99": 3.314916,
+            "gpuMax": 3.314916,
+            "cpuP95": 0.40000009536743164,
+            "gpuWithUploadP95": null,
+            "gpuWithoutUploadP95": 2.204499,
+            "gpuP95": 2.204499,
+            "frameP95": 16.700000000000728,
+            "geometries": 45,
+            "textures": 2,
+            "requests": 2,
+            "differences": 279,
+            "unique": [
+              90,
+              92
+            ],
+            "heap": 40982656
+          }
+        ],
+        "load": {
+          "id": "bldg_2b101e06-9f9c-488b-b833-26e3ece73683",
+          "buildings": 365,
+          "requests": 2,
+          "width": 4096,
+          "height": 2048
+        },
+        "mask": {
+          "0": 1994438,
+          "1": 70856,
+          "2": 71459,
+          "3": 219904,
+          "4": 2639
+        },
+        "picked": "bldg_df8321c4-9ace-487f-9610-841f61b3d2b0"
+      }
+    ]
+  }
+}
