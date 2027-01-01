@@ -7,5 +7,5 @@
 public/draco/* -text linguist-vendored
 docs/benchmarks/* linguist-generated
 THIRD_PARTY_NOTICES.txt -text linguist-generated
-dependencies.json linguist-generated
+dependencies.json text eol=lf linguist-generated
 src/search-wasm.ts linguist-generated

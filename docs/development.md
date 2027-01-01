@@ -1,5 +1,7 @@
 # 開発とリリース
 
+Windowsでは[PowerShell用のセットアップとビルド](windows.md)を使えます。以下は主にUnix系シェル向けの手順です。
+
 必要な製品だけをビルドできます。以下はリポジトリのルートから実行します。Node.js 24、pnpm 11、安定版RustとCargo、Python 3.12をCIの基準にしています。SDKと各Rustプロジェクトは個別のロックファイルを使います。
 
 ## 開発環境を確認する
@@ -12,7 +14,7 @@
 
 - [SDK](../sdk/CONTRIBUTING.md) のテストでは、全国地図を取得していない場合に実データの検査が1件スキップされます。合成データの試験はそのまま実行できます。
 - [Spatial](../spatial/README.md) のDB試験には専用のPostGISとMySQLが必要です。[CIの構成](../.github/workflows/spatial.yml)を参照してください。
-- [QGIS](../qgis/USAGE.md#ビルドと検証) のZIP作成にはzipとunzipも必要です。QGISアプリを使う試験は[開発用プロファイル](../qgis/dev/README.md)で行います。
+- [QGIS](../qgis/USAGE.md#ビルドと検証) のZIPはPython標準ライブラリで作成します。QGISアプリを使う試験は[開発用プロファイル](../qgis/dev/README.md)で行います。
 
 ## 製品間の確認
 
