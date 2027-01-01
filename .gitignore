@@ -8,6 +8,7 @@
 __pycache__/
 *.py[cod]
 .venv/
+/.windows/
 
 # Local delivery credentials, private map data and persisted room state
 *.grant

@@ -24,6 +24,8 @@ DM（数値地形図）などの測量成果もXRで使いやすくすること�
 
 ## まずブラウザーで試す
 
+WindowsではNode.js 24（Corepack付き）を用意し、リポジトリ直下のPowerShellで `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tools\windows.ps1 Dev` を実行できます。[Windowsの環境構築・ビルド手順](docs/windows.md)には、CLIとQGISプラグインをまとめて作る方法もあります。
+
 Node.js 24、pnpm 11、WebGL 2対応のブラウザーを用意し、リポジトリのルートから実行します。合成都市のサンプルには地図データのダウンロードやHMDは不要です。
 
 ```sh
