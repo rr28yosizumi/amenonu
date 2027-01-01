@@ -220,6 +220,8 @@ QGISでは「外部ブラウザで開く（VR用）」を選んで起動する�
 
 ## ビルドと検証
 
+Windowsでは[PowerShellでのビルド](../docs/windows.md)を参照する。`Build` でZIPと集計用の `amenonu-spatial.exe` が生成される。以下はUnix系シェルでの手順。
+
 qgis/ から実行する。公式プラグインストアへの公開前にライセンス、連絡先、配布要件を確認する。
 
 ```sh

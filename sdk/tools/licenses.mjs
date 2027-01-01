@@ -23,7 +23,7 @@ function visit(path) {
       license: p.license,
       notices:
         p.name === "pmtiles"
-          ? readFileSync("notices/pmtiles.txt", "utf8")
+          ? readFileSync("notices/pmtiles.txt", "utf8").replace(/\r\n/g, "\n")
           : p.name === "murmurhash-js"
             ? readFileSync(join(root, "README.md"), "utf8").split(
                 "## License",
@@ -73,7 +73,8 @@ console.log(
 import { appendFileSync } from "node:fs";
 appendFileSync(
   "THIRD_PARTY_NOTICES.txt",
-  "\nDraco (Three.js decoder)\n" + readFileSync("notices/draco.txt"),
+  "\nDraco (Three.js decoder)\n" +
+    readFileSync("notices/draco.txt", "utf8").replace(/\r\n/g, "\n"),
 );
 for (const i of items)
   if (

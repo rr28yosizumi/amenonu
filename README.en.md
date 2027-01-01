@@ -8,6 +8,8 @@ Amenonu brings QGIS terrain, vector layers and time series into interactive 3D m
 
 ## Try the sample city
 
+On Windows with Node.js 24 and Corepack, run `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tools\windows.ps1 Dev` from the repository root. Use `Build` instead of `Dev` for both CLIs and the QGIS ZIP. This also requires rustup, MSVC C++ build tools and a Windows SDK. See the [Windows guide (Japanese)](docs/windows.md).
+
 Use Node.js 24, pnpm 11 and a WebGL 2 browser. From the repository root, run
 
 ```sh
@@ -40,7 +42,7 @@ These screenshots use synthetic data and desktop rendering. Hardware testing is 
 
 ## From QGIS to a web app
 
-1. **Build the plugin.** Install stable Rust, Python 3, zip and unzip. With the SDK dependencies installed, run the following from the repository root.
+1. **Build the plugin.** Install stable Rust and Python 3. With the SDK dependencies installed, run the following from the repository root.
 
    ```sh
    (cd sdk && pnpm build:sdk)
