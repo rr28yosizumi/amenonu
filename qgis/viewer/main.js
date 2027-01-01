@@ -146,7 +146,10 @@ async function draw() {
   }
   let split = false,
     active;
-  const rise = () => (split ? Math.max(0, entries.length - 1) * 0.28 : 0);
+  const offset = (i) => (split ? (i * Number(el("gap").value)) / 100 : 0);
+  const rise = () => offset(Math.max(0, entries.length - 1));
+  const positionLayers = () =>
+    entries.forEach((v, i) => layout(v, { offset: offset(i) }));
   let controls, vr;
   const app = await createMapScene({
     container: el("view"),
@@ -177,9 +180,11 @@ async function draw() {
   controls = new OrbitControls(app.camera, canvas);
   controls.maxPolarAngle = Math.PI * 0.49;
   controls.minDistance = 0.12;
-  controls.maxDistance = 8;
+  const fitDistance = () =>
+    (1.65 + rise() * 1.25) * Math.max(1, 1 / app.camera.aspect);
   const reset = () => {
-    const d = (1.65 + rise() * 1.25) * Math.max(1, 1 / app.camera.aspect);
+    const d = fitDistance();
+    controls.maxDistance = Math.max(8, d * 2);
     app.camera.position.set(d * 0.43, d * 0.68 + rise() / 2, d * 0.74);
     controls.target.set(0, 0.06 + rise() / 2, 0);
     controls.update();
@@ -229,7 +234,7 @@ async function draw() {
       cellLimit = Math.floor(8192 / count(false));
     for (const [i, v] of entries.entries()) {
       const raw = isOriginal(v);
-      const list = subset(v, state, split ? i * 0.28 : 0);
+      const list = subset(v, state, offset(i));
       const rows = raw ? list : list.slice(0, cellLimit);
       const changed =
         !v.drawRows ||
@@ -539,8 +544,9 @@ async function draw() {
     });
     el("analysis").hidden = !entries.length;
     el("layout").hidden = entries.length < 2;
+    el("gapControl").hidden = !split || entries.length < 2;
     el("layers").replaceChildren(...entries.map((v) => v.row));
-    entries.forEach((v, i) => layout(v, { offset: split ? i * 0.28 : 0 }));
+    positionLayers();
     redraw();
     active = entries.find((v) => v.id === activeId) ?? entries[0];
     if (active) info(active);
@@ -572,11 +578,27 @@ async function draw() {
   for (const key of ["split", "overlay"])
     el(key).onclick = () => {
       split = key === "split";
-      entries.forEach((v, i) => layout(v, { offset: split ? i * 0.28 : 0 }));
+      positionLayers();
+      el("gapControl").hidden = !split;
       el("split").setAttribute("aria-pressed", String(split));
       el("overlay").setAttribute("aria-pressed", String(!split));
       reset();
+      schedule();
     };
+  el("gap").oninput = () => {
+    el("gapValue").textContent = el("gap").value + "%";
+    positionLayers();
+    if (!vr?.active) {
+      // Keep the viewing angle and recentre the stack without rebuilding geometry.
+      const d = fitDistance();
+      controls.maxDistance = Math.max(8, d * 2);
+      app.camera.position.sub(controls.target).setLength(d);
+      controls.target.y = 0.06 + rise() / 2;
+      app.camera.position.add(controls.target);
+      controls.update();
+    }
+    schedule();
+  };
   el("opacity").oninput = () => {
     active.opacity = Number(el("opacity").value);
     el("percent").textContent = active.opacity + "%";
@@ -697,7 +719,7 @@ async function draw() {
         split = true;
         restoreSplit = false;
       }
-      entries.forEach((v, i) => layout(v, { offset: split ? i * 0.28 : 0 }));
+      positionLayers();
       redraw(true);
     },
     stream,

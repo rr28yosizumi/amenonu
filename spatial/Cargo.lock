@@ -90,6 +90,7 @@ dependencies = [
  "amenonu-spatial-pipeline",
  "arrow-array",
  "arrow-schema",
+ "arrow-select",
  "csv",
  "parquet",
  "serde",

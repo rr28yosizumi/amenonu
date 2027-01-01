@@ -1,4 +1,5 @@
 mod live;
+mod optimize;
 use amenonu_spatial_core::{Bin, Cube, CubeConfig, Dataset};
 use amenonu_spatial_files::{Columns, Format, open_with_vertical};
 use amenonu_spatial_pipeline::{Cancellation, GridJson, Options};
@@ -299,6 +300,9 @@ fn write_cube(
 }
 fn run() -> Result<(), (u8, String)> {
     let args: Vec<_> = env::args_os().skip(1).collect();
+    if args.first().is_some_and(|arg| arg == "optimize-geoparquet") {
+        return optimize::run(&args[1..]);
+    }
     if args.len() == 2 && args[0] == "live" {
         return live::run(Path::new(&args[1])).map_err(|e| (1, e));
     }
@@ -320,7 +324,7 @@ fn run() -> Result<(), (u8, String)> {
         return Ok(());
     }
     if args.len() == 1 && (args[0] == "--help" || args[0] == "-h") {
-        println!("{HELP}");
+        println!("{HELP}\n       {}", optimize::USAGE);
         return Ok(());
     }
     if args.len() >= 3 && (args[0] == "aggregate" || args[0] == "cube") {

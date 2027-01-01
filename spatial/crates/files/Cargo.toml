@@ -12,6 +12,7 @@ serde_json.workspace = true
 csv = "1.4"
 arrow-array = "58"
 arrow-schema = "58"
+arrow-select = "58"
 parquet = { version = "58", default-features = false, features = ["arrow", "snap", "zstd", "flate2-zlib-rs", "lz4", "brotli"] }
 
 tempfile = "3"

@@ -2,6 +2,7 @@
 mod columnar;
 mod csv_input;
 mod geojson;
+pub mod optimize;
 pub use columnar::ParquetSource;
 pub use csv_input::CsvSource;
 pub use geojson::GeoJsonSource;

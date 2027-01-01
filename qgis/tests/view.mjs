@@ -26,6 +26,13 @@ if(process.argv[2].endsWith("multi.html")){
  assert.equal(await page.locator("#meters").inputValue(),"180");
  assert.equal(await page.locator("#opacity").inputValue(),"70");
  await page.locator("#split").click();
+  const gap=page.locator("#gap");
+  assert.ok(await gap.isVisible());
+  assert.equal(await gap.inputValue(),"28");
+  await gap.press("Home");
+  assert.equal(await page.locator("#gapValue").textContent(),"1%");
+  await gap.press("End");
+  assert.equal(await page.locator("#gapValue").textContent(),"60%");
  await page.waitForTimeout(500);
  await page.screenshot({path:process.argv[2].replace(".html","-split.png")});
  await page.locator("#palette").selectOption("forest");
@@ -44,6 +51,10 @@ if(process.argv[2].endsWith("multi.html")){
  assert.equal(await checks.nth(1).isChecked(),false);
  await checks.nth(1).check();
  await page.locator("#overlay").click();
+  assert.ok(await gap.isHidden());
+  await page.locator("#split").click();
+  assert.equal(await gap.inputValue(),"60");
+  await page.locator("#overlay").click();
  console.log("three independent grids OK");
 }
 await page.locator("#reset").click();

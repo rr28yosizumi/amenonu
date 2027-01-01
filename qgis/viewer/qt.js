@@ -2,7 +2,7 @@
 // The Qt host exchanges only control state, with a numeric CSV returned only on explicit export.
 const el = (id) => document.getElementById(id);
 const checks = ["follow", "stream", "link", "followTime", "cutaway", "measure"];
-const inputs = ["frame", "slice", "opacity", "baseAlpha"];
+const inputs = ["frame", "slice", "opacity", "baseAlpha", "gap"];
 const changes = ["speed", "palette", "meters", "relief"];
 const buttons = [
   "profileUndo",

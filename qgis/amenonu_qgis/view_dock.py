@@ -11,6 +11,10 @@ def web_widget(parent):
         # Some universal QGIS bundles ship only an x86_64 V8 snapshot.
         from .mac_view import MacView
         return MacView(parent)
+    if sys.platform == "win32":
+        from .windows_view import WindowsView, available
+        if available():
+            return WindowsView(parent)
     from qgis.PyQt.QtWebEngineWidgets import QWebEngineView
     try:
         from qgis.PyQt.QtWebEngineCore import QWebEnginePage, QWebEngineProfile
@@ -74,7 +78,8 @@ class ViewDock(QDockWidget):
             self.check.stop()
         elif title.endswith("error") or self.ticks >= 60:
             self.check.stop()
-            self.notice.setText("読み込みが完了しません。表示を確認し、必要に応じてライブを停止して"
+            error = title + " " if title.startswith("WebView2 ") else ""
+            self.notice.setText(error + "読み込みが完了しません。表示を確認し、必要に応じてライブを停止して"
                                 "「外部ブラウザで開く」を選んでください。")
 
     def detach(self):

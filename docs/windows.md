@@ -61,6 +61,18 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tools\windows.ps1 Test
 
 QGIS本体の操作やVR・AR実機試験は含みません。全国地図がない環境ではSDKの実データ試験が1件スキップされます。専用PostGIS・MySQLを使う試験2件は通常のCargoテストの対象外です。別途[開発手順](development.md)を参照してください。
 
+## Windows内蔵3Dビューの検証
+
+`Build` と `Test` はNuGetからWebView2 SDK 1.0.2903.40を取得し、SHA-256を確認して[接続用DLL](../qgis/windows/webview.cpp)をMSVCでビルドします。ZIPにはx64用DLLとライセンス文書が入ります。実行環境には[WebView2ランタイム](https://developer.microsoft.com/microsoft-edge/webview2/)が必要です。QGISがDLLを読み込んでいる間は置換できないため、再ビルド前にQGISを終了してください。
+
+QGIS本体で通常表示とライブ表示を確かめるには、ビルド後に以下を実行してください。QGISのパスは環境に合わせて変更します。
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\qgis\windows\test.ps1 -Qgis "C:\Program Files\QGIS 3.44.1\bin\qgis-bin.exe"
+```
+
+テストはZIPを展開して専用プロファイルでQGISを起動し、2層の表示、間隔変更、ウィンドウサイズへの追従、ドックを閉じた後のライブ停止を確認します。画面キャプチャとログは `qgis\build\webview-test-*` に残ります。
+
 ## ツールの選択とトラブル対処
 
 - **pnpm** はCorepack経由で11.29.2を実行し、ロックファイルを固定してインストールします。`corepack.cmd` が見つからない場合はNode.js 24のインストール内容とPATHを確認してください。
