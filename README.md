@@ -2,9 +2,25 @@
 
 **日本語** · [English](README.en.md) · [セキュリティ報告](SECURITY.md) · [初回プレビューの配布物と制約](RELEASE_NOTES.md)
 
-Amenonu は、QGISで作った地形や地物、時空間集計の結果を、ブラウザーやVR・ARで表示するための開発ツール群です。QGIS上で高低差を調べ、同じ範囲をSceneとして書き出し、Webアプリで表示・共有できます。
+**Amenonu（アメノヌ）は、さまざまな地理空間データをXR・VR・ARアプリで活用するためのオープンソースのTypeScript SDKです。**
 
-![Amenonuの機能紹介とQGISの地形断面](docs/images/overview.png)
+PLATEAUの3D都市モデルやPMTilesの地図に、標高データや観測点を重ねられます。例えば、卓上で街全体を見渡し、気になる場所に降りて歩行者の視点で建物の高さや地形を確かめるアプリを作れます。
+
+![Amenonu SDKで3Dの街に交通データを重ねた都市ラボ](docs/images/overview.png)
+
+## 手元のデータをXRアプリに組み込む
+
+[SDKの導入とコード例](sdk/docs/quickstart.md#自分のアプリに組み込む)から始められます。SDKはThree.js、MapLibre GL JS、WebXRを使い、QGISをインストールせずに利用できます。
+
+| データ | SDKでの使い方 |
+| --- | --- |
+| PLATEAU | 建物の3Dモデルを読み込み、表示する詳細度を切り替える |
+| PMTiles | 地図アーカイブから表示範囲のタイルを読み込む |
+| 数値標高モデル（DEM） | 標高タイルから地形を描き、[地形断面を確認する](sdk/docs/sections.md) |
+| GeoJSON | 道路、施設、区域などの点・線・面を[地図に重ねる](sdk/docs/api.md) |
+| 点群・時系列データ | [都市ラボ](sdk/docs/city-lab.md)でXYZ・XYZRGBの点群を表示し、時刻ごとの観測値を比較する |
+
+DM（数値地形図）などの測量成果もXRで使いやすくすることを目指しています。現在、DMファイルを直接読み込む機能はありません。地物をGeoJSONなどに変換し、座標系を確認してからSDKに渡します。
 
 ## まずブラウザーで試す
 
@@ -38,7 +54,9 @@ pnpm dev
 
 合成データを使ったデスクトップ画面です。[画像の出典と再撮影方法](docs/images/README.md)も参照してください。
 
-## QGISからアプリへ
+## QGISを使った地図デザインと連携
+
+QGISプラグインは、地図データをXRアプリにつなぐためのツールの一つです。QGISでレイヤーや表示スタイルを調整し、データと設定をまとめてアプリに渡したいときに使います。
 
 1. [プラグインをビルドして導入](qgis/USAGE.md#ビルドと検証)し、DEMと背景を選択します。[標高計測と断面](qgis/USAGE.md#標高計測と地形断面)で対象範囲を確認します。
 2. [Sceneを書き出し](qgis/SCENE.md)ます。単体の地図はZIPで受け渡せます。広域は解像度別に分割できます。
@@ -48,8 +66,8 @@ pnpm dev
 
 | ディレクトリ | 役割 |
 | --- | --- |
-| [sdk/](sdk/README.md) | TypeScript製の地図SDK、WebXRサンプル、[公開API](sdk/docs/api.md) |
-| [qgis/](qgis/README.md) | QGISプラグインと3Dビューアー |
+| [sdk/](sdk/README.md) | XR・VR・AR向けの地理空間SDK、WebXRサンプル、[公開API](sdk/docs/api.md) |
+| [qgis/](qgis/README.md) | QGISでの3DプレビューとScene書き出し用プラグイン |
 | [spatial/](spatial/README.md) | Rust製の空間集計エンジンとCLI |
 | [tools/scene-delivery/](tools/scene-delivery/README.md) | 版別配信、認証、共同作業ルーム |
 | [spec/](spec/) | [Grid](spec/grid/README.md)、[Cube](spec/cube/README.md)、[Scene草案](spec/scene/README.md)、[QGIS通信仕様案](spec/protocol/protocol.md) |

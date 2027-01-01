@@ -2,9 +2,25 @@
 
 [日本語](README.md) · **English** · [Security](SECURITY.md) · [Development guide (Japanese)](docs/development.md) · [First preview downloads and limitations](RELEASE_NOTES.md)
 
-Amenonu brings QGIS terrain, vector layers and time series into interactive 3D maps. Inspect an elevation profile in QGIS, export the same area as a Scene, then open it on a desktop or a WebXR device. The browser SDK uses TypeScript, Three.js and MapLibre GL JS. Rust handles spatial aggregation and Scene delivery.
+**Amenonu is an open-source TypeScript SDK for building XR, VR and AR applications with geospatial data.**
 
-![Amenonu overview with a terrain profile in the QGIS viewer](docs/images/overview.png)
+Combine 3D buildings from PLATEAU with PMTiles maps, elevation data and field observations. Let users explore a city on a tabletop, then move down to street level to see how buildings and terrain shape the view.
+
+![Amenonu City Lab displaying traffic observations on a 3D map](docs/images/overview.png)
+
+## Bring your data into an XR app
+
+Start with the [SDK installation and code sample](sdk/docs/quickstart.md#自分のアプリに組み込む). The SDK uses Three.js, MapLibre GL JS and WebXR. You can use it independently of QGIS.
+
+| Data | What you can build |
+| --- | --- |
+| PLATEAU | Load 3D buildings and switch levels of detail. |
+| PMTiles | Read tiles for the visible area from a map archive. |
+| Digital elevation models (DEM) | Render terrain from elevation tiles and inspect [cross-sections](sdk/docs/sections.md). |
+| GeoJSON | [Overlay points, lines and polygons](sdk/docs/api.md) for facilities, roads and boundaries. |
+| Point clouds and time series | Display XYZ or XYZRGB points and compare observations over time in [City Lab](sdk/docs/city-lab.md). |
+
+We aim to make survey data such as Japan’s Digital Mapping (DM) files easier to use in XR. Direct DM import is not available yet. Convert features to a supported format such as GeoJSON and check the coordinate reference system before loading them.
 
 ## Try the sample city
 
@@ -38,7 +54,9 @@ Open [the sample city](http://127.0.0.1:5173/apps/hello/) on the local developme
 
 These screenshots use synthetic data and desktop rendering. Hardware testing is still in progress. Immersive modes require device support for the requested WebXR session and a secure context. Use trusted HTTPS when connecting from another device. See the [device test plan](sdk/docs/xr-validation.md).
 
-## From QGIS to a web app
+## Optional workflow with QGIS
+
+The QGIS plugin is one way to connect map data to XR apps. Use it to choose layers, preview styles and export data together with display settings.
 
 1. **Build the plugin.** Install stable Rust, Python 3, zip and unzip. With the SDK dependencies installed, run the following from the repository root.
 

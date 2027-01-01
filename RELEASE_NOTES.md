@@ -4,7 +4,7 @@ SDK 0.34.0 · QGIS 0.9.6 · Spatial 0.9.0 · Scene delivery 0.34.0
 
 ## English
 
-Inspect terrain in QGIS, export a Scene, and open the same area in a browser. This preview includes terrain profiles, grid and time-series analysis, tiled Scene delivery, shared drawing, and desktop previews of VR and AR controls.
+Amenonu is an open-source TypeScript SDK for building XR, VR and AR apps with geospatial data. Combine PLATEAU buildings, PMTiles maps, elevation tiles, GeoJSON and point clouds. Use the SDK directly or prepare layers and styles in the optional QGIS plugin.
 
 ### Choose a download
 
@@ -26,7 +26,7 @@ The apps include synthetic examples. No national map archives, live servers, or 
 
 ## 日本語
 
-QGISで高低差や地形断面を確認し、同じ地域をSceneとしてブラウザーに渡せる開発版です。格子・時系列の分析、広域地図の分割配信、共同作図に対応しています。
+Amenonuは、さまざまな地理空間データをXR・VR・ARアプリで活用するためのオープンソースのTypeScript SDKです。PLATEAUの建物、PMTilesの地図、標高タイル、GeoJSON、点群を扱えます。SDKを直接利用でき、QGISでレイヤーやスタイルを準備するための連携プラグインも用意しています。
 
 - まず試す場合はXRサンプルZIPを展開し、HTTPSサイトのルートに配置して `/apps/hello/` を開きます。合成都市は全国地図やHMDがなくても表示できます。
 - QGISはプラグイン管理画面からZIPのままインストールします。格子集計に使うSpatial CLIと、共同作業に使う配信CLIは上のコマンドでソースからビルドします。
