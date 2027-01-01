@@ -1,3 +1,4 @@
+import { serveArchive } from "./empty-archive.mjs";
 import { preview } from "vite";
 import { chromium } from "playwright-core";
 import { writeFile } from "node:fs/promises";
@@ -15,6 +16,24 @@ try {
     if (/GL_INVALID|shader error|context lost/i.test(e.text()))
       errors.push(e.text().slice(0, 200));
   });
+  if (!process.env.LIVE) {
+    await p.route("**/data/japan-20260806.json", (r) =>
+      r.fulfill({
+        json: {
+          version: 8,
+          sources: { openmaptiles: { type: "vector" } },
+          layers: [
+            {
+              id: "base",
+              type: "background",
+              paint: { "background-color": "#143345" },
+            },
+          ],
+        },
+      }),
+    );
+    await p.route("**/data/japan-20260806.pmtiles", serveArchive);
+  }
   await p.goto("http://127.0.0.1:4281/?multi&bench&plain&offline&compare&n=2");
   await p.waitForFunction(
     () =>
@@ -48,6 +67,24 @@ try {
   );
   await p.evaluate(() => document.getElementById("clearGeo").click());
   const workerTest = await p.evaluate(async () => {
+    const zLayer = await multi.maps.createGeoLayerAsync(
+      "inputZ",
+      JSON.stringify({
+        type: "MultiPoint",
+        coordinates: [
+          [139, 35, 5],
+          [139, 35, 55],
+        ],
+      }),
+      { zMode: "preserve", verticalDatum: "ellipsoid" },
+    );
+    if (
+      zLayer.origin("0/1").part[0] !== 1 ||
+      zLayer.get("0/1").height.heightM !== 55 ||
+      zLayer.warnings.GENERATED_ID !== 2
+    )
+      throw Error("worker lost height or source");
+    zLayer.dispose();
     const l = await multi.maps.createGeoLayerAsync(
       "workerTest",
       new Blob([
@@ -124,6 +161,60 @@ try {
     document.getElementById("geoStatus").textContent.includes("6677"),
   );
   await p.evaluate(() => document.getElementById("clearGeo").click());
+  const compared = await p.evaluate(() => {
+    const { maps, entries, camera } = multi,
+      map = entries[0].map,
+      view = maps.attachUI().forMap(map);
+    const [lon, lat] = map.displayed.center;
+    const input = {
+      type: "FeatureCollection",
+      features: Array.from({ length: 1200 }, (_, i) => ({
+        type: "Feature",
+        id: String(i),
+        properties: { name: "point" + i },
+        geometry: { type: "Point", coordinates: [lon + i * 0.01, lat] },
+      })),
+    };
+    return [false, true].map((custom) => {
+      const adapter = (v) =>
+        v.features.map((f) => ({
+          feature: {
+            id: f.id,
+            kind: "pin",
+            at: f.geometry.coordinates,
+            label: f.properties.name,
+          },
+          properties: f.properties,
+          origin: { id: f.id, part: [], generated: false },
+        }));
+      const layer = maps.createGeoLayer(
+        "selection",
+        input,
+        custom ? { adapter } : {},
+      );
+      layer.addTo(map);
+      view.update([camera]);
+      const selected = [];
+      const off = view.on("activate", ({ target }) => {
+        if (target.source === layer.id)
+          selected.push(layer.origin(target.id).id);
+      });
+      const ids = view.zones
+        .filter((z) => z.target.source === layer.id)
+        .map((z) => z.target.id);
+      view.activate(
+        { source: layer.id, id: "0" },
+        { id: "test", kind: "keyboard" },
+      );
+      const result = { ids, selected, count: layer.candidateCount(map) };
+      off();
+      layer.dispose();
+      return result;
+    });
+  });
+  assert.deepEqual(compared[0], compared[1]);
+  assert.ok(compared[0].count < 1200 && compared[0].ids.includes("0"));
+  assert.deepEqual(compared[0].selected, ["0"]);
   const rows = await p.evaluate(async () => {
     const { maps, entries, camera } = multi,
       map = entries[0].map;

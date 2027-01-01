@@ -15,7 +15,7 @@ import { coverage } from "../pan.js";
 import { rad } from "../geo.js";
 
 type Shape = Area | Location;
-type V = T.Vector2;
+type V = T.Vector2 & { elevation?: number };
 // Clip each ear against the board and, for DEMs, against the same two
 // triangles as the terrain mesh. All vertices then use the surface sampler.
 function cut(poly: V[], x: number, y: number, c: number) {
@@ -24,7 +24,13 @@ function cut(poly: V[], x: number, y: number, c: number) {
   for (const b of poly) {
     const u = a.x * x + a.y * y - c,
       v = b.x * x + b.y * y - c;
-    if (u < 0 !== v < 0) out.push(a.clone().lerp(b, u / (u - v)));
+    if (u < 0 !== v < 0) {
+      const t = u / (u - v),
+        p: V = a.clone().lerp(b, t);
+      if (a.elevation !== undefined && b.elevation !== undefined)
+        p.elevation = a.elevation + (b.elevation - a.elevation) * t;
+      out.push(p);
+    }
     if (v >= 0) out.push(b);
     a = b;
   }
@@ -39,6 +45,7 @@ export function surfaceTriangles(
   height: Area["height"],
   clipColumn = false,
   elements?: number[],
+  vertexHeightsM?: readonly (readonly number[])[],
 ) {
   const verts: V[][] = [];
   // Place the entire polygon on the same world copy, including holes.
@@ -50,7 +57,10 @@ export function surfaceTriangles(
       const p = pr.anchor({ at }, true)!;
       if (!verts.length && !points.length) first = p.x;
       p.x -= Math.round((p.x - first) / world) * world;
-      points.push(new T.Vector2(p.x, p.z));
+      const point: V = new T.Vector2(p.x, p.z);
+      if (vertexHeightsM)
+        point.elevation = vertexHeightsM[verts.length][points.length];
+      points.push(point);
     }
     verts.push(points);
   }
@@ -70,7 +80,13 @@ export function surfaceTriangles(
       elements.push(next);
       seen.set(p, next);
     }
-    positions.push(p.x, pr.height(p.x, p.y, height) + 0.0009, p.y);
+    const at =
+      p.elevation === undefined
+        ? height
+        : height?.mode === "ellipsoid"
+          ? { mode: "ellipsoid" as const, heightM: p.elevation }
+          : { mode: "surface" as const, offsetM: p.elevation };
+    positions.push(p.x, pr.height(p.x, p.y, at) + 0.0009, p.y);
   };
   function emit(p: V[]) {
     for (let j = 2; j < p.length; j++) {
@@ -311,7 +327,14 @@ export class AreaMesh {
       const pos = column
         ? column.position
         : this.rings.length
-          ? surfaceTriangles(pr, this.rings, height, false, elements)
+          ? surfaceTriangles(
+              pr,
+              this.rings,
+              height,
+              false,
+              elements,
+              f.kind === "polygon" ? f.vertexHeightsM : undefined,
+            )
           : new T.Float32BufferAttribute([], 3);
       g.setIndex(elements ?? null);
       g.setAttribute("position", pos);
@@ -374,7 +397,15 @@ export class AreaMesh {
       line.mesh.position.copy(shift);
       line.update(
         pr,
-        { id: f.id, label: f.label, kind: "polyline", path, height },
+        {
+          id: f.id,
+          label: f.label,
+          kind: "polyline",
+          path,
+          height,
+          vertexHeightsM:
+            f.kind === "polygon" ? f.vertexHeightsM?.[i] : undefined,
+        },
         {
           polyline: {
             color,

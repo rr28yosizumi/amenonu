@@ -1,0 +1,4 @@
+id,lon,lat,z,class,code,name
+P01,139,35,5,spot,TEST-P,標高点 A
+P02,139,35,55,spot,TEST-P,標高点 B
+U01,139.001,35.0005,,unknown,TEST-?,未分類

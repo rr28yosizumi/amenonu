@@ -59,7 +59,25 @@ export function normalize(f: Feature) {
       );
     }
     validateArea(f);
-    if (f.kind === "polygon") f = { ...f, rings: f.rings.map(cleanRing) };
+    if (f.kind === "polygon") {
+      const rings = f.rings.map(cleanRing);
+      const z = f.vertexHeightsM;
+      if (z)
+        requireUI(
+          !f.statistic &&
+            !f.editable &&
+            !!f.height &&
+            z.length === rings.length &&
+            z.every(
+              (v, i) =>
+                v.length === rings[i].length &&
+                v.every(Number.isFinite) &&
+                v[0] === v[v.length - 1],
+            ),
+          "BAD_VERTEX_HEIGHTS",
+        );
+      f = { ...f, rings };
+    }
   } else {
     requireUI(
       f.kind === "polyline" &&
@@ -77,6 +95,15 @@ export function normalize(f: Feature) {
         coordinate(p);
         return !i || p[0] !== all[i - 1][0] || p[1] !== all[i - 1][1];
       });
+    if (f.vertexHeightsM)
+      requireUI(
+        !f.editable &&
+          !f.timesMs &&
+          !!f.height &&
+          f.vertexHeightsM.length === f.path.length &&
+          f.vertexHeightsM.every(Number.isFinite),
+        "BAD_VERTEX_HEIGHTS",
+      );
     requireUI(f.path.length >= 2);
   }
   return f;

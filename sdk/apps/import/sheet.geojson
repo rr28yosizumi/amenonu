@@ -1,0 +1,5 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","id":"S01","properties":{"class":"sheet","code":"TEST-F","name":"合成図郭 01"},"geometry":{"type":"Polygon","coordinates":[[[138.998,34.999],[139.002,34.999],[139.002,35.001],[138.998,35.001],[138.998,34.999]]]}},
+{"type":"Feature","id":"C01","properties":{"class":"contour","code":"TEST-C","name":"等高線","height_m":25},"geometry":{"type":"LineString","coordinates":[[138.998,34.9994],[139,35],[139.002,35.0002]]}},
+{"type":"Feature","id":"N01","properties":{"class":"annotation","code":"TEST-N","name":"架空の丘","rotation_deg":15},"geometry":{"type":"Point","coordinates":[138.999,35.0004]}}
+]}

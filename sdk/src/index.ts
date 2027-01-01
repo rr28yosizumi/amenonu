@@ -61,6 +61,9 @@ export {
   type GeoLayer,
   type GeoLayerOptions,
   type GeoItem,
+  type GeoInputOptions,
+  type GeoOrigin,
+  type GeoWarnings,
 } from "./geo-layer.js";
 export { gridCells, type GridSpec } from "./grid.js";
 export {

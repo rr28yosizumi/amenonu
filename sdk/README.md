@@ -1,4 +1,6 @@
-# Amenonu 0.34.0
+# Amenonu 0.35.0
+
+[地理データの持ち込み](docs/input.md) ・ [実機試験票](docs/input-devices.md)
 
 WebGL 2、WebXR、MapLibre GL JS、Three.jsによる地図SDKとサンプル。現段階は実機検証前の開発版。UnityやUnreal Engineは不要。
 

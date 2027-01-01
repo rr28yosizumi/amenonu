@@ -8,7 +8,17 @@ export function rewriteArchive(
   const copy = structuredClone(style);
   const src = copy.sources[source.source ?? "openmaptiles"];
   if (!src || !(src.type === "vector" || src.type === "raster")) {
-    if (missing === "throw") throw Error("STYLE_SOURCE");
+    if (missing === "throw")
+      throw Error(
+        "STYLE_SOURCE " +
+          (source.source ?? "openmaptiles") +
+          "; set source to one of " +
+          JSON.stringify(
+            Object.keys(copy.sources).filter((k) =>
+              ["vector", "raster"].includes(copy.sources[k].type),
+            ),
+          ),
+      );
   } else if (missing === "throw" || src.url?.startsWith("pmtiles://./"))
     src.url =
       "pmtiles://" + new URL(source.archive, globalThis.document?.baseURI).href;

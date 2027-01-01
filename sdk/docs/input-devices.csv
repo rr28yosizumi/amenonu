@@ -1,0 +1,5 @@
+sdk,class,mode,status,revision,model,os,browser,runtime,gpu,hz,power,maps,run,json_file,fps,p95_ms,late_frames,thermal,unsupported_reason,permission_retry,resume_s,reentry,selected_of_10,wrong_ids,height_order,horizontal_mm,vertical_mm,resume_drift_mm,notes
+0.35.0,standalone,VR,untested,,,,,,,,,,,,,,,,,,,,,,,,,,
+0.35.0,standalone,AR,untested,,,,,,,,,,,,,,,,,,,,,,,,,,
+0.35.0,pc-hmd,VR,untested,,,,,,,,,,,,,,,,,,,,,,,,,,
+0.35.0,mobile,AR,untested,,,,,,,,,,,,,,,,,,,,,,,,,,

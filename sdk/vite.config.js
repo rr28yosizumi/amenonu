@@ -4,6 +4,12 @@ export default ({ mode }) => ({
   publicDir: mode === "hello" ? false : "public",
   resolve: {
     alias: {
+      "amenonu/input": fileURLToPath(
+        new URL("./src/input.ts", import.meta.url),
+      ),
+      "amenonu/geo": fileURLToPath(
+        new URL("./src/geo-api.ts", import.meta.url),
+      ),
       "amenonu/collaboration": fileURLToPath(
         new URL("./src/collaboration.ts", import.meta.url),
       ),
@@ -36,6 +42,7 @@ export default ({ mode }) => ({
         ...(mode === "hello"
           ? {}
           : { index: "index.html", field: "field.html" }),
+        import: "apps/import/index.html",
         hello: "apps/hello/index.html",
         wide: "apps/wide/index.html",
         lab: "apps/lab/index.html",

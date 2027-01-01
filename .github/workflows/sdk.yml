@@ -38,4 +38,8 @@ jobs:
       - run: pnpm test:browser table-lifecycle
       - run: pnpm test:browser xr
       - run: pnpm build:hello
+      - run: pnpm test:browser import
+      - run: pnpm test:browser geo-tiles
+        env:
+          RESULT: ${{ runner.temp }}/geo-tiles.json
       - run: pnpm test:browser xr-walk

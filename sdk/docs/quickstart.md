@@ -1,4 +1,6 @@
-# 目的別クイックスタート · 0.34
+# 目的別クイックスタート · 0.35
+
+[地理データの持ち込み](input.md) ・ [実機試験票](input-devices.md)
 
 [機能別ガイド](README.md) ・ [実機確認](xr-validation.md)
 
@@ -27,7 +29,7 @@ pnpm dev
 pnpm build:sdk
 pnpm pack
 # 利用側のプロジェクトで実行。パスは実際の保存先に合わせる
-pnpm add /path/to/amenonu-0.34.0.tgz three@0.188.0 maplibre-gl@5.24.0
+pnpm add /path/to/amenonu-0.35.0.tgz three@0.188.0 maplibre-gl@5.24.0
 pnpm add -D @types/three@0.188.0 @types/webxr@0.5.24
 ```
 
