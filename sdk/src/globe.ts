@@ -307,8 +307,19 @@ class HiddenMap {
     // camera was captured at its render (a newer render would have
     // replaced this.frame first), so image and frame stay one generation.
     // Copying here, throttled by the caller's interval and skipped while
-    // idle, is the only write to the staging canvas.
-    this.stagingContext.drawImage(this.map.getCanvas(), 0, 0);
+    // idle, is the only write to the staging canvas. "copy" replaces every
+    // pixel including transparent ones; the default source-over would keep
+    // the previous frame wherever the new frame is transparent.
+    const canvas = this.map.getCanvas();
+    if (
+      this.staging.width !== canvas.width ||
+      this.staging.height !== canvas.height
+    ) {
+      this.staging.width = canvas.width;
+      this.staging.height = canvas.height;
+    }
+    this.stagingContext.globalCompositeOperation = "copy";
+    this.stagingContext.drawImage(canvas, 0, 0);
     this.texture.needsUpdate = true;
     return this.frame;
   }

@@ -208,6 +208,66 @@
       race.dispose();
       raceRenderer.domElement.remove();
 
+      // Transparent frame must fully replace the previous one in staging:
+      // no background layer, move from the red marker to empty ocean at
+      // 120 degrees; the red must not linger as an afterimage. Also resize
+      // the hidden map so staging dimensions have to follow.
+      const transparentStyle = {
+        ...markerStyle,
+        layers: markerStyle.layers.filter((l) => l.id !== "bg"),
+      };
+      const clear = await createGlobe({
+        style: transparentStyle,
+        container: host,
+        center: [0, 0],
+        zoom: 2,
+        textureSize: 1024,
+        pixelRatio: 1,
+        atmosphere: false,
+        autoUpdate: false,
+        updateIntervalMs: 0,
+      });
+      await clear.ready;
+      const clearRenderer = new T.WebGLRenderer({ antialias: false });
+      clearRenderer.setSize(200, 200);
+      document.body.append(clearRenderer.domElement);
+      const clearScene = new T.Scene();
+      clearScene.add(clear.object);
+      const clearPixel = () => {
+        clearRenderer.render(clearScene, camera);
+        const gl3 = clearRenderer.getContext();
+        const p = new Uint8Array(4);
+        gl3.readPixels(100, 100, 1, 1, gl3.RGBA, gl3.UNSIGNED_BYTE, p);
+        return [...p];
+      };
+      const clearRendered = () =>
+        new Promise((resolve) => clear.nativeMap.once("render", resolve));
+      clear.update();
+      const clearOut = { aPixel: clearPixel() };
+      let clearPending = clearRendered();
+      clear.setView({ center: [120, 0] });
+      await clearPending;
+      await wait(100);
+      clear.update();
+      clearOut.bPixel = clearPixel();
+      clearOut.bCenter = clear.state.center;
+      const container = clear.nativeMap.getContainer();
+      container.style.width = "512px";
+      container.style.height = "512px";
+      clearPending = clearRendered();
+      clear.nativeMap.resize();
+      await clearPending;
+      await wait(100);
+      clear.update();
+      clearOut.resizedPixel = clearPixel();
+      clearOut.resizedCanvas = [
+        clear.nativeMap.getCanvas().width,
+        clear.nativeMap.getCanvas().height,
+      ];
+      out.transparent = clearOut;
+      clear.dispose();
+      clearRenderer.domElement.remove();
+
       // Staging copy cost at the default 2048x2048 backing size.
       const copySource = document.createElement("canvas");
       copySource.width = copySource.height = 2048;

@@ -77,6 +77,25 @@ try {
     Math.abs(r.race.cCenter[0] - 60) < 0.01,
     `C center ${r.race.cCenter}`,
   );
+  // Transparent B frame fully replaces A: no red afterimage at 120 degrees,
+  // also after the hidden map (and staging) is resized.
+  assert.ok(
+    r.transparent.aPixel[0] > 200,
+    `transparent A pixel ${r.transparent.aPixel}`,
+  );
+  assert.ok(
+    r.transparent.bPixel[0] < 60,
+    `transparent B kept red afterimage: ${r.transparent.bPixel}`,
+  );
+  assert.ok(
+    Math.abs(r.transparent.bCenter[0] - 120) < 0.01,
+    `transparent B center ${r.transparent.bCenter}`,
+  );
+  assert.deepEqual(r.transparent.resizedCanvas, [512, 512]);
+  assert.ok(
+    r.transparent.resizedPixel[0] < 60,
+    `resized frame kept red afterimage: ${r.transparent.resizedPixel}`,
+  );
   console.log("globe browser checks passed");
 } finally {
   await browser.close();
