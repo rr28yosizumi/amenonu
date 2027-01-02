@@ -19,6 +19,11 @@ const fmt = (n) =>
   n === null
     ? "欠損"
     : n.toLocaleString("ja-JP", { maximumSignificantDigits: 6 });
+const ribbonModes = {
+  relative: "地表相対高",
+  absolute: "絶対標高",
+  z: "頂点Z（標高）",
+};
 const world = 40075016.68557849;
 function frame(items) {
   const ring = items.flatMap((i) =>
@@ -410,16 +415,36 @@ async function draw() {
       const geom = { point: "ポイント", line: "ライン", polygon: "ポリゴン" }[
         list[0].kind
       ];
-      el("grid").textContent = geom + " · QGISシンボル";
-      el("metric").textContent = v.caption;
+      const deck = list[0].ribbon;
+      el("grid").textContent = deck
+        ? "リボン · " + ribbonModes[deck.mode]
+        : geom + " · QGISシンボル";
+      el("metric").textContent =
+        deck && list.length === 1
+          ? "幅員 " +
+            fmt(deck.width) +
+            " m · 厚み " +
+            fmt(deck.thickness) +
+            " m"
+          : v.caption;
       el("summary").textContent = v.rows.toLocaleString() + " 地物";
       el("opacity").value = v.opacity;
       el("percent").textContent = v.opacity + "%";
       el("height").textContent =
-        "高さ " +
-        fmt(list.reduce((m, c) => Math.min(m, c.height), Infinity)) +
+        (deck ? "上面 " : "高さ ") +
+        fmt(
+          list.reduce(
+            (m, c) => Math.min(m, c.ribbon?.low ?? c.height),
+            Infinity,
+          ),
+        ) +
         " – " +
-        fmt(list.reduce((m, c) => Math.max(m, c.height), -Infinity)) +
+        fmt(
+          list.reduce(
+            (m, c) => Math.max(m, c.ribbon?.high ?? c.height),
+            -Infinity,
+          ),
+        ) +
         " m";
       el("legend").replaceChildren();
       const counts = new Map();
@@ -557,6 +582,7 @@ async function draw() {
   const ground = groundLayer(
     map,
     () => {
+      // The index evaluates absolute height bounds against the current DEM.
       profile.set(view);
       redraw(true);
       if (entries.length) stack.refresh();
@@ -691,6 +717,22 @@ async function draw() {
             " m = " +
             fmt(groundM + c.height) +
             " m");
+      if (c.ribbon) {
+        const r = c.ribbon;
+        const height =
+          r.low === r.high ? fmt(r.low) : fmt(r.low) + " ～ " + fmt(r.high);
+        el("pick").textContent =
+          v.name +
+          " · 幅員 " +
+          fmt(r.width) +
+          " m · 厚み " +
+          fmt(r.thickness) +
+          " m · " +
+          ribbonModes[r.mode] +
+          " " +
+          height +
+          " m";
+      }
       if (live && el("link").checked) choose(v, id);
       return;
     }

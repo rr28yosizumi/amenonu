@@ -129,6 +129,7 @@ export function groundLayer(map, onChange, key, camera) {
           samples: data.samples,
           pixels: data.pixels,
           cells: Math.sqrt(values.length) - 1,
+          absolute: (m) => ((m - centre) * scale) / view.span,
           low: ((data.range[0] - centre) * scale) / view.span,
           high: ((data.range[1] - centre) * scale) / view.span,
           at: (p) => elevation(values, p.x / coverage, p.y / coverage),

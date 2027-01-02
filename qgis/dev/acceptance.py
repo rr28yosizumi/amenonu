@@ -502,6 +502,62 @@ class Test(QObject):
         d = self.dock
         d.refresh()
         d.analyses.clear()
+        bridge = make("LineStringZ", "高架", [(f"LINESTRING Z ({x-200} {y} 12,{x} {y+80} 24,{x+200} {y} 16)", 12.5, None)])
+        yield from self.wait(lambda: bridge in self.canvas.layers(), "load bridge")
+        d.refresh()
+        d.layers.setCurrentIndex(d.layers.findData(bridge.id()))
+        assert d.kind.isEnabled()
+        d.kind.setCurrentIndex(d.kind.findData("ribbon"))
+        d.width_field.setCurrentIndex(d.width_field.findData("meters"))
+        d.depth_field.setCurrentIndex(d.depth_field.findData("zone"))
+        d.deck_depth.setValue(1.234567)
+        d.road_width.setValue(12.345678)
+        for mode, level in (("relative", 7.543219), ("absolute", -2.543219), ("z", 0)):
+            d.ribbon_mode.setCurrentIndex(d.ribbon_mode.findData(mode))
+            d.title.setText("高架 · " + d.ribbon_mode.currentText())
+            d.deck_height.setValue(level)
+            d.add_analysis()
+        saved = list(d.plans())
+        d.save_plans()
+        d.analyses.clear()
+        d.restore_plans()
+        assert len(saved) == 3 and list(d.plans()) == saved
+        d.analyses.setCurrentRow(1)
+        assert d.recipe() == saved[1][0]
+        assert d.road_width.value() == 12.345678
+        assert d.deck_depth.value() == 1.234567
+        assert d.deck_height.value() == -2.543219
+        self.delivered = None
+        d.run.click()
+        yield from self.wait(lambda: not d.job, "manual ribbons")
+        assert self.delivered, d.status.text()
+        html = self.delivered.read_text(encoding="utf8")
+        layers = json.loads(re.search(r'id="payload">(.*?)</script>',html).group(1))["layers"]
+        decks = [v["dataset"]["cells"][0]["ribbon"] for v in layers]
+        assert [r["low"] for r in decks] == [7.543219, -2.543219, 12], decks
+        assert decks[2]["high"] == 24
+        assert all(r["width"] == 12.5 and r["thickness"] == 1.234567 for r in decks)
+        shutil.copyfile(self.delivered, out/"ribbon.html")
+        QDesktopServices.setUrlHandler("http", self.capture)
+        try:
+            d.live_button.click()
+        finally:
+            QDesktopServices.unsetUrlHandler("http")
+        assert d.live, d.status.text()
+        def widths():
+            return [v["dataset"]["cells"][0]["ribbon"]["width"] for v in d.live.cached.values()]
+        yield from self.wait(lambda: len(d.live.cached) == 3 or d.live.errors, "live ribbons")
+        assert widths() == [12.5]*3, d.live.errors
+        assert bridge.startEditing()
+        assert bridge.changeAttributeValue(next(bridge.getFeatures()).id(), 0, 8.75)
+        yield from self.wait(lambda: widths() == [8.75]*3 or d.live.errors, "live deck width")
+        assert not d.live.errors, d.live.errors
+        d.live_button.click()
+        assert bridge.rollBack()
+        d.analyses.clear()
+        self.project.removeMapLayer(bridge.id())
+        d.refresh()
+        report["checks"].append("ribbon settings, attributes, NULL fallback and LineStringZ")
         for layer in [blocks, roads, points, points]:
             d.layers.setCurrentIndex(d.layers.findData(layer.id()))
             d.visible.setChecked(True)

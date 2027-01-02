@@ -5,7 +5,7 @@ from time import monotonic
 
 from qgis.PyQt.QtCore import QObject, QTimer, pyqtSignal
 from qgis.core import (QgsCoordinateReferenceSystem, QgsCoordinateTransform, QgsFeatureRequest,
-                       QgsGeometry, QgsPointXY, QgsProject, QgsRectangle, QgsRenderContext, Qgis, QgsSymbolLayer, NULL)
+                       QgsGeometry, QgsWkbTypes, QgsPointXY, QgsProject, QgsRectangle, QgsRenderContext, Qgis, QgsSymbolLayer, NULL)
 
 from .source import apply_time_filter
 
@@ -127,6 +127,17 @@ def originals(layer, canvas, plan, window, ids, token):
         request.setFilterRect(from_geo.transformBoundingBox(tile))
     kind = {Qgis.GeometryType.Point:"point", Qgis.GeometryType.Line:"line",
             Qgis.GeometryType.Polygon:"polygon"}[layer.geometryType()]
+    ribbon = plan.get("ribbon")
+    mode = ribbon["mode"] if ribbon else "relative"
+    if ribbon:
+        if kind != "line":
+            raise ValueError("リボンにはラインレイヤーを指定してください。")
+        if mode == "z" and not QgsWkbTypes.hasZ(layer.wkbType()):
+            raise ValueError("頂点ZにはZ座標を持つラインが必要です。")
+        numeric = {f.name() for f in layer.fields() if f.isNumeric()}
+        for field in (ribbon["widthField"], ribbon["thicknessField"]):
+            if field and field not in numeric:
+                raise ValueError(f"リボンの数値列 {field} を再設定してください。")
     render = QgsRenderContext.fromMapSettings(settings)
     render.setExpressionContext(layer.createExpressionContext())
     if layer.renderer() is None:
@@ -155,8 +166,9 @@ def originals(layer, canvas, plan, window, ids, token):
                     value = feature[plan["field"]]
                     if value is not None and value != NULL:
                         height = float(value)
-                if not math.isfinite(height) or height < 0 or height > 100000:
-                    raise ValueError(f"地物 {feature.id()} の高さは0〜100,000 mで指定してください。")
+                minimum = -100000 if mode == "absolute" else 0
+                if not minimum <= height <= 100000:
+                    raise ValueError(f"地物 {feature.id()} の高さは{minimum}〜100,000 mで指定してください。")
                 geom.convertToStraightSegment()
                 vertices = geom.constGet().nCoordinates()
                 if vertices > MAX_VERTICES:
@@ -180,9 +192,28 @@ def originals(layer, canvas, plan, window, ids, token):
                 obj = json.loads(geom.asJson(10))
                 multi = obj["type"].startswith("Multi")
                 coords = obj["coordinates"]
-                yield feature.id(), dict(id=token(feature.id()), kind=kind, height=height,
-                    parts=coords if multi else [coords], vertices=vertices,
-                    style=appearance)
+                parts = coords if multi else [coords]
+                cell = dict(id=token(feature.id()), kind=kind, height=height,
+                            parts=parts, vertices=vertices, style=appearance)
+                if ribbon:
+                    deck = cell["ribbon"] = dict(mode=mode, low=height, high=height)
+                    for key, label in (("width", "幅員"), ("thickness", "厚み")):
+                        field = ribbon[key + "Field"]
+                        value = feature[field] if field else None
+                        size = ribbon[key] if value is None or value == NULL else float(value)
+                        if not 0 <= size <= 100000 or (key == "width" and not size):
+                            raise ValueError(f"地物 {feature.id()} の{label}が範囲外です。")
+                        deck[key] = size
+                    if mode == "z":
+                        low, high = math.inf, -math.inf
+                        for part in parts:
+                            for pt in part:
+                                if (len(pt) < 3 or not isinstance(pt[2], (int, float))
+                                        or not -100000 <= pt[2] <= 100000):
+                                    raise ValueError(f"地物 {feature.id()} の頂点Zを確認してください。")
+                                low, high = min(low, pt[2]), max(high, pt[2])
+                        deck.update(low=low, high=high)
+                yield feature.id(), cell
         finally:
             iterator.close()
     finally:

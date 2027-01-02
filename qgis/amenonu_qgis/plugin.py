@@ -9,7 +9,7 @@ from qgis.PyQt.QtCore import QSettings, Qt, QUrl
 from qgis.PyQt.QtGui import QDesktopServices
 from qgis.PyQt.QtWidgets import (QCheckBox, QComboBox, QDockWidget, QFileDialog,
                                  QFormLayout, QLabel, QLineEdit, QPushButton,
-                                 QSpinBox, QWidget, QTabWidget)
+                                 QSpinBox, QDoubleSpinBox, QWidget, QTabWidget)
 try:
     from qgis.PyQt.QtGui import QAction
 except ImportError:
@@ -18,7 +18,7 @@ from qgis.PyQt.QtWidgets import (QHBoxLayout, QListWidget, QListWidgetItem,
                                  QScrollArea, QVBoxLayout)
 from qgis.core import QgsProject
 
-from .core import METHODS, PALETTES, GRIDS, grid_config, config, render_scene, validate_plan
+from .core import METHODS, PALETTES, GRIDS, RIBBON_MODES, grid_config, config, render_scene, validate_plan
 from .job import Job, probe, cancel_probe
 from .cube import cube_config, instant, validate_axes
 from datetime import datetime, timezone
@@ -103,6 +103,7 @@ class Dock(QDockWidget):
         for combo, choices in ((self.methods, METHODS), (self.kind, GRIDS), (self.palette, PALETTES)):
             for key, label in choices.items():
                 combo.addItem(label, key)
+        self.kind.addItem("リボン（道路・橋梁）", "ribbon")
         for size in (250, 500, 1000):
             self.mesh.addItem(f"{size} m", size)
 
@@ -157,10 +158,37 @@ class Dock(QDockWidget):
         form.addRow("数値列", self.fields)
         form.addRow("配色", self.palette)
         form.addRow("最大表示高", self.height)
+        self.ribbon_mode = QComboBox()
+        for key, label in RIBBON_MODES.items():
+            self.ribbon_mode.addItem(label, key)
+        self.ribbon_rows = []
+
+        def ribbon_row(label, widget):
+            form.addRow(label, widget)
+            self.ribbon_rows.append((form.labelForField(widget), widget))
+
+        def metres(value, minimum=0):
+            box = QDoubleSpinBox()
+            # Preserve fractional metre settings on restore/edit.
+            box.setDecimals(6)
+            box.setRange(minimum, 100000)
+            box.setValue(value)
+            box.setSuffix(" m")
+            return box
+
+        self.road_width, self.deck_depth = metres(10, 0.000001), metres(1.5)
+        self.width_field, self.depth_field = QComboBox(), QComboBox()
+        ribbon_row("幅員列 (m)", self.width_field)
+        ribbon_row("幅員・欠損時", self.road_width)
+        ribbon_row("厚み列 (m)", self.depth_field)
+        ribbon_row("厚み・欠損時", self.deck_depth)
+        ribbon_row("上面の高さ方式", self.ribbon_mode)
         self.elevation = QComboBox()
         form.addRow("高さ列 (m)", self.elevation)
         self.base_height = number(0, 100000, 0, " m")
         form.addRow("固定高・欠損時", self.base_height)
+        self.deck_height = metres(0)
+        ribbon_row("上面高・欠損時", self.deck_height)
         self.options = [(form.labelForField(c), c) for c in
                         (self.methods, self.fields, self.palette, self.height, self.elevation, self.base_height)]
         self.time_field, self.z_field = QComboBox(), QComboBox()
@@ -250,6 +278,7 @@ class Dock(QDockWidget):
         self.ground_only.toggled.connect(self.update_controls)
         self.layers.currentIndexChanged.connect(self.columns)
         self.methods.currentIndexChanged.connect(self.update_controls)
+        self.ribbon_mode.currentIndexChanged.connect(self.show_grid)
         self.kind.currentIndexChanged.connect(self.show_grid)
         self.analyses.currentRowChanged.connect(self.edit_selected)
         self.analyses.itemChanged.connect(self.update_controls)
@@ -272,7 +301,7 @@ class Dock(QDockWidget):
 
     def show_axes(self, *_):
         for axis, label, control in self.axis_rows:
-            show = self.kind.currentData() != "original" and (
+            show = self.kind.currentData() not in ("original", "ribbon") and (
                 not axis or bool((self.time_field if axis == "time" else self.z_field).currentData()))
             label.setVisible(show)
             control.setVisible(show)
@@ -283,8 +312,16 @@ class Dock(QDockWidget):
             label.setVisible(key == self.kind.currentData())
             control.setVisible(key == self.kind.currentData())
         original = self.kind.currentData() == "original"
+        ribbon = self.kind.currentData() == "ribbon"
+        mode = self.ribbon_mode.currentData()
+        self.deck_height.setMinimum(-100000 if mode == "absolute" else 0)
+        for label, control in self.ribbon_rows:
+            show = ribbon and (control is not self.deck_height or mode != "z")
+            label.setVisible(show)
+            control.setVisible(show)
         for label, control in self.options:
-            show = original == (control in (self.elevation, self.base_height))
+            show = (control is self.elevation and mode != "z") if ribbon else (
+                original == (control in (self.elevation, self.base_height)))
             label.setVisible(show)
             control.setVisible(show)
         self.update_controls()
@@ -374,24 +411,33 @@ class Dock(QDockWidget):
                     if combo is self.time_field or f.isNumeric():
                         combo.addItem(f.name(), f.name())
             combo.setCurrentIndex(max(0, combo.findData(old_axis)))
-        old_height = self.elevation.currentData()
-        self.elevation.clear()
-        self.elevation.addItem("固定高", None)
-        for i in range(self.fields.count()):
-            field = self.fields.itemText(i)
-            self.elevation.addItem(field, field)
-        if old_height:
-            self.elevation.setCurrentIndex(max(0, self.elevation.findData(old_height)))
+        for combo, fixed in ((self.elevation, "固定高"), (self.width_field, "固定幅"),
+                             (self.depth_field, "固定厚")):
+            previous = combo.currentData()
+            combo.clear()
+            combo.addItem(fixed, None)
+            for i in range(self.fields.count()):
+                field = self.fields.itemText(i)
+                combo.addItem(field, field)
+            combo.setCurrentIndex(max(0, combo.findData(previous)))
         single = supports(layer)
-        self.kind.setEnabled(single)
+        line = False
         if not single and drawable(layer):
+            from qgis.core import Qgis
+            line = layer.geometryType() == Qgis.GeometryType.Line
+        self.kind.setEnabled(single or line)
+        for i in range(self.kind.count()):
+            key = self.kind.itemData(i)
+            enabled = key == "original" or (line if key == "ribbon" else single)
+            self.kind.model().item(i).setEnabled(enabled)
+        if drawable(layer) and not self.kind.model().item(self.kind.currentIndex()).isEnabled():
             self.kind.setCurrentIndex(self.kind.findData("original"))
         if self.fields.findText(old) >= 0:
             self.fields.setCurrentText(old)
         self.update_controls()
 
     def update_controls(self, *_):
-        numeric = self.kind.currentData() != "original" and self.methods.currentData() != "count"
+        numeric = self.kind.currentData() not in ("original", "ribbon") and self.methods.currentData() != "count"
         self.fields.setEnabled(numeric)
         self.editor.setEnabled(not self.job and not self.live)
         self.external.setEnabled(self.can_embed and not self.job and not self.live)
@@ -410,11 +456,20 @@ class Dock(QDockWidget):
 
     def recipe(self):
         layer = self.layer()
-        if self.kind.currentData() == "original" and drawable(layer):
-            return dict(source=layer.id(), name=self.title.text().strip() or layer.name(),
+        if self.kind.currentData() in ("original", "ribbon") and drawable(layer):
+            plan = dict(source=layer.id(), name=self.title.text().strip() or layer.name(),
                         method="original", field=self.elevation.currentData(), grid=grid_config("original"),
                         visible=self.visible.isChecked(), palette="lagoon",
                         height=self.base_height.value(), opacity=self.opacity.value())
+            if self.kind.currentData() == "ribbon":
+                mode = self.ribbon_mode.currentData()
+                plan["ribbon"] = dict(mode=mode, width=self.road_width.value(),
+                    thickness=self.deck_depth.value(), widthField=self.width_field.currentData(),
+                    thicknessField=self.depth_field.currentData())
+                plan["height"] = self.deck_height.value() if mode != "z" else 0
+                if mode == "z":
+                    plan["field"] = None
+            return plan
         if not supports(layer):
             raise ValueError("点レイヤーを選択してください。")
         method = self.methods.currentData()
@@ -458,6 +513,8 @@ class Dock(QDockWidget):
         if "axes" in plan:
             kind += (" · 時系列" if "time" in plan["axes"] else "") + (" · Voxel" if "z" in plan["axes"] else "")
         item.setText(f'{plan["name"]}  ·  {kind}  ·  {METHODS.get(plan["method"], plan["field"] or "固定高")}')
+        if "ribbon" in plan:
+            item.setText(f'{plan["name"]}  ·  リボン  ·  {RIBBON_MODES[plan["ribbon"]["mode"]]}')
         item.setToolTip(f'{plan["source"]} / {plan["field"] or kind}')
         if row is None:
             self.analyses.addItem(item)
@@ -552,13 +609,22 @@ class Dock(QDockWidget):
             self.thickness.setValue(z["step"])
         if plan["method"] == "original":
             self.elevation.setCurrentIndex(max(0, self.elevation.findData(plan["field"])))
-            self.base_height.setValue(plan["height"])
+            if "ribbon" in plan:
+                r = plan["ribbon"]
+                self.ribbon_mode.setCurrentIndex(self.ribbon_mode.findData(r["mode"]))
+                self.deck_height.setValue(plan["height"])
+                self.road_width.setValue(r["width"])
+                self.deck_depth.setValue(r["thickness"])
+                for combo, key in ((self.width_field, "widthField"), (self.depth_field, "thicknessField")):
+                    combo.setCurrentIndex(max(0, combo.findData(r[key])))
+            else:
+                self.base_height.setValue(plan["height"])
         else:
             self.methods.setCurrentIndex(self.methods.findData(plan["method"]))
         if plan["field"]:
             self.fields.setCurrentIndex(self.fields.findText(plan["field"]))
         grid = plan["grid"]
-        self.kind.setCurrentIndex(self.kind.findData(grid["type"]))
+        self.kind.setCurrentIndex(self.kind.findData("ribbon" if "ribbon" in plan else grid["type"]))
         if grid["type"] == "square":
             self.center.setText(", ".join(map(str, grid["center"])))
             self.size.setValue(grid["size"])
@@ -569,7 +635,8 @@ class Dock(QDockWidget):
             self.resolution.setValue(grid["resolution"])
         self.visible.setChecked(plan["visible"])
         self.palette.setCurrentIndex(self.palette.findData(plan["palette"]))
-        self.height.setValue(plan["height"])
+        if "ribbon" not in plan:
+            self.height.setValue(plan["height"])
         self.opacity.setValue(plan["opacity"])
         self.update_controls()
 
@@ -720,6 +787,8 @@ class Dock(QDockWidget):
             return
         try:
             plans = self.prepare()
+            if (export or wide) and any("ribbon" in p for p in plans):
+                raise ValueError("Scene書き出しはリボン未対応です。対象を外すか原形に変更してください。")
             if wide and any(p["method"] != "original" for p in plans):
                 raise ValueError("広域配信は背景・DEM・原形に対応します。格子・時空間集計を外してください。")
             if export:
@@ -897,7 +966,7 @@ class Dock(QDockWidget):
             caption = (p["field"] + " · " if p["field"] else "") + METHODS.get(p["method"], "原形")
             self.results.append(dict(dataset=data, name=p["name"], caption=caption,
                                      rows=job.count-job.outside, outside=job.outside,
-                                     palette=p["palette"], height=p["height"], opacity=p["opacity"]))
+                                     palette=p["palette"], height=0 if "ribbon" in p else p["height"], opacity=p["opacity"]))
             if self.scene_request and p["method"] == "original":
                 self.results[-1]["labelSource"] = (p["source"], job.reverse)
             if self.queue:

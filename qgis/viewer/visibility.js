@@ -1,3 +1,4 @@
+import { deckLevel } from "./ribbon.js";
 import { Box3, Frustum, Matrix4, Vector3 } from "@three";
 import { pointsOf, projector } from "./original.js";
 
@@ -23,6 +24,26 @@ export function spatialIndex(records, view) {
       const p = project(pair);
       box.expandByPoint(new Vector3(p.x, 0, p.y));
     }
+    if (item.ribbon) {
+      const deck = item.ribbon;
+      box.expandByScalar(deck.width / view.span);
+      if (deck.mode === "relative") {
+        box.min.y = (deck.low - deck.thickness) / view.span;
+        box.max.y = deck.high / view.span;
+        return { box, item, order };
+      }
+      // Store absolute elevations in metres. Transform them in the query,
+      // so a DEM or relief change does not require rebuilding the tree.
+      // The box's y interval contains only terrain-relative items.
+      box.min.y = Infinity;
+      box.max.y = -Infinity;
+      return {
+        box,
+        item,
+        order,
+        absolute: { low: deck.low, high: deck.high, depth: deck.thickness },
+      };
+    }
     const pad = item.kind
       ? (Math.max(4, item.style.width || 0) + (item.style.stroke?.[1] || 0)) /
         768
@@ -40,13 +61,27 @@ export function spatialIndex(records, view) {
   });
   function build(list) {
     const box = new Box3();
-    for (const row of list) box.union(row.box);
-    if (list.length <= 32) return { box, list };
+    let absolute;
+    for (const row of list) {
+      box.union(row.box);
+      if (row.absolute) {
+        const a = row.absolute;
+        absolute = absolute
+          ? {
+              low: Math.min(absolute.low, a.low),
+              high: Math.max(absolute.high, a.high),
+              depth: Math.max(absolute.depth, a.depth),
+            }
+          : a;
+      }
+    }
+    if (list.length <= 32) return { box, absolute, list };
     const axis = box.max.x - box.min.x > box.max.z - box.min.z ? "x" : "z";
     list.sort((a, b) => a.box.min[axis] - b.box.min[axis]);
     const mid = list.length >> 1;
     return {
       box,
+      absolute,
       left: build(list.slice(0, mid)),
       right: build(list.slice(mid)),
     };
@@ -55,7 +90,7 @@ export function spatialIndex(records, view) {
   return (frustum, offset) => {
     const found = [],
       test = new Box3();
-    function visible(box) {
+    function visible({ box, absolute }) {
       if (
         box.min.x > 0.5 ||
         box.max.x < -0.5 ||
@@ -66,12 +101,25 @@ export function spatialIndex(records, view) {
       test.copy(box);
       test.min.y += offset + (view.ground?.low ?? 0);
       test.max.y += offset + (view.ground?.high ?? 0);
+      if (absolute) {
+        test.min.y = Math.min(
+          test.min.y,
+          deckLevel(view, absolute.low) - absolute.depth / view.span + offset,
+        );
+        test.max.y = Math.max(
+          test.max.y,
+          deckLevel(view, absolute.high) + offset,
+        );
+      }
+      // Round-off at a deck boundary must not cull a touching surface.
+      test.min.y -= 1e-9;
+      test.max.y += 1e-9;
       return frustum.intersectsBox(test);
     }
     function visit(node) {
-      if (!visible(node.box)) return;
+      if (!visible(node)) return;
       if (node.list) {
-        for (const row of node.list) if (visible(row.box)) found.push(row);
+        for (const row of node.list) if (visible(row)) found.push(row);
       } else {
         visit(node.left);
         visit(node.right);

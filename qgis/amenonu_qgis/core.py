@@ -8,6 +8,7 @@ METHODS = {"count": "件数", "sum": "合計", "mean": "平均", "min": "最小"
 
 
 PALETTES = {"lagoon": "青緑", "sunset": "夕焼け", "forest": "森林", "violet": "紫"}
+RIBBON_MODES = {"relative": "地表相対高", "absolute": "絶対標高", "z": "頂点Z（標高）"}
 GRIDS = {"h3": "H3", "square": "正方形", "jis-mesh": "標準地域メッシュ", "original": "原形（QGISシンボル）"}
 
 
@@ -92,12 +93,26 @@ def validate_plan(p):
     if "axes" in p:
         from .cube import cube_config
         cube_config(p)
-    if set(p) - {"axes"} != {"name", "source", "method", "grid", "palette", "opacity", "height", "visible", "field"}:
+    if set(p) - {"axes", "ribbon"} != {"name", "source", "method", "grid", "palette", "opacity", "height", "visible", "field"}:
         raise ValueError("不明な分析設定です。")
     grid = p["grid"]
     canonical = grid_config(grid["type"], grid.get("resolution"), grid.get("size"),
                             grid.get("center"), grid.get("rings"))
     original = grid["type"] == "original"
+    minimum = 0
+    if "ribbon" in p:
+        r = p["ribbon"]
+        if (not original or "axes" in p or not isinstance(r, dict)
+                or set(r) != {"mode", "width", "thickness", "widthField", "thicknessField"}
+                or r["mode"] not in tuple(RIBBON_MODES)
+                or any(v is not None and (not isinstance(v, str) or not v)
+                       for v in (r["widthField"], r["thicknessField"]))
+                or any(type(r[k]) not in (int, float) for k in ("width", "thickness"))
+                or not 0 < r["width"] <= 100000 or not 0 <= r["thickness"] <= 100000
+                or (r["mode"] == "z" and (p["field"] or p["height"]))):
+            raise ValueError("リボンの設定を確認してください。")
+        if r["mode"] == "absolute":
+            minimum = -100000
     valid_column = isinstance(p["field"], str) and bool(p["field"])
     if p["method"] == "count":
         valid_column = p["field"] is None
@@ -106,7 +121,7 @@ def validate_plan(p):
     if (grid != canonical or not all(isinstance(p[k], str) and p[k] for k in ("name", "source"))
             or (p["method"] != "original" if original else p["method"] not in METHODS) or p["palette"] not in PALETTES
             or not isinstance(p["visible"], bool)
-            or not isinstance(p["height"], int) or not 0 <= p["height"] <= 100000
+            or type(p["height"]) not in ((int, float) if "ribbon" in p else (int,)) or not minimum <= p["height"] <= 100000
             or not isinstance(p["opacity"], int) or not 0 <= p["opacity"] <= 100
             or not valid_column):
         raise ValueError("分析設定を確認してください。")

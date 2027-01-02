@@ -1,3 +1,4 @@
+import { ribbonMesh } from "./ribbon.js";
 import { boardClip } from "./xr.js";
 import { coverage } from "@sdk/pan.js";
 import {
@@ -152,6 +153,17 @@ export function originalMesh(map, v, view, selection, records, lod, budget) {
         color = fill;
         level = undefined;
         if (c.kind === "line") {
+          if (c.ribbon) {
+            level = 0;
+            let path = part.map((coord) => {
+              const point = project(coord);
+              if (c.ribbon.mode === "z") point.z = coord[2];
+              return point;
+            });
+            if (c.ribbon.mode === "relative") path = drape(path);
+            ribbonMesh(path, c.ribbon, view, vertex, face);
+            continue;
+          }
           anchor(project(part[0]));
           outline(
             drape(part.map(project)),
@@ -258,6 +270,10 @@ export function originalMesh(map, v, view, selection, records, lod, budget) {
   geom.setIndex(indices);
   const material = new MeshBasicMaterial({
     vertexColors: true,
+    // Keep flush decks visible without changing the measured altitude.
+    polygonOffset: !!records[0]?.ribbon,
+    polygonOffsetFactor: -1,
+    polygonOffsetUnits: -1,
     side: DoubleSide,
     transparent: true,
     clippingPlanes: boardClip,
