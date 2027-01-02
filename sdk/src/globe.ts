@@ -16,6 +16,9 @@ import {
   type Vec3,
 } from "./globe-math.js";
 import { validateSun } from "./solar.js";
+import { attribution, type Attribution } from "./attribution.js";
+
+export type { Attribution } from "./attribution.js";
 
 export type { GlobeBounds, HandoffState } from "./globe-math.js";
 export {
@@ -55,6 +58,10 @@ export interface GlobeOptions {
   autoUpdate?: boolean;
   /** Element that hosts the hidden maps. Defaults to document.body. */
   container?: HTMLElement;
+  /**
+   * Extra credit text. The hidden maps show no attribution control, so the
+   * host must display `getAttributions()` itself.
+   */
   attribution?: string;
   mapOptions?: Omit<
     ml.MapOptions,
@@ -444,6 +451,24 @@ export async function createGlobe(options: GlobeOptions) {
       emit("select", result);
       emit("change", state());
       return result;
+    },
+    /**
+     * Credits the host must display: the `attribution` option plus each
+     * style source's attribution. Read after `ready` (or a style change),
+     * since sources arrive with the style.
+     */
+    getAttributions(): readonly Attribution[] {
+      const out = new Map<string, Attribution>();
+      const add = (value?: string) => {
+        if (!value) return;
+        const item = attribution("basemap", value);
+        if (item.text) out.set(item.text, item);
+      };
+      add(options.attribution);
+      const sources = front.map.getStyle()?.sources ?? {};
+      for (const source of Object.values(sources))
+        add((source as { attribution?: string }).attribution);
+      return [...out.values()];
     },
     /** Emit the tabletop handoff state now, regardless of zoom. */
     requestHandoff() {
