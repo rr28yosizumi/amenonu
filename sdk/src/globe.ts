@@ -204,9 +204,16 @@ class HiddenMap {
   readonly map: ml.Map;
   readonly texture: T.CanvasTexture;
   private element: HTMLDivElement;
+  private staging: HTMLCanvasElement;
+  private stagingContext: CanvasRenderingContext2D;
   // A frame is only uploadable after MapLibre actually rendered it. The
   // camera captured at that render travels with the canvas content, so the
   // texture and the coordinate state applied from it are one generation.
+  // The texture reads a staging canvas that is written only inside
+  // upload(): MapLibre may render a newer frame into its own canvas after
+  // upload() set needsUpdate but before Three.js draws, and that frame
+  // must not leak into the published image whose state/pick still describe
+  // the previous generation.
   dirty = false;
   frame: RenderedFrame | undefined;
   idle = false;
@@ -267,7 +274,18 @@ class HiddenMap {
     this.map.on("style.load", () => {
       this.map.setProjection({ type: "globe" });
     });
-    this.texture = new T.CanvasTexture(this.map.getCanvas());
+    const canvas = this.map.getCanvas();
+    this.staging = document.createElement("canvas");
+    this.staging.width = canvas.width;
+    this.staging.height = canvas.height;
+    const context = this.staging.getContext("2d");
+    if (!context) {
+      this.map.remove();
+      this.element.remove();
+      throw new Error("Globe staging canvas is unavailable");
+    }
+    this.stagingContext = context;
+    this.texture = new T.CanvasTexture(this.staging);
     this.texture.colorSpace = T.SRGBColorSpace;
     this.texture.anisotropy = 4;
   }
@@ -285,6 +303,12 @@ class HiddenMap {
   upload() {
     if (!this.dirty || !this.frame) return undefined;
     this.dirty = false;
+    // Synchronous copy: the map canvas still holds exactly the frame whose
+    // camera was captured at its render (a newer render would have
+    // replaced this.frame first), so image and frame stay one generation.
+    // Copying here, throttled by the caller's interval and skipped while
+    // idle, is the only write to the staging canvas.
+    this.stagingContext.drawImage(this.map.getCanvas(), 0, 0);
     this.texture.needsUpdate = true;
     return this.frame;
   }
@@ -293,6 +317,8 @@ class HiddenMap {
     const context = this.map.getCanvas().getContext("webgl2");
     this.map.remove();
     this.texture.dispose();
+    this.staging.width = 0;
+    this.staging.height = 0;
     this.element.remove();
     context?.getExtension("WEBGL_lose_context")?.loseContext();
   }

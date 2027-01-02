@@ -45,6 +45,38 @@ try {
   assert.equal(r.limited.ready, false);
   assert.equal(r.limited.handoffs, 0);
   assert.notEqual(r.pickSelection?.[0], 99, "pick result aliases state");
+  // A->B->C: after publishing B and rendering C without update, the drawn
+  // pixel, state, pick and handoff must all still describe B (green, 30).
+  assert.ok(
+    r.race.aPixel[0] > 200 && r.race.aPixel[1] < 60,
+    `A pixel ${r.race.aPixel}`,
+  );
+  assert.ok(Math.abs(r.race.aPick[0]) < 1, `A pick ${r.race.aPick}`);
+  assert.ok(
+    r.race.bPixel[1] > 200 && r.race.bPixel[0] < 60 && r.race.bPixel[2] < 60,
+    `B pixel leaked C generation: ${r.race.bPixel}`,
+  );
+  assert.ok(
+    Math.abs(r.race.bCenter[0] - 30) < 0.01,
+    `B center ${r.race.bCenter}`,
+  );
+  assert.ok(Math.abs(r.race.bPick[0] - 30) < 1, `B pick ${r.race.bPick}`);
+  assert.ok(
+    Math.abs(r.race.bHandoffSelection[0] - 30) < 1,
+    `B handoff selection ${r.race.bHandoffSelection}`,
+  );
+  assert.ok(
+    Math.abs(r.race.bHandoffCenter[0] - 30) < 0.01,
+    `B handoff center ${r.race.bHandoffCenter}`,
+  );
+  assert.ok(
+    r.race.cPixel[2] > 200 && r.race.cPixel[1] < 60,
+    `C pixel ${r.race.cPixel}`,
+  );
+  assert.ok(
+    Math.abs(r.race.cCenter[0] - 60) < 0.01,
+    `C center ${r.race.cCenter}`,
+  );
   console.log("globe browser checks passed");
 } finally {
   await browser.close();

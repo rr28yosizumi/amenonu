@@ -41,7 +41,7 @@ globe.dispose();
 状態モデルは `center` / `zoom` / `bounds` / `selection` / `time` / `handoffReady`。zoomが閾値（`handoffZoom`、既定8）以上になると `handoff` イベントで受け渡し状態（中心、範囲、zoom、選択地点、時刻）を通知する。`requestHandoff()` で任意の時点でも発行できる。卓上地図を開く処理は呼び出し側の責務。
 
 - 実地図が正本。中心緯度はMapLibreの上限85.051129°で、zoomは `mapOptions` の `minZoom`/`maxZoom` で制限され、SDK状態は制限後の実値を採用する。入力の有限性と範囲は事前検証し、不正値は `RangeError` で拒否する。
-- `state`・`pick`・シェーダーは、MapLibreが実際に描画した最後のフレーム（同じ世代）を表す。`setView()` 直後の未描画カメラは状態に現れない。`ready` は表・裏両方の隠し地図が一度idleになったことを意味する。
+- `state`・`pick`・シェーダーは、公開済みの同じ世代を表す。テクスチャは更新時にステージングcanvasへコピーした確定画像を読み、その後にMapLibreが次フレームを描いても、Three.jsの描画前に公開画像だけが新しくなることはない。`setView()` 直後の未描画カメラは状態に現れない。`ready` は表・裏両方の隠し地図が一度idleになったことを意味する。
 - `bounds` が日付変更線をまたぐ場合は `west > east` で表す（例: west 170、east -170）。利用側は `[west, 180] ∪ [-180, east]` として扱う。全経度を覆う場合は `[-180, 180]`。
 - 隠し地図のカメラは回転・傾き・paddingなしに固定する。`mapOptions` の `bearing` / `pitch` / `padding` は未対応で、指定すると `RangeError` になる。
 

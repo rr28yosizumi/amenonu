@@ -121,6 +121,104 @@
       out.pickSelection = limited.state.selection;
       limited.dispose();
 
+      // A->B->C generation race: publish B, let MapLibre render C without
+      // globe.update(), then draw. The displayed pixel, state, pick and
+      // handoff must all still describe B; the next update moves to C.
+      const markerStyle = {
+        version: 8,
+        sources: {
+          markers: {
+            type: "geojson",
+            data: {
+              type: "FeatureCollection",
+              features: [
+                [0, "red"],
+                [30, "green"],
+                [60, "blue"],
+              ].map(([lng, name]) => ({
+                type: "Feature",
+                properties: { name },
+                geometry: { type: "Point", coordinates: [lng, 0] },
+              })),
+            },
+          },
+        },
+        layers: [
+          { id: "bg", type: "background", paint: { "background-color": "#ffffff" } },
+          ...["red", "green", "blue"].map((name) => ({
+            id: "marker-" + name,
+            type: "circle",
+            source: "markers",
+            filter: ["==", ["get", "name"], name],
+            paint: {
+              "circle-radius": 60,
+              "circle-color":
+                name === "red" ? "#ff0000" : name === "green" ? "#00ff00" : "#0000ff",
+            },
+          })),
+        ],
+      };
+      const race = await createGlobe({
+        style: markerStyle,
+        container: host,
+        center: [0, 0],
+        zoom: 2,
+        textureSize: 1024,
+        pixelRatio: 1,
+        atmosphere: false,
+        autoUpdate: false,
+        updateIntervalMs: 0,
+      });
+      await race.ready;
+      const raceRenderer = new T.WebGLRenderer({ antialias: false });
+      raceRenderer.setSize(200, 200);
+      document.body.append(raceRenderer.domElement);
+      const raceScene = new T.Scene();
+      raceScene.add(race.object);
+      const centerPixel = () => {
+        raceRenderer.render(raceScene, camera);
+        const gl2 = raceRenderer.getContext();
+        const p = new Uint8Array(4);
+        gl2.readPixels(100, 100, 1, 1, gl2.RGBA, gl2.UNSIGNED_BYTE, p);
+        return [...p];
+      };
+      const rendered = () =>
+        new Promise((resolve) => race.nativeMap.once("render", resolve));
+      race.update();
+      const raceOut = { aPixel: centerPixel(), aPick: race.pick(ray)?.at };
+      let pending = rendered();
+      race.setView({ center: [30, 0] });
+      await pending;
+      await wait(100);
+      race.update(); // publish B; Three.js has not drawn it yet
+      pending = rendered();
+      race.setView({ center: [60, 0] });
+      await pending;
+      await wait(100);
+      // No race.update(): the next draw must still show B (green).
+      raceOut.bPixel = centerPixel();
+      raceOut.bCenter = race.state.center;
+      raceOut.bPick = race.pick(ray)?.at;
+      raceOut.bHandoffSelection = race.requestHandoff().selection;
+      raceOut.bHandoffCenter = race.requestHandoff().center;
+      race.update();
+      raceOut.cPixel = centerPixel();
+      raceOut.cCenter = race.state.center;
+      out.race = raceOut;
+      race.dispose();
+      raceRenderer.domElement.remove();
+
+      // Staging copy cost at the default 2048x2048 backing size.
+      const copySource = document.createElement("canvas");
+      copySource.width = copySource.height = 2048;
+      copySource.getContext("2d").fillRect(0, 0, 2048, 2048);
+      const copyTarget = document.createElement("canvas");
+      copyTarget.width = copyTarget.height = 2048;
+      const copyContext = copyTarget.getContext("2d");
+      const copyStart = performance.now();
+      for (let i = 0; i < 20; i++) copyContext.drawImage(copySource, 0, 0);
+      out.stagingCopyMs = (performance.now() - copyStart) / 20;
+
       // Create/dispose repetition leaves no DOM behind.
       for (let i = 0; i < 10; i++) {
         const g = await createGlobe({ style, container: host, autoUpdate: false });
