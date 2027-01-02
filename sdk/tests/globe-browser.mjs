@@ -96,6 +96,26 @@ try {
     r.transparent.resizedPixel[0] < 60,
     `resized frame kept red afterimage: ${r.transparent.resizedPixel}`,
   );
+  // Runtime resize: marker at 15 degrees must move with the new center
+  // (-10) instead of staying at the pre-resize pixel, and pick through
+  // its displayed pixel must return ~15 degrees.
+  assert.ok(r.resize.beforeX > 0, `marker missing before resize`);
+  assert.ok(
+    r.resize.afterX > r.resize.beforeX + 10,
+    `marker did not move after resize+setView: ${r.resize.beforeX} -> ${r.resize.afterX}`,
+  );
+  assert.ok(
+    Math.abs(r.resize.center[0] + 10) < 0.01,
+    `resize center ${r.resize.center}`,
+  );
+  assert.ok(
+    Math.abs(r.resize.handoffCenter[0] + 10) < 0.01,
+    `resize handoff center ${r.resize.handoffCenter}`,
+  );
+  assert.ok(
+    Math.abs(r.resize.markerPick[0] - 15) < 2,
+    `pick at displayed marker ${r.resize.markerPick} != ~15`,
+  );
   console.log("globe browser checks passed");
 } finally {
   await browser.close();

@@ -115,21 +115,26 @@ uniform mat3 uFrame;
 uniform mat3 uFrameBack;
 uniform float uDisc;      // disc radius in CSS pixels
 uniform float uDiscBack;
+// Per-hemisphere projection size: front and back hidden maps may be
+// resized independently (nativeMap exposes the front one), so each
+// published frame carries its own CSS size and camera distance.
 uniform float uCamera;    // camera distance to the disc surface, CSS pixels
-uniform float uSize;      // hidden canvas size, CSS pixels
+uniform vec2 uSize;       // hidden canvas CSS size
+uniform float uCameraBack;
+uniform vec2 uSizeBack;
 uniform vec3 uSun;        // geographic space
 uniform float uDayNight;  // 0 off, 1 on
 uniform float uGraticule;
 uniform float uAtmosphere;
 const float PI = 3.141592653589793;
 
-vec3 sampleDisc(sampler2D tex, vec3 g, mat3 frame, float disc) {
+vec3 sampleDisc(sampler2D tex, vec3 g, mat3 frame, float disc, float camera, vec2 size) {
   vec3 local = vec3(dot(g, frame[0]), dot(g, frame[1]), dot(g, frame[2]));
   // MapLibre draws the globe with a perspective camera, not orthographic:
   // match its projection so displayed features and pick() agree.
-  float depth = uCamera + disc * (1.0 - local.z);
-  float scale = uCamera * disc / depth / uSize;
-  vec2 uv = vec2(0.5 + local.x * scale, 0.5 + local.y * scale);
+  float depth = camera + disc * (1.0 - local.z);
+  float scale = camera * disc / depth;
+  vec2 uv = vec2(0.5 + local.x * scale / size.x, 0.5 + local.y * scale / size.y);
   // At high zoom the disc outgrows the canvas and only a cap is drawn.
   // Fade to deep ocean outside it instead of clamping into streaks; the
   // detailed region belongs to the tabletop after handoff.
@@ -144,10 +149,10 @@ void main() {
   float cosC = dot(g, uFrame[2]);
   vec3 color;
   if (cosC >= 0.0 || uHasBack < 0.5) {
-    color = sampleDisc(uFront, g, uFrame, uDisc);
+    color = sampleDisc(uFront, g, uFrame, uDisc, uCamera, uSize);
     if (cosC < 0.0) color *= 0.25; // no backside texture: dim placeholder
   } else {
-    color = sampleDisc(uBack, g, uFrameBack, uDiscBack);
+    color = sampleDisc(uBack, g, uFrameBack, uDiscBack, uCameraBack, uSizeBack);
   }
   float lng = atan(g.x, g.z);
   float lat = asin(clamp(g.y, -1.0, 1.0));
@@ -198,6 +203,15 @@ function frameMatrix(center: Point) {
 interface RenderedFrame {
   center: Point;
   zoom: number;
+  // Canvas dimensions at render time. The projection uniforms and the
+  // GPU texture allocation must move with the frame: resizing the hidden
+  // map (nativeMap.resize(), setPixelRatio()) changes both, and applying
+  // a new image with the old size would put displayed features and pick
+  // in different generations.
+  cssWidth: number;
+  cssHeight: number;
+  pixelWidth: number;
+  pixelHeight: number;
 }
 
 class HiddenMap {
@@ -260,9 +274,14 @@ class HiddenMap {
     this.map.on("error", (e) => onError(e.error));
     const capture = () => {
       const c = this.map.getCenter();
+      const canvas = this.map.getCanvas();
       this.frame = {
         center: [normalizeLng(c.lng), clampCenterLat(c.lat)],
         zoom: this.map.getZoom(),
+        cssWidth: canvas.clientWidth,
+        cssHeight: canvas.clientHeight,
+        pixelWidth: canvas.width,
+        pixelHeight: canvas.height,
       };
       this.dirty = true;
     };
@@ -302,7 +321,6 @@ class HiddenMap {
 
   upload() {
     if (!this.dirty || !this.frame) return undefined;
-    this.dirty = false;
     // Synchronous copy: the map canvas still holds exactly the frame whose
     // camera was captured at its render (a newer render would have
     // replaced this.frame first), so image and frame stay one generation.
@@ -312,12 +330,28 @@ class HiddenMap {
     // the previous frame wherever the new frame is transparent.
     const canvas = this.map.getCanvas();
     if (
+      canvas.width !== this.frame.pixelWidth ||
+      canvas.height !== this.frame.pixelHeight ||
+      canvas.clientWidth !== this.frame.cssWidth ||
+      canvas.clientHeight !== this.frame.cssHeight
+    ) {
+      // Resized after this frame rendered (the canvas was cleared): wait
+      // for the render at the new size instead of publishing a cleared
+      // or mismatched image under the old frame's metadata.
+      this.dirty = true;
+      return undefined;
+    }
+    if (
       this.staging.width !== canvas.width ||
       this.staging.height !== canvas.height
     ) {
       this.staging.width = canvas.width;
       this.staging.height = canvas.height;
+      // A resized staging canvas needs a fresh GPU allocation; uploading
+      // into the old allocation would keep sampling the previous size.
+      this.texture.dispose();
     }
+    this.dirty = false;
     this.stagingContext.globalCompositeOperation = "copy";
     this.stagingContext.drawImage(canvas, 0, 0);
     this.texture.needsUpdate = true;
@@ -436,7 +470,9 @@ export async function createGlobe(options: GlobeOptions) {
         value: discRadiusPixels(zoom, backCenterOf(center)[1]),
       },
       uCamera: { value: cameraDistancePixels(size) },
-      uSize: { value: size },
+      uSize: { value: new T.Vector2(size, size) },
+      uCameraBack: { value: cameraDistancePixels(size) },
+      uSizeBack: { value: new T.Vector2(size, size) },
       uSun: { value: new T.Vector3(0, 0, 1) },
       uDayNight: { value: 0 },
       uGraticule: { value: options.graticule ? 1 : 0 },
@@ -482,6 +518,8 @@ export async function createGlobe(options: GlobeOptions) {
       zoom = frame.zoom;
       uniforms.uFrame.value = frameMatrix(center);
       uniforms.uDisc.value = discRadiusPixels(zoom, center[1]);
+      uniforms.uSize.value.set(frame.cssWidth, frame.cssHeight);
+      uniforms.uCamera.value = cameraDistancePixels(frame.cssHeight);
       const ready = handoffReady(zoom, threshold);
       emit("change", state());
       if (ready && !wasReady) emit("handoff", handoffState());
@@ -491,6 +529,8 @@ export async function createGlobe(options: GlobeOptions) {
     function applyBackFrame(frame: RenderedFrame) {
       uniforms.uFrameBack.value = frameMatrix(frame.center);
       uniforms.uDiscBack.value = discRadiusPixels(frame.zoom, frame.center[1]);
+      uniforms.uSizeBack.value.set(frame.cssWidth, frame.cssHeight);
+      uniforms.uCameraBack.value = cameraDistancePixels(frame.cssHeight);
     }
 
     function requestView(nextCenter: Point, nextZoom: number) {

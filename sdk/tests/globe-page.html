@@ -268,6 +268,98 @@
       clear.dispose();
       clearRenderer.domElement.remove();
 
+      // Runtime resize of the hidden map: a non-center marker must stay at
+      // its geographic position after resize + setView, and the pixel,
+      // pick and handoff must agree. Resizing only the staging canvas
+      // (without GPU realloc / projection uniforms) leaves the marker at
+      // the old generation's position.
+      const resizeStyle = {
+        version: 8,
+        sources: {
+          markers: {
+            type: "geojson",
+            data: {
+              type: "FeatureCollection",
+              features: [
+                {
+                  type: "Feature",
+                  properties: {},
+                  geometry: { type: "Point", coordinates: [15, 0] },
+                },
+              ],
+            },
+          },
+        },
+        layers: [
+          { id: "bg", type: "background", paint: { "background-color": "#ffffff" } },
+          {
+            id: "marker",
+            type: "circle",
+            source: "markers",
+            paint: { "circle-radius": 10, "circle-color": "#ff0000" },
+          },
+        ],
+      };
+      const resized = await createGlobe({
+        style: resizeStyle,
+        container: host,
+        center: [0, 0],
+        zoom: 2,
+        textureSize: 1024,
+        pixelRatio: 1,
+        atmosphere: false,
+        autoUpdate: false,
+        updateIntervalMs: 0,
+      });
+      await resized.ready;
+      const resizeRenderer = new T.WebGLRenderer({ antialias: false });
+      resizeRenderer.setSize(400, 400);
+      document.body.append(resizeRenderer.domElement);
+      const resizeScene = new T.Scene();
+      resizeScene.add(resized.object);
+      const redCentroidX = () => {
+        resizeRenderer.render(resizeScene, camera);
+        const gl4 = resizeRenderer.getContext();
+        const row = new Uint8Array(400 * 4);
+        gl4.readPixels(0, 200, 400, 1, gl4.RGBA, gl4.UNSIGNED_BYTE, row);
+        let sum = 0;
+        let count = 0;
+        for (let x = 0; x < 400; x++)
+          if (row[x * 4] > 200 && row[x * 4 + 1] < 80) {
+            sum += x;
+            count++;
+          }
+        return count ? sum / count : -1;
+      };
+      const resizedRendered = () =>
+        new Promise((resolve) => resized.nativeMap.once("render", resolve));
+      resized.update();
+      const resizeOut = { beforeX: redCentroidX() };
+      const resizeContainer = resized.nativeMap.getContainer();
+      resizeContainer.style.width = "512px";
+      resizeContainer.style.height = "512px";
+      let resizePending = resizedRendered();
+      resized.nativeMap.resize();
+      await resizePending;
+      await wait(100);
+      resizePending = resizedRendered();
+      resized.setView({ center: [-10, 0] });
+      await resizePending;
+      await wait(100);
+      resized.update();
+      resizeOut.afterX = redCentroidX();
+      resizeOut.center = resized.state.center;
+      resizeOut.handoffCenter = resized.requestHandoff().center;
+      // Pick through the marker's displayed pixel.
+      const ndc = new T.Vector2((resizeOut.afterX / 400) * 2 - 1, 0);
+      const markerRay = new T.Raycaster();
+      markerRay.setFromCamera(ndc, camera);
+      resizeOut.markerPick = resized.pick(markerRay)?.at;
+      resizeOut.uniformSize = resized.sphere.material.uniforms.uSize?.value;
+      out.resize = resizeOut;
+      resized.dispose();
+      resizeRenderer.domElement.remove();
+
       // Staging copy cost at the default 2048x2048 backing size.
       const copySource = document.createElement("canvas");
       copySource.width = copySource.height = 2048;
