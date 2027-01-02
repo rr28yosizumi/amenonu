@@ -93,6 +93,10 @@
     "./spatial-xr": {
       "types": "./dist/spatial-xr.d.ts",
       "import": "./dist/spatial-xr.js"
+    },
+    "./globe": {
+      "types": "./dist/globe.d.ts",
+      "import": "./dist/globe.js"
     }
   },
   "scripts": {

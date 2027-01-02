@@ -19,6 +19,9 @@ export default ({ mode }) => ({
       "amenonu/field": fileURLToPath(
         new URL("./src/field.ts", import.meta.url),
       ),
+      "amenonu/globe": fileURLToPath(
+        new URL("./src/globe.ts", import.meta.url),
+      ),
       "amenonu/delivery": fileURLToPath(
         new URL("./src/delivery.ts", import.meta.url),
       ),

@@ -2,6 +2,7 @@
 
 ## 0.35.0（未公開）
 
+- [地球儀オブジェクト](docs/globe.md) `amenonu/globe` を追加。MapLibre globe投影（ラベル込み）をThree.js球体へ転送し、複数配置、地点選択、昼夜境界、卓上handoffに対応。Cesiumには依存しない。
 - [入力基盤](docs/input.md) に高さ・元IDの保持、独自アダプターの索引、座標と配信の診断、CSV変換と持ち込みサンプルを追加。従来の2D表示は既定のまま。複合地物は内部キーを分解せず origin で逆引きする。
 - [実機計測手順](docs/input-devices.md) と [DM合成試料](docs/dm.md) を追加。
 

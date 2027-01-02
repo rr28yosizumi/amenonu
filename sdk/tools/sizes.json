@@ -122,5 +122,12 @@
       "proj4",
       "wkt-parser"
     ]
+  },
+  "./globe": {
+    "bytes": 313023,
+    "packages": [
+      "maplibre-gl",
+      "three"
+    ]
   }
 }
