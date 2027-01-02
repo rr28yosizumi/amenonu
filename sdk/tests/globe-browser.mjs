@@ -5,7 +5,15 @@ const server = await (
   await import("vite")
 ).createServer({ server: { host: "127.0.0.1", port: 4191, strictPort: true } });
 await server.listen();
-const browser = await chromium.launch({ headless: true });
+// CI has system Chrome only (no bundled chromium_headless_shell), like the
+// other browser tests; fall back to the bundled build for local runs.
+const launchOptions = {
+  headless: true,
+  args: ["--enable-unsafe-swiftshader"],
+};
+const browser = await chromium
+  .launch({ channel: "chrome", ...launchOptions })
+  .catch(() => chromium.launch(launchOptions));
 try {
   const page = await browser.newPage({ viewport: { width: 800, height: 600 } });
   const errors = [];
