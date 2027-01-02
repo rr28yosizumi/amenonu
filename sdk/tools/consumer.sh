@@ -10,8 +10,11 @@ cd "$dir"
 printf '%s\n' '{"name":"sdk-smoke","private":true,"type":"module"}' > package.json
 flags=--offline; if [ -n "${CI:-}" ]; then flags=--prefer-offline; fi
 pnpm add "$flags" "$pkg" three@0.188.0 maplibre-gl@5.24.0 @types/three@0.188.0 @types/webxr@0.5.24 typescript@7.1.2
-node --input-type=module -e 'for(const name of ["engine","field","scene","ui","input","geo","grid","timeline","diagnostics","ar","scene-loader","delivery","collaboration","spatial-xr"])await import("amenonu/"+name);import.meta.resolve("maplibre-gl/dist/maplibre-gl.css")'
-echo 'import {createField,FieldRig} from "amenonu/field"
+node --input-type=module -e 'for(const name of ["engine","field","scene","ui","input","geo","grid","timeline","diagnostics","ar","scene-loader","delivery","collaboration","spatial-xr","globe"])await import("amenonu/"+name);import.meta.resolve("maplibre-gl/dist/maplibre-gl.css")'
+echo 'import {createGlobe,type Globe} from "amenonu/globe"
+if(typeof createGlobe!=="function")throw Error("Missing createGlobe")
+export const globeDemo=():Promise<Globe>=>createGlobe({style:{version:8,sources:{},layers:[]},center:[138,37],zoom:2})
+import {createField,FieldRig} from "amenonu/field"
 import type {MapObject} from "amenonu/engine"
 import {inspectSource,csvPoints} from "amenonu/input"
 if(!inspectSource(csvPoints(`x,y

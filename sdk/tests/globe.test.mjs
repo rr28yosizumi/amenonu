@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
+  cameraDistancePixels,
+  clampCenterLat,
   daylightFactor,
   discCoords,
   discRadiusPixels,
@@ -9,7 +11,9 @@ import {
   handoffReady,
   localToGeo,
   normalizeLng,
+  perspectiveDiscUv,
   subsolarPoint,
+  validateView,
 } from "../dist/globe-math.js";
 
 const near = (a, b, eps = 1e-6) => Math.abs(a - b) < eps;
@@ -72,9 +76,10 @@ test("handoff threshold and bounds", () => {
   assert.ok(b.south < 39.7 && b.north > 39.7);
   assert.ok(b.east - b.west < 3, "zoom 8 region is local");
   const wide = handoffBounds([138, 37], 2);
-  assert.ok(wide.east - wide.west > 60, "zoom 2 region is continental");
+  const wideWidth = wide.east - wide.west + (wide.west > wide.east ? 360 : 0);
+  assert.ok(wideWidth > 60, "zoom 2 region is continental");
   const edge = handoffBounds([179, 80], 4);
-  assert.ok(edge.east <= 180 && edge.north <= 90 && edge.west <= edge.east);
+  assert.ok(edge.east <= 180 && edge.north <= 90 && edge.west > edge.east);
 });
 
 test("subsolar point follows season and time of day", () => {
@@ -97,4 +102,65 @@ test("daylight factor separates day and night hemispheres", () => {
   assert.ok(terminator > 0.2 && terminator < 0.8);
   // Tokyo is night at 12:00 UTC in March (21:00 JST).
   assert.ok(daylightFactor([139.77, 35.68], noon) < 0.2);
+});
+
+test("perspective disc UV matches MapLibre drawn frame, not orthographic", () => {
+  // Review reproduction: equator center, zoom 2, 1024 CSS px. Orthographic
+  // mapping disagreed with MapLibre project() by 13.49/27.08/42.79 px at
+  // lng 45/60/75; the perspective mapping must land on the drawn frame.
+  const disc = discRadiusPixels(2, 0);
+  const camera = cameraDistancePixels(1024);
+  assert.ok(near(camera, 1536, 1e-6));
+  for (const [lng, orthoDiff] of [
+    [45, 13.49],
+    [60, 27.08],
+    [75, 42.79],
+  ]) {
+    const a = (lng * Math.PI) / 180;
+    const uv = perspectiveDiscUv(
+      [Math.sin(a), 0, Math.cos(a)],
+      disc,
+      camera,
+      1024,
+    );
+    const orthoX = 512 + Math.sin(a) * disc;
+    assert.ok(
+      near(orthoX - uv[0] * 1024, orthoDiff, 0.05),
+      `lng ${lng} perspective correction`,
+    );
+  }
+  const center = perspectiveDiscUv([0, 0, 1], disc, camera, 1024);
+  assert.ok(near(center[0], 0.5) && near(center[1], 0.5));
+});
+
+test("center latitude clamps to the Mercator limit MapLibre uses", () => {
+  assert.equal(clampCenterLat(90), 85.051129);
+  assert.equal(clampCenterLat(-90), -85.051129);
+  assert.equal(clampCenterLat(37), 37);
+  assert.ok(Number.isFinite(discRadiusPixels(2, clampCenterLat(90))));
+});
+
+test("view validation rejects non-finite and out-of-range input", () => {
+  assert.throws(() => validateView([0, 91], 2), RangeError);
+  assert.throws(() => validateView([Number.NaN, 0], 2), RangeError);
+  assert.throws(
+    () => validateView([0, 0], Number.POSITIVE_INFINITY),
+    RangeError,
+  );
+  assert.throws(() => validateView([0, 0], -1), RangeError);
+  validateView([180, 90], 0);
+  validateView(undefined, undefined);
+});
+
+test("handoff bounds wrap across the antimeridian", () => {
+  const wrapped = handoffBounds([179, 0], 4);
+  assert.ok(wrapped.west > wrapped.east, "west > east signals wrap");
+  assert.ok(wrapped.west > 160 && wrapped.east < -160);
+  const plain = handoffBounds([138, 37], 4);
+  assert.ok(plain.west < plain.east);
+  const full = handoffBounds([0, 80], 0);
+  assert.equal(full.west, -180);
+  assert.equal(full.east, 180);
+  const south = handoffBounds([-179, -80], 4);
+  assert.ok(south.west > south.east && south.south >= -90);
 });

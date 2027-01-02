@@ -95,16 +95,20 @@ export interface GlobeBounds {
 }
 
 // Approximate region a tabletop handoff should open: the map span at the
-// state zoom around the center. Longitude width widens toward the poles and
-// clamps at the antimeridian instead of wrapping, so west <= east always.
+// state zoom around the center. Longitude width widens toward the poles.
+// When the region crosses the antimeridian the bounds wrap: west > east
+// (for example west 170, east -170), and consumers must treat the region
+// as [west, 180] union [-180, east]. A span covering every longitude is
+// reported as the full [-180, 180] range instead of wrapping.
 export function handoffBounds(center: Point, zoom: number): GlobeBounds {
   const halfLat = Math.min(90, 90 / 2 ** Math.max(0, zoom - 1)),
     cos = Math.max(0.2, Math.cos(center[1] * rad)),
     halfLng = Math.min(180, halfLat / cos);
+  const full = halfLng >= 180;
   return {
-    west: Math.max(-180, center[0] - halfLng),
+    west: full ? -180 : normalizeLng(center[0] - halfLng),
     south: Math.max(-90, center[1] - halfLat),
-    east: Math.min(180, center[0] + halfLng),
+    east: full ? 180 : normalizeLng(center[0] + halfLng),
     north: Math.min(90, center[1] + halfLat),
   };
 }
@@ -156,4 +160,61 @@ export function daylightFactor(
   const c = dot(geoDirection(at), sunDirectionGeo(time));
   const t = Math.max(0, Math.min(1, (c + softness) / (2 * softness)));
   return t * t * (3 - 2 * t);
+}
+
+// MapLibre clamps the map center to the Mercator latitude limit even in
+// globe projection, so the SDK state adopts the same bound instead of
+// tracking a center the map never reaches.
+export const MAX_CENTER_LAT = 85.051129;
+
+export function clampCenterLat(lat: number) {
+  return Math.max(-MAX_CENTER_LAT, Math.min(MAX_CENTER_LAT, lat));
+}
+
+// MapLibre's default vertical field of view (radians). The hidden maps keep
+// it, so the perspective disc mapping below matches the drawn frame.
+export const MAP_FOV_RADIANS = 0.6435011087932844;
+
+// Camera distance to the disc surface point in CSS pixels, matching
+// MapLibre's cameraToCenterDistance = height / 2 / tan(fov / 2).
+export function cameraDistancePixels(height: number, fov = MAP_FOV_RADIANS) {
+  return height / 2 / Math.tan(fov / 2);
+}
+
+// Perspective disc UV for an object-local direction, matching how MapLibre
+// actually draws the globe: a perspective camera at cameraDistancePixels
+// from the surface point nearest the viewer, disc radius discRadiusPixels.
+// An orthographic mapping (uv = 0.5 + local * disc / size) disagrees with
+// the drawn frame by tens of pixels toward the limb at low zoom.
+export function perspectiveDiscUv(
+  local: Vec3,
+  discRadius: number,
+  cameraDistance: number,
+  size: number,
+): [number, number] {
+  const depth = cameraDistance + discRadius * (1 - local[2]);
+  const scale = (cameraDistance * discRadius) / depth / size;
+  return [0.5 + local[0] * scale, 0.5 + local[1] * scale];
+}
+
+// Input validation shared by createGlobe and setView. Throws RangeError
+// before any resource is allocated or state changes.
+export function validateView(center?: Point, zoom?: number) {
+  if (center !== undefined) {
+    if (
+      !Array.isArray(center) ||
+      center.length !== 2 ||
+      !Number.isFinite(center[0]) ||
+      !Number.isFinite(center[1]) ||
+      Math.abs(center[1]) > 90
+    )
+      throw RangeError("Invalid globe center");
+  }
+  if (zoom !== undefined && (!Number.isFinite(zoom) || zoom < 0 || zoom > 24))
+    throw RangeError("Invalid globe zoom");
+}
+
+export function validatePositive(name: string, value: number | undefined) {
+  if (value !== undefined && (!Number.isFinite(value) || value <= 0))
+    throw RangeError("Invalid globe " + name);
 }

@@ -3,7 +3,8 @@ import ml, { type StyleSpecification } from "maplibre-gl";
 import { EventsOf } from "./events.js";
 import type { Point } from "./geo.js";
 import {
-  clampLat,
+  cameraDistancePixels,
+  clampCenterLat,
   discRadiusPixels,
   geoDirection,
   handoffBounds,
@@ -11,6 +12,8 @@ import {
   localToGeo,
   normalizeLng,
   sunDirectionGeo,
+  validatePositive,
+  validateView,
   type GlobeBounds,
   type HandoffState,
   type Vec3,
@@ -22,10 +25,12 @@ export type { Attribution } from "./attribution.js";
 
 export type { GlobeBounds, HandoffState } from "./globe-math.js";
 export {
+  cameraDistancePixels,
   daylightFactor,
   discCoords,
   geoToLocal,
   localToGeo,
+  perspectiveDiscUv,
   subsolarPoint,
 } from "./globe-math.js";
 
@@ -108,8 +113,10 @@ uniform sampler2D uBack;
 uniform float uHasBack;
 uniform mat3 uFrame;
 uniform mat3 uFrameBack;
-uniform float uDisc;      // disc radius as a fraction of the canvas width
+uniform float uDisc;      // disc radius in CSS pixels
 uniform float uDiscBack;
+uniform float uCamera;    // camera distance to the disc surface, CSS pixels
+uniform float uSize;      // hidden canvas size, CSS pixels
 uniform vec3 uSun;        // geographic space
 uniform float uDayNight;  // 0 off, 1 on
 uniform float uGraticule;
@@ -118,11 +125,15 @@ const float PI = 3.141592653589793;
 
 vec3 sampleDisc(sampler2D tex, vec3 g, mat3 frame, float disc) {
   vec3 local = vec3(dot(g, frame[0]), dot(g, frame[1]), dot(g, frame[2]));
-  vec2 uv = vec2(0.5 + local.x * disc, 0.5 + local.y * disc);
+  // MapLibre draws the globe with a perspective camera, not orthographic:
+  // match its projection so displayed features and pick() agree.
+  float depth = uCamera + disc * (1.0 - local.z);
+  float scale = uCamera * disc / depth / uSize;
+  vec2 uv = vec2(0.5 + local.x * scale, 0.5 + local.y * scale);
   // At high zoom the disc outgrows the canvas and only a cap is drawn.
   // Fade to deep ocean outside it instead of clamping into streaks; the
   // detailed region belongs to the tabletop after handoff.
-  vec2 edge = smoothstep(0.0, 0.04, uv) * smoothstep(1.0, 0.96, uv);
+  vec2 edge = smoothstep(0.0, 0.04, uv) * (1.0 - smoothstep(0.96, 1.0, uv));
   float inside = edge.x * edge.y;
   vec3 drawn = texture2D(tex, clamp(uv, 0.001, 0.999)).rgb;
   return mix(vec3(0.05, 0.14, 0.26), drawn, inside);
@@ -158,6 +169,8 @@ void main() {
     color += vec3(0.35, 0.55, 1.0) * rim * 0.55;
   }
   gl_FragColor = vec4(color, 1.0);
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
 }
 `;
 
@@ -182,11 +195,21 @@ function frameMatrix(center: Point) {
   );
 }
 
+interface RenderedFrame {
+  center: Point;
+  zoom: number;
+}
+
 class HiddenMap {
   readonly map: ml.Map;
   readonly texture: T.CanvasTexture;
   private element: HTMLDivElement;
-  dirty = true;
+  // A frame is only uploadable after MapLibre actually rendered it. The
+  // camera captured at that render travels with the canvas content, so the
+  // texture and the coordinate state applied from it are one generation.
+  dirty = false;
+  frame: RenderedFrame | undefined;
+  idle = false;
 
   constructor(
     host: HTMLElement,
@@ -204,29 +227,45 @@ class HiddenMap {
       size +
       "px";
     host.append(this.element);
-    this.map = new ml.Map({
-      ...options.mapOptions,
-      container: this.element,
-      style: options.style,
-      center,
-      zoom,
-      interactive: false,
-      attributionControl: false,
-      pixelRatio: options.pixelRatio ?? 2,
-      localIdeographFontFamily:
-        options.mapOptions?.localIdeographFontFamily ?? "sans-serif",
-      canvasContextAttributes: {
-        ...options.mapOptions?.canvasContextAttributes,
-        preserveDrawingBuffer: true,
-      },
-    });
+    try {
+      this.map = new ml.Map({
+        ...options.mapOptions,
+        container: this.element,
+        style: options.style,
+        center,
+        zoom,
+        bearing: 0,
+        pitch: 0,
+        interactive: false,
+        attributionControl: false,
+        pixelRatio: options.pixelRatio ?? 2,
+        localIdeographFontFamily:
+          options.mapOptions?.localIdeographFontFamily ?? "sans-serif",
+        canvasContextAttributes: {
+          ...options.mapOptions?.canvasContextAttributes,
+          preserveDrawingBuffer: true,
+        },
+      });
+    } catch (e) {
+      this.element.remove();
+      throw e;
+    }
     this.map.on("error", (e) => onError(e.error));
-    const mark = () => (this.dirty = true);
-    this.map.on("render", mark);
-    this.map.on("idle", mark);
+    const capture = () => {
+      const c = this.map.getCenter();
+      this.frame = {
+        center: [normalizeLng(c.lng), clampCenterLat(c.lat)],
+        zoom: this.map.getZoom(),
+      };
+      this.dirty = true;
+    };
+    this.map.on("render", capture);
+    this.map.on("idle", () => {
+      this.idle = true;
+      capture();
+    });
     this.map.on("style.load", () => {
       this.map.setProjection({ type: "globe" });
-      mark();
     });
     this.texture = new T.CanvasTexture(this.map.getCanvas());
     this.texture.colorSpace = T.SRGBColorSpace;
@@ -234,20 +273,20 @@ class HiddenMap {
   }
 
   jumpTo(center: Point, zoom: number) {
+    // Not dirty yet: the canvas still shows the previous generation until
+    // MapLibre renders the new camera.
     this.map.jumpTo({ center, zoom });
-    this.dirty = true;
   }
 
   setStyle(style: string | StyleSpecification) {
     this.map.setStyle(style);
-    this.dirty = true;
   }
 
   upload() {
-    if (!this.dirty) return false;
+    if (!this.dirty || !this.frame) return undefined;
     this.dirty = false;
     this.texture.needsUpdate = true;
-    return true;
+    return this.frame;
   }
 
   dispose() {
@@ -259,235 +298,337 @@ class HiddenMap {
   }
 }
 
+function validateOptions(options: GlobeOptions) {
+  validateView(options.center, options.zoom);
+  validatePositive("radius", options.radius);
+  validatePositive("textureSize", options.textureSize);
+  validatePositive("pixelRatio", options.pixelRatio);
+  if (
+    options.handoffZoom !== undefined &&
+    (!Number.isFinite(options.handoffZoom) || options.handoffZoom < 0)
+  )
+    throw RangeError("Invalid globe handoffZoom");
+  if (
+    options.updateIntervalMs !== undefined &&
+    (!Number.isFinite(options.updateIntervalMs) || options.updateIntervalMs < 0)
+  )
+    throw RangeError("Invalid globe updateIntervalMs");
+  if (options.dayNight) validateSun({ time: options.dayNight.time });
+  const m = options.mapOptions;
+  if (m) {
+    // The disc mapping assumes an unrotated, untilted, unpadded camera.
+    if (m.bearing || m.pitch || (m as { padding?: unknown }).padding)
+      throw RangeError(
+        "Globe mapOptions bearing/pitch/padding are not supported",
+      );
+    for (const key of ["minZoom", "maxZoom"] as const)
+      if (m[key] !== undefined && !Number.isFinite(m[key]))
+        throw RangeError("Invalid globe mapOptions." + key);
+  }
+}
+
 /**
  * A globe as a tabletop object: a hidden MapLibre globe-projection map
  * (labels included) transferred onto a Three.js sphere. Rotating the globe
  * moves the geographic center; the object itself is placed, tilted and
  * scaled like any other scene object. Work features (drawing, measuring)
  * are out of scope: this exposes state and a tabletop handoff only.
+ *
+ * `state`, `pick` and the shader uniforms always describe the last frame
+ * MapLibre actually rendered (one generation), never a requested camera
+ * whose frame has not arrived yet. The map is the source of truth for
+ * center and zoom: latitude clamps to the Mercator limit and zoom to the
+ * map's min/max, and the SDK state adopts those actual values.
  */
 export async function createGlobe(options: GlobeOptions) {
+  validateOptions(options);
   const events = new EventsOf<GlobeEvents>();
   const emit = events.emit.bind(events);
   const host = options.container ?? document.body;
   const radius = options.radius ?? 0.3;
   const threshold = options.handoffZoom ?? 8;
+  const size = options.textureSize ?? 1024;
+  // Displayed generation (what the texture and pick describe).
   let center: Point = [
     normalizeLng(options.center?.[0] ?? 138),
-    clampLat(options.center?.[1] ?? 37),
+    clampCenterLat(options.center?.[1] ?? 37),
   ];
   let zoom = options.zoom ?? 2;
+  // Requested target; rotateBy accumulates here while frames are in flight.
+  let targetCenter: Point = [...center];
+  let targetZoom = zoom;
   let selection: Point | null = null;
   let time: string | null = null;
   let wasReady = handoffReady(zoom, threshold);
   let disposed = false;
-
-  const backCenter = (): Point => [
-    normalizeLng(center[0] + 180),
-    clampLat(-center[1]),
-  ];
-  const front = new HiddenMap(host, options, center, zoom, (e) =>
-    emit("error", e),
-  );
-  const back =
-    options.backside === false
-      ? undefined
-      : new HiddenMap(host, options, backCenter(), zoom, (e) =>
-          emit("error", e),
-        );
-
-  const uniforms = {
-    uFront: { value: front.texture },
-    uBack: { value: back?.texture ?? front.texture },
-    uHasBack: { value: back ? 1 : 0 },
-    uFrame: { value: frameMatrix(center) },
-    uFrameBack: { value: frameMatrix(backCenter()) },
-    uDisc: { value: 0.48 },
-    uDiscBack: { value: 0.48 },
-    uSun: { value: new T.Vector3(0, 0, 1) },
-    uDayNight: { value: 0 },
-    uGraticule: { value: options.graticule ? 1 : 0 },
-    uAtmosphere: { value: options.atmosphere === false ? 0 : 1 },
-  };
-  const material = new T.ShaderMaterial({
-    vertexShader: vertex,
-    fragmentShader: fragment,
-    uniforms,
-  });
-  const sphere = new T.Mesh(new T.SphereGeometry(radius, 96, 64), material);
-  sphere.name = "amenonu-globe";
-  const object = new T.Group();
-  object.name = "amenonu-globe-object";
-  object.add(sphere);
-  // Stand so the object rests on a tabletop at its local origin plane.
-  sphere.position.y = radius;
-
-  const discFraction = (lat: number) =>
-    discRadiusPixels(zoom, lat) / (options.textureSize ?? 1024);
-
-  function state(): GlobeState {
-    return {
-      center: [...center],
-      zoom,
-      bounds: handoffBounds(center, zoom),
-      selection: selection ? [...selection] : null,
-      time,
-      handoffReady: handoffReady(zoom, threshold),
-    };
-  }
-
-  function handoffState(): HandoffState {
-    const s = state();
-    return {
-      center: s.center,
-      zoom: s.zoom,
-      bounds: s.bounds,
-      selection: s.selection,
-      time: s.time,
-    };
-  }
-
-  function sync() {
-    front.jumpTo(center, zoom);
-    back?.jumpTo(backCenter(), zoom);
-    uniforms.uFrame.value = frameMatrix(center);
-    uniforms.uFrameBack.value = frameMatrix(backCenter());
-    uniforms.uDisc.value = discFraction(center[1]);
-    uniforms.uDiscBack.value = discFraction(backCenter()[1]);
-    const ready = handoffReady(zoom, threshold);
-    emit("change", state());
-    if (ready && !wasReady) emit("handoff", handoffState());
-    wasReady = ready;
-  }
-
-  function setDayNight(next: { time: string } | null) {
-    if (next) validateSun({ time: next.time });
-    time = next?.time ?? null;
-    uniforms.uDayNight.value = next ? 1 : 0;
-    if (next) {
-      const [x, y, z] = sunDirectionGeo(next.time);
-      uniforms.uSun.value.set(x, y, z);
-    }
-    emit("change", state());
-  }
-  if (options.dayNight) setDayNight(options.dayNight);
-
-  let lastUpload = 0;
-  const interval = options.updateIntervalMs ?? 50;
-  function update(now = performance.now()) {
-    if (disposed || now - lastUpload < interval) return;
-    const a = front.upload(),
-      b = back?.upload() ?? false;
-    if (a || b) lastUpload = now;
-  }
-
   let raf = 0;
-  if (options.autoUpdate !== false) {
-    const loop = (now: number) => {
-      if (disposed) return;
-      update(now);
-      raf = requestAnimationFrame(loop);
+
+  const backCenterOf = (c: Point): Point => [
+    normalizeLng(c[0] + 180),
+    clampCenterLat(-c[1]),
+  ];
+
+  let front: HiddenMap | undefined;
+  let back: HiddenMap | undefined;
+  let material: T.ShaderMaterial | undefined;
+  let sphere: T.Mesh<T.SphereGeometry, T.ShaderMaterial> | undefined;
+  try {
+    front = new HiddenMap(host, options, center, zoom, (e) => emit("error", e));
+    back =
+      options.backside === false
+        ? undefined
+        : new HiddenMap(host, options, backCenterOf(center), zoom, (e) =>
+            emit("error", e),
+          );
+    // Adopt the maps' actual (clamped) camera as the initial generation.
+    const actual = front.map.getCenter();
+    center = [normalizeLng(actual.lng), clampCenterLat(actual.lat)];
+    zoom = front.map.getZoom();
+    targetCenter = [...center];
+    targetZoom = zoom;
+    wasReady = handoffReady(zoom, threshold);
+
+    const uniforms = {
+      uFront: { value: front.texture },
+      uBack: { value: back?.texture ?? front.texture },
+      uHasBack: { value: back ? 1 : 0 },
+      uFrame: { value: frameMatrix(center) },
+      uFrameBack: { value: frameMatrix(backCenterOf(center)) },
+      uDisc: { value: discRadiusPixels(zoom, center[1]) },
+      uDiscBack: {
+        value: discRadiusPixels(zoom, backCenterOf(center)[1]),
+      },
+      uCamera: { value: cameraDistancePixels(size) },
+      uSize: { value: size },
+      uSun: { value: new T.Vector3(0, 0, 1) },
+      uDayNight: { value: 0 },
+      uGraticule: { value: options.graticule ? 1 : 0 },
+      uAtmosphere: { value: options.atmosphere === false ? 0 : 1 },
     };
-    raf = requestAnimationFrame(loop);
-  }
+    material = new T.ShaderMaterial({
+      vertexShader: vertex,
+      fragmentShader: fragment,
+      uniforms,
+    });
+    sphere = new T.Mesh(new T.SphereGeometry(radius, 96, 64), material);
+    sphere.name = "amenonu-globe";
+    const object = new T.Group();
+    object.name = "amenonu-globe-object";
+    object.add(sphere);
+    // Stand so the object rests on a tabletop at its local origin plane.
+    sphere.position.y = radius;
 
-  sync();
-
-  return {
-    object,
-    sphere,
-    /** Native MapLibre map for engine-specific use. */
-    nativeMap: front.map,
-    events,
-    on: events.on.bind(events),
-    get state() {
-      return state();
-    },
-    get center() {
-      return [...center] as Point;
-    },
-    get zoom() {
-      return zoom;
-    },
-    /** Resolves when the front map first becomes idle. */
-    ready: new Promise<void>((resolve) =>
-      front.map.once("idle", () => resolve()),
-    ),
-    setView(view: { center?: Point; zoom?: number }) {
-      if (view.center)
-        center = [normalizeLng(view.center[0]), clampLat(view.center[1])];
-      if (view.zoom !== undefined) zoom = view.zoom;
-      sync();
-    },
-    /** Rotate the globe surface by degrees (east positive, north positive). */
-    rotateBy(dLng: number, dLat: number) {
-      center = [normalizeLng(center[0] + dLng), clampLat(center[1] + dLat)];
-      sync();
-    },
-    setStyle(style: string | StyleSpecification) {
-      front.setStyle(style);
-      back?.setStyle(style);
-    },
-    setDayNight,
-    setGraticule(on: boolean) {
-      uniforms.uGraticule.value = on ? 1 : 0;
-    },
-    setAtmosphere(on: boolean) {
-      uniforms.uAtmosphere.value = on ? 1 : 0;
-    },
-    /**
-     * Pick from a raycaster already set from the camera. Returns the
-     * geographic point and emits `select`, or undefined on a miss.
-     * Back-hemisphere hits resolve to real coordinates and are flagged;
-     * longitude is unstable exactly at the poles, latitude stays exact.
-     */
-    pick(raycaster: T.Raycaster) {
-      const hit = raycaster.intersectObject(sphere, false)[0];
-      if (!hit) return undefined;
-      const local = sphere.worldToLocal(hit.point.clone()).normalize();
-      const at = localToGeo([local.x, local.y, local.z] as Vec3, center);
-      selection = at;
-      const result = { at, backside: local.z < 0 };
-      emit("select", result);
-      emit("change", state());
-      return result;
-    },
-    /**
-     * Credits the host must display: the `attribution` option plus each
-     * style source's attribution. Read after `ready` (or a style change),
-     * since sources arrive with the style.
-     */
-    getAttributions(): readonly Attribution[] {
-      const out = new Map<string, Attribution>();
-      const add = (value?: string) => {
-        if (!value) return;
-        const item = attribution("basemap", value);
-        if (item.text) out.set(item.text, item);
+    function state(): GlobeState {
+      return {
+        center: [...center],
+        zoom,
+        bounds: handoffBounds(center, zoom),
+        selection: selection ? [...selection] : null,
+        time,
+        handoffReady: handoffReady(zoom, threshold),
       };
-      add(options.attribution);
-      const sources = front.map.getStyle()?.sources ?? {};
-      for (const source of Object.values(sources))
-        add((source as { attribution?: string }).attribution);
-      return [...out.values()];
-    },
-    /** Emit the tabletop handoff state now, regardless of zoom. */
-    requestHandoff() {
-      const h = handoffState();
-      emit("handoff", h);
-      return h;
-    },
-    update,
-    dispose() {
-      if (disposed) return;
-      disposed = true;
-      cancelAnimationFrame(raf);
-      front.dispose();
-      back?.dispose();
-      sphere.geometry.dispose();
-      material.dispose();
-      object.removeFromParent();
-    },
-  };
+    }
+
+    function handoffState(): HandoffState {
+      const s = state();
+      return {
+        center: s.center,
+        zoom: s.zoom,
+        bounds: s.bounds,
+        selection: s.selection,
+        time: s.time,
+      };
+    }
+
+    function applyFrontFrame(frame: RenderedFrame) {
+      center = [...frame.center];
+      zoom = frame.zoom;
+      uniforms.uFrame.value = frameMatrix(center);
+      uniforms.uDisc.value = discRadiusPixels(zoom, center[1]);
+      const ready = handoffReady(zoom, threshold);
+      emit("change", state());
+      if (ready && !wasReady) emit("handoff", handoffState());
+      wasReady = ready;
+    }
+
+    function applyBackFrame(frame: RenderedFrame) {
+      uniforms.uFrameBack.value = frameMatrix(frame.center);
+      uniforms.uDiscBack.value = discRadiusPixels(frame.zoom, frame.center[1]);
+    }
+
+    function requestView(nextCenter: Point, nextZoom: number) {
+      targetCenter = nextCenter;
+      targetZoom = nextZoom;
+      front!.jumpTo(targetCenter, targetZoom);
+      back?.jumpTo(backCenterOf(targetCenter), targetZoom);
+    }
+
+    function setDayNight(next: { time: string } | null) {
+      if (next) validateSun({ time: next.time });
+      time = next?.time ?? null;
+      uniforms.uDayNight.value = next ? 1 : 0;
+      if (next) {
+        const [x, y, z] = sunDirectionGeo(next.time);
+        uniforms.uSun.value.set(x, y, z);
+      }
+      emit("change", state());
+    }
+    if (options.dayNight) setDayNight(options.dayNight);
+
+    let lastUpload = 0;
+    const interval = options.updateIntervalMs ?? 50;
+    function update(now = performance.now()) {
+      if (disposed || now - lastUpload < interval) return;
+      const frontFrame = front!.upload();
+      const backFrame = back?.upload();
+      if (frontFrame) applyFrontFrame(frontFrame);
+      if (backFrame) applyBackFrame(backFrame);
+      if (frontFrame || backFrame) lastUpload = now;
+    }
+
+    if (options.autoUpdate !== false) {
+      const loop = (now: number) => {
+        if (disposed) return;
+        update(now);
+        raf = requestAnimationFrame(loop);
+      };
+      raf = requestAnimationFrame(loop);
+    }
+
+    // Ready means both hidden maps (front and, when enabled, back) have
+    // reached idle at least once. The displayed generation may still lag
+    // one update interval behind; state/pick always match the texture.
+    const ready = Promise.all(
+      [front, back]
+        .filter((m): m is HiddenMap => !!m)
+        .map(
+          (m) =>
+            new Promise<void>((resolve) =>
+              m.idle ? resolve() : m.map.once("idle", () => resolve()),
+            ),
+        ),
+    ).then(() => undefined);
+
+    return {
+      object,
+      sphere,
+      /** Native MapLibre map for engine-specific use. */
+      nativeMap: front.map,
+      events,
+      on: events.on.bind(events),
+      get state() {
+        return state();
+      },
+      get center() {
+        return [...center] as Point;
+      },
+      get zoom() {
+        return zoom;
+      },
+      ready,
+      setView(view: { center?: Point; zoom?: number }) {
+        validateView(view.center, view.zoom);
+        requestView(
+          view.center
+            ? [normalizeLng(view.center[0]), clampCenterLat(view.center[1])]
+            : targetCenter,
+          view.zoom ?? targetZoom,
+        );
+      },
+      /** Rotate the globe surface by degrees (east positive, north positive). */
+      rotateBy(dLng: number, dLat: number) {
+        if (!Number.isFinite(dLng) || !Number.isFinite(dLat))
+          throw RangeError("Invalid globe rotation");
+        requestView(
+          [
+            normalizeLng(targetCenter[0] + dLng),
+            clampCenterLat(targetCenter[1] + dLat),
+          ],
+          targetZoom,
+        );
+      },
+      setStyle(style: string | StyleSpecification) {
+        front!.setStyle(style);
+        back?.setStyle(style);
+      },
+      setDayNight,
+      setGraticule(on: boolean) {
+        uniforms.uGraticule.value = on ? 1 : 0;
+      },
+      setAtmosphere(on: boolean) {
+        uniforms.uAtmosphere.value = on ? 1 : 0;
+      },
+      /**
+       * Pick from a raycaster already set from the camera. Returns the
+       * geographic point and emits `select`, or undefined on a miss.
+       * Coordinates describe the displayed generation (same center the
+       * texture was rendered with). Back-hemisphere hits resolve to real
+       * coordinates and are flagged; longitude is unstable exactly at the
+       * poles, latitude stays exact. Returned, emitted and stored points
+       * are separate copies.
+       */
+      pick(raycaster: T.Raycaster) {
+        const hit = raycaster.intersectObject(sphere!, false)[0];
+        if (!hit) return undefined;
+        const local = sphere!.worldToLocal(hit.point.clone()).normalize();
+        const at = localToGeo([local.x, local.y, local.z] as Vec3, center);
+        selection = [...at];
+        const result = { at: [...at] as Point, backside: local.z < 0 };
+        emit("select", { at: [...at] as Point, backside: result.backside });
+        emit("change", state());
+        return result;
+      },
+      /**
+       * Credits the host must display: the `attribution` option plus each
+       * style source's attribution. Read after `ready` (or a style change),
+       * since sources arrive with the style.
+       */
+      getAttributions(): readonly Attribution[] {
+        const out = new Map<string, Attribution>();
+        const add = (value?: string) => {
+          if (!value) return;
+          const item = attribution("basemap", value);
+          if (item.text) out.set(item.text, item);
+        };
+        add(options.attribution);
+        const sources = front!.map.getStyle()?.sources ?? {};
+        for (const source of Object.values(sources))
+          add((source as { attribution?: string }).attribution);
+        return [...out.values()];
+      },
+      /** Emit the tabletop handoff state now, regardless of zoom. */
+      requestHandoff() {
+        const h = handoffState();
+        emit("handoff", {
+          ...h,
+          center: [...h.center],
+          bounds: { ...h.bounds },
+          selection: h.selection ? [...h.selection] : null,
+        });
+        return h;
+      },
+      update,
+      dispose() {
+        if (disposed) return;
+        disposed = true;
+        cancelAnimationFrame(raf);
+        front?.dispose();
+        back?.dispose();
+        sphere?.geometry.dispose();
+        material?.dispose();
+        object.removeFromParent();
+      },
+    };
+  } catch (e) {
+    // Roll back everything allocated so far: a failed createGlobe must not
+    // leak hidden maps, DOM elements or WebGL contexts.
+    cancelAnimationFrame(raf);
+    front?.dispose();
+    back?.dispose();
+    sphere?.geometry.dispose();
+    material?.dispose();
+    throw e;
+  }
 }
 
 export type Globe = Awaited<ReturnType<typeof createGlobe>>;

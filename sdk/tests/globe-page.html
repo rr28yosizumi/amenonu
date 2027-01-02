@@ -1,0 +1,133 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>globe checks</title>
+<body>
+  <div id="host"></div>
+  <script type="module">
+    import * as T from "three";
+    import {
+      cameraDistancePixels,
+      createGlobe,
+      perspectiveDiscUv,
+    } from "amenonu/globe";
+
+    const style = {
+      version: 8,
+      sources: {},
+      layers: [
+        { id: "bg", type: "background", paint: { "background-color": "#808080" } },
+      ],
+    };
+    const host = document.getElementById("host");
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+    window.runGlobeChecks = async () => {
+      const out = {};
+      // Invalid options must not leak DOM/maps.
+      const before = host.childElementCount;
+      try {
+        await createGlobe({ style, container: host, dayNight: { time: "invalid" } });
+        out.invalidThrew = false;
+      } catch {
+        out.invalidThrew = true;
+      }
+      out.leakAfterInvalid = host.childElementCount - before;
+
+      const globe = await createGlobe({
+        style,
+        container: host,
+        center: [0, 0],
+        zoom: 2,
+        textureSize: 1024,
+        pixelRatio: 1,
+        atmosphere: false,
+        autoUpdate: false,
+        updateIntervalMs: 0,
+      });
+      await globe.ready;
+      globe.update();
+      out.readyState = globe.state;
+
+      // Color: no effects, center pixel must match the map's #808080.
+      const renderer = new T.WebGLRenderer({ antialias: false });
+      renderer.setSize(200, 200);
+      document.body.append(renderer.domElement);
+      const scene = new T.Scene();
+      scene.add(globe.object);
+      const camera = new T.PerspectiveCamera(45, 1, 0.01, 100);
+      camera.position.set(0, 0.3, 1.6);
+      camera.lookAt(0, 0.3, 0);
+      renderer.render(scene, camera);
+      const gl = renderer.getContext();
+      const px = new Uint8Array(4);
+      gl.readPixels(100, 100, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+      out.centerPixel = [...px];
+
+      // Projection: shader UV formula vs MapLibre's actual project().
+      out.projection = [45, 60, 75].map((lng) => {
+        const p = globe.nativeMap.project([lng, 0]);
+        const local = [Math.sin((lng * Math.PI) / 180), 0, Math.cos((lng * Math.PI) / 180)];
+        const disc = (512 * 4) / (2 * Math.PI);
+        const uv = perspectiveDiscUv(local, disc, cameraDistancePixels(1024), 1024);
+        return { lng, mapX: p.x, uvX: uv[0] * 1024, diff: Math.abs(p.x - uv[0] * 1024) };
+      });
+
+      // Generation: setView alone must not upload or move state.
+      const versionBefore = globe.sphere.material.uniforms.uFront.value.version;
+      const centerBefore = globe.state.center;
+      globe.setView({ center: [30, 10], zoom: 3 });
+      globe.update();
+      out.generation = {
+        versionBefore,
+        versionAfterSetView: globe.sphere.material.uniforms.uFront.value.version,
+        centerBefore,
+        centerAfterSetView: globe.state.center,
+      };
+      await wait(600);
+      globe.update();
+      out.generation.centerAfterRender = globe.state.center;
+      out.generation.zoomAfterRender = globe.state.zoom;
+
+      // Pole clamp + zoom limit: actual map is the source of truth.
+      globe.setView({ center: [0, 90], zoom: 2 });
+      await wait(600);
+      globe.update();
+      out.poleLat = globe.state.center[1];
+      globe.dispose();
+      renderer.domElement.remove();
+
+      let handoffs = 0;
+      const limited = await createGlobe({
+        style,
+        container: host,
+        center: [138, 37],
+        zoom: 2,
+        autoUpdate: false,
+        updateIntervalMs: 0,
+        mapOptions: { maxZoom: 4 },
+      });
+      limited.on("handoff", () => handoffs++);
+      await limited.ready;
+      limited.update();
+      limited.setView({ zoom: 8 });
+      await wait(600);
+      limited.update();
+      out.limited = { zoom: limited.state.zoom, ready: limited.state.handoffReady, handoffs };
+
+      // Pick copy separation.
+      const ray = new T.Raycaster(new T.Vector3(0, 0.3, 2), new T.Vector3(0, 0, -1));
+      const picked = limited.pick(ray);
+      if (picked) picked.at[0] = 99;
+      out.pickSelection = limited.state.selection;
+      limited.dispose();
+
+      // Create/dispose repetition leaves no DOM behind.
+      for (let i = 0; i < 10; i++) {
+        const g = await createGlobe({ style, container: host, autoUpdate: false });
+        g.dispose();
+      }
+      out.leakAfterRepeat = host.childElementCount - before;
+      return out;
+    };
+  </script>
+</body>

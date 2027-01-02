@@ -51,6 +51,7 @@ export default ({ mode }) => ({
         lab: "apps/lab/index.html",
         ar: "apps/ar/index.html",
         walk: "apps/walk/index.html",
+        globe: "apps/globe/index.html",
       },
     },
     outDir: mode === "hello" ? "build-hello" : "build",
