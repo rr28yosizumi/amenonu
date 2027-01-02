@@ -36,6 +36,7 @@ jobs:
       - run: pnpm test:browser style-retry
       - run: pnpm test:browser sections
       - run: pnpm test:browser table-lifecycle
+      - run: pnpm test:browser globe
       - run: pnpm test:browser xr
       - run: pnpm build:hello
       - run: pnpm test:browser import

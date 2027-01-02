@@ -19,6 +19,7 @@ const commands = {
   "bench:lod-pairs": "PAIRS=1 node tests/stack-national.mjs",
   "test:multi-legacy": "node tests/multi-legacy.mjs",
   "test:table-lifecycle": "node tests/table-lifecycle.mjs",
+  "test:globe": "node tests/globe-browser.mjs",
   "test:style-retry": "node tests/style-retry.mjs",
   "test:effect-stereo": "node tests/effect-stereo.mjs",
   "bench:effect-stereo": "LIVE=1 node tests/effect-stereo.mjs",

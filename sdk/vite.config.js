@@ -19,6 +19,9 @@ export default ({ mode }) => ({
       "amenonu/field": fileURLToPath(
         new URL("./src/field.ts", import.meta.url),
       ),
+      "amenonu/globe": fileURLToPath(
+        new URL("./src/globe.ts", import.meta.url),
+      ),
       "amenonu/delivery": fileURLToPath(
         new URL("./src/delivery.ts", import.meta.url),
       ),
@@ -48,6 +51,7 @@ export default ({ mode }) => ({
         lab: "apps/lab/index.html",
         ar: "apps/ar/index.html",
         walk: "apps/walk/index.html",
+        globe: "apps/globe/index.html",
       },
     },
     outDir: mode === "hello" ? "build-hello" : "build",

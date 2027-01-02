@@ -58,6 +58,7 @@ await map.ready
 | amenonu | 従来の全機能。createXRMap、UIと地理データのメソッド付きcreateXRMapEngine |
 | amenonu/input | [入力検査・CSV・PMTiles](input.md) inspectSource、csvPoints、inspectPMTiles |
 | amenonu/field | createField、FieldRig と歩行制御 |
+| amenonu/globe | [地球儀オブジェクト](globe.md)。createGlobe、昼夜境界、卓上handoff |
 | amenonu/ar | [卓上AR](ar.md) |
 | amenonu/scene-loader | Amenonu Scene の読み込み |
 | amenonu/delivery | [広域の分割配信](wide.md) |

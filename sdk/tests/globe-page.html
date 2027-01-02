@@ -1,0 +1,468 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>globe checks</title>
+<body>
+  <div id="host"></div>
+  <script type="module">
+    import * as T from "three";
+    import {
+      cameraDistancePixels,
+      createGlobe,
+      perspectiveDiscUv,
+    } from "amenonu/globe";
+
+    const style = {
+      version: 8,
+      sources: {},
+      layers: [
+        { id: "bg", type: "background", paint: { "background-color": "#808080" } },
+      ],
+    };
+    const host = document.getElementById("host");
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+    window.runGlobeChecks = async () => {
+      const out = {};
+      // Invalid options must not leak DOM/maps.
+      const before = host.childElementCount;
+      try {
+        await createGlobe({ style, container: host, dayNight: { time: "invalid" } });
+        out.invalidThrew = false;
+      } catch {
+        out.invalidThrew = true;
+      }
+      out.leakAfterInvalid = host.childElementCount - before;
+
+      const globe = await createGlobe({
+        style,
+        container: host,
+        center: [0, 0],
+        zoom: 2,
+        textureSize: 1024,
+        pixelRatio: 1,
+        atmosphere: false,
+        autoUpdate: false,
+        updateIntervalMs: 0,
+      });
+      await globe.ready;
+      globe.update();
+      out.readyState = globe.state;
+
+      // Color: no effects, center pixel must match the map's #808080.
+      const renderer = new T.WebGLRenderer({ antialias: false });
+      renderer.setSize(200, 200);
+      document.body.append(renderer.domElement);
+      const scene = new T.Scene();
+      scene.add(globe.object);
+      const camera = new T.PerspectiveCamera(45, 1, 0.01, 100);
+      camera.position.set(0, 0.3, 1.6);
+      camera.lookAt(0, 0.3, 0);
+      renderer.render(scene, camera);
+      const gl = renderer.getContext();
+      const px = new Uint8Array(4);
+      gl.readPixels(100, 100, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+      out.centerPixel = [...px];
+
+      // Projection: shader UV formula vs MapLibre's actual project().
+      out.projection = [45, 60, 75].map((lng) => {
+        const p = globe.nativeMap.project([lng, 0]);
+        const local = [Math.sin((lng * Math.PI) / 180), 0, Math.cos((lng * Math.PI) / 180)];
+        const disc = (512 * 4) / (2 * Math.PI);
+        const uv = perspectiveDiscUv(local, disc, cameraDistancePixels(1024), 1024);
+        return { lng, mapX: p.x, uvX: uv[0] * 1024, diff: Math.abs(p.x - uv[0] * 1024) };
+      });
+
+      // Generation: setView alone must not upload or move state.
+      const versionBefore = globe.sphere.material.uniforms.uFront.value.version;
+      const centerBefore = globe.state.center;
+      globe.setView({ center: [30, 10], zoom: 3 });
+      globe.update();
+      out.generation = {
+        versionBefore,
+        versionAfterSetView: globe.sphere.material.uniforms.uFront.value.version,
+        centerBefore,
+        centerAfterSetView: globe.state.center,
+      };
+      await wait(600);
+      globe.update();
+      out.generation.centerAfterRender = globe.state.center;
+      out.generation.zoomAfterRender = globe.state.zoom;
+
+      // Pole clamp + zoom limit: actual map is the source of truth.
+      globe.setView({ center: [0, 90], zoom: 2 });
+      await wait(600);
+      globe.update();
+      out.poleLat = globe.state.center[1];
+      globe.dispose();
+      renderer.domElement.remove();
+
+      let handoffs = 0;
+      const limited = await createGlobe({
+        style,
+        container: host,
+        center: [138, 37],
+        zoom: 2,
+        autoUpdate: false,
+        updateIntervalMs: 0,
+        mapOptions: { maxZoom: 4 },
+      });
+      limited.on("handoff", () => handoffs++);
+      await limited.ready;
+      limited.update();
+      limited.setView({ zoom: 8 });
+      await wait(600);
+      limited.update();
+      out.limited = { zoom: limited.state.zoom, ready: limited.state.handoffReady, handoffs };
+
+      // Pick copy separation.
+      const ray = new T.Raycaster(new T.Vector3(0, 0.3, 2), new T.Vector3(0, 0, -1));
+      const picked = limited.pick(ray);
+      if (picked) picked.at[0] = 99;
+      out.pickSelection = limited.state.selection;
+      limited.dispose();
+
+      // A->B->C generation race: publish B, let MapLibre render C without
+      // globe.update(), then draw. The displayed pixel, state, pick and
+      // handoff must all still describe B; the next update moves to C.
+      const markerStyle = {
+        version: 8,
+        sources: {
+          markers: {
+            type: "geojson",
+            data: {
+              type: "FeatureCollection",
+              features: [
+                [0, "red"],
+                [30, "green"],
+                [60, "blue"],
+              ].map(([lng, name]) => ({
+                type: "Feature",
+                properties: { name },
+                geometry: { type: "Point", coordinates: [lng, 0] },
+              })),
+            },
+          },
+        },
+        layers: [
+          { id: "bg", type: "background", paint: { "background-color": "#ffffff" } },
+          ...["red", "green", "blue"].map((name) => ({
+            id: "marker-" + name,
+            type: "circle",
+            source: "markers",
+            filter: ["==", ["get", "name"], name],
+            paint: {
+              "circle-radius": 60,
+              "circle-color":
+                name === "red" ? "#ff0000" : name === "green" ? "#00ff00" : "#0000ff",
+            },
+          })),
+        ],
+      };
+      const race = await createGlobe({
+        style: markerStyle,
+        container: host,
+        center: [0, 0],
+        zoom: 2,
+        textureSize: 1024,
+        pixelRatio: 1,
+        atmosphere: false,
+        autoUpdate: false,
+        updateIntervalMs: 0,
+      });
+      await race.ready;
+      const raceRenderer = new T.WebGLRenderer({ antialias: false });
+      raceRenderer.setSize(200, 200);
+      document.body.append(raceRenderer.domElement);
+      const raceScene = new T.Scene();
+      raceScene.add(race.object);
+      const centerPixel = () => {
+        raceRenderer.render(raceScene, camera);
+        const gl2 = raceRenderer.getContext();
+        const p = new Uint8Array(4);
+        gl2.readPixels(100, 100, 1, 1, gl2.RGBA, gl2.UNSIGNED_BYTE, p);
+        return [...p];
+      };
+      const rendered = () =>
+        new Promise((resolve) => race.nativeMap.once("render", resolve));
+      race.update();
+      const raceOut = { aPixel: centerPixel(), aPick: race.pick(ray)?.at };
+      let pending = rendered();
+      race.setView({ center: [30, 0] });
+      await pending;
+      await wait(100);
+      race.update(); // publish B; Three.js has not drawn it yet
+      pending = rendered();
+      race.setView({ center: [60, 0] });
+      await pending;
+      await wait(100);
+      // No race.update(): the next draw must still show B (green).
+      raceOut.bPixel = centerPixel();
+      raceOut.bCenter = race.state.center;
+      raceOut.bPick = race.pick(ray)?.at;
+      raceOut.bHandoffSelection = race.requestHandoff().selection;
+      raceOut.bHandoffCenter = race.requestHandoff().center;
+      race.update();
+      raceOut.cPixel = centerPixel();
+      raceOut.cCenter = race.state.center;
+      out.race = raceOut;
+      race.dispose();
+      raceRenderer.domElement.remove();
+
+      // Transparent frame must fully replace the previous one in staging:
+      // no background layer, move from the red marker to empty ocean at
+      // 120 degrees; the red must not linger as an afterimage. Also resize
+      // the hidden map so staging dimensions have to follow.
+      const transparentStyle = {
+        ...markerStyle,
+        layers: markerStyle.layers.filter((l) => l.id !== "bg"),
+      };
+      const clear = await createGlobe({
+        style: transparentStyle,
+        container: host,
+        center: [0, 0],
+        zoom: 2,
+        textureSize: 1024,
+        pixelRatio: 1,
+        atmosphere: false,
+        autoUpdate: false,
+        updateIntervalMs: 0,
+      });
+      await clear.ready;
+      const clearRenderer = new T.WebGLRenderer({ antialias: false });
+      clearRenderer.setSize(200, 200);
+      document.body.append(clearRenderer.domElement);
+      const clearScene = new T.Scene();
+      clearScene.add(clear.object);
+      const clearPixel = () => {
+        clearRenderer.render(clearScene, camera);
+        const gl3 = clearRenderer.getContext();
+        const p = new Uint8Array(4);
+        gl3.readPixels(100, 100, 1, 1, gl3.RGBA, gl3.UNSIGNED_BYTE, p);
+        return [...p];
+      };
+      const clearRendered = () =>
+        new Promise((resolve) => clear.nativeMap.once("render", resolve));
+      clear.update();
+      const clearOut = { aPixel: clearPixel() };
+      let clearPending = clearRendered();
+      clear.setView({ center: [120, 0] });
+      await clearPending;
+      await wait(100);
+      clear.update();
+      clearOut.bPixel = clearPixel();
+      clearOut.bCenter = clear.state.center;
+      const container = clear.nativeMap.getContainer();
+      container.style.width = "512px";
+      container.style.height = "512px";
+      clearPending = clearRendered();
+      clear.nativeMap.resize();
+      await clearPending;
+      await wait(100);
+      clear.update();
+      clearOut.resizedPixel = clearPixel();
+      clearOut.resizedCanvas = [
+        clear.nativeMap.getCanvas().width,
+        clear.nativeMap.getCanvas().height,
+      ];
+      out.transparent = clearOut;
+      clear.dispose();
+      clearRenderer.domElement.remove();
+
+      // Runtime resize of the hidden map: a non-center marker must stay at
+      // its geographic position after resize + setView, and the pixel,
+      // pick and handoff must agree. Resizing only the staging canvas
+      // (without GPU realloc / projection uniforms) leaves the marker at
+      // the old generation's position.
+      const resizeStyle = {
+        version: 8,
+        sources: {
+          markers: {
+            type: "geojson",
+            data: {
+              type: "FeatureCollection",
+              features: [
+                {
+                  type: "Feature",
+                  properties: {},
+                  geometry: { type: "Point", coordinates: [15, 0] },
+                },
+              ],
+            },
+          },
+        },
+        layers: [
+          { id: "bg", type: "background", paint: { "background-color": "#ffffff" } },
+          {
+            id: "marker",
+            type: "circle",
+            source: "markers",
+            paint: { "circle-radius": 10, "circle-color": "#ff0000" },
+          },
+        ],
+      };
+      const resized = await createGlobe({
+        style: resizeStyle,
+        container: host,
+        center: [0, 0],
+        zoom: 2,
+        textureSize: 1024,
+        pixelRatio: 1,
+        atmosphere: false,
+        autoUpdate: false,
+        updateIntervalMs: 0,
+      });
+      await resized.ready;
+      const resizeRenderer = new T.WebGLRenderer({ antialias: false });
+      resizeRenderer.setSize(400, 400);
+      document.body.append(resizeRenderer.domElement);
+      const resizeScene = new T.Scene();
+      resizeScene.add(resized.object);
+      const redCentroidX = () => {
+        resizeRenderer.render(resizeScene, camera);
+        const gl4 = resizeRenderer.getContext();
+        const row = new Uint8Array(400 * 4);
+        gl4.readPixels(0, 200, 400, 1, gl4.RGBA, gl4.UNSIGNED_BYTE, row);
+        let sum = 0;
+        let count = 0;
+        for (let x = 0; x < 400; x++)
+          if (row[x * 4] > 200 && row[x * 4 + 1] < 80) {
+            sum += x;
+            count++;
+          }
+        return count ? sum / count : -1;
+      };
+      const resizedRendered = () =>
+        new Promise((resolve) => resized.nativeMap.once("render", resolve));
+      resized.update();
+      const resizeOut = { beforeX: redCentroidX() };
+      const resizeContainer = resized.nativeMap.getContainer();
+      resizeContainer.style.width = "512px";
+      resizeContainer.style.height = "512px";
+      let resizePending = resizedRendered();
+      resized.nativeMap.resize();
+      await resizePending;
+      await wait(100);
+      resizePending = resizedRendered();
+      resized.setView({ center: [-10, 0] });
+      await resizePending;
+      await wait(100);
+      resized.update();
+      resizeOut.afterX = redCentroidX();
+      resizeOut.center = resized.state.center;
+      resizeOut.handoffCenter = resized.requestHandoff().center;
+      // Pick through the marker's displayed pixel.
+      const ndc = new T.Vector2((resizeOut.afterX / 400) * 2 - 1, 0);
+      const markerRay = new T.Raycaster();
+      markerRay.setFromCamera(ndc, camera);
+      resizeOut.markerPick = resized.pick(markerRay)?.at;
+      resizeOut.uniformSize = resized.sphere.material.uniforms.uSize?.value;
+      out.resize = resizeOut;
+      resized.dispose();
+      resizeRenderer.domElement.remove();
+
+      // Size/DPR round trip before render: resizing 768->512->768 (or
+      // DPR 1->2->1) within one task clears the canvas but returns to the
+      // captured dimensions, so a dimension comparison alone cannot tell
+      // the unpublished frame is gone. update() must keep the published
+      // generation until the next render, for both routes.
+      const trip = await createGlobe({
+        style: resizeStyle,
+        container: host,
+        center: [0, 0],
+        zoom: 2,
+        textureSize: 768,
+        pixelRatio: 1,
+        atmosphere: false,
+        autoUpdate: false,
+        updateIntervalMs: 0,
+      });
+      const tripContainer = trip.nativeMap.getContainer();
+      tripContainer.style.width = "768px";
+      tripContainer.style.height = "512px";
+      trip.nativeMap.resize();
+      await trip.ready;
+      const tripRenderer = new T.WebGLRenderer({ antialias: false });
+      tripRenderer.setSize(400, 400);
+      document.body.append(tripRenderer.domElement);
+      const tripScene = new T.Scene();
+      tripScene.add(trip.object);
+      const tripRedX = () => {
+        tripRenderer.render(tripScene, camera);
+        const gl5 = tripRenderer.getContext();
+        const row = new Uint8Array(400 * 4);
+        gl5.readPixels(0, 200, 400, 1, gl5.RGBA, gl5.UNSIGNED_BYTE, row);
+        let sum = 0;
+        let count = 0;
+        for (let x = 0; x < 400; x++)
+          if (row[x * 4] > 200 && row[x * 4 + 1] < 80) {
+            sum += x;
+            count++;
+          }
+        return count ? sum / count : -1;
+      };
+      const tripRendered = () =>
+        new Promise((resolve) => trip.nativeMap.once("render", resolve));
+      await wait(100);
+      trip.update();
+      const tripOut = { beforeX: tripRedX(), beforeCenter: trip.state.center };
+      // Size round trip: unpublished [-10,0] frame must not be published
+      // from the cleared canvas.
+      let tripPending = tripRendered();
+      trip.setView({ center: [-10, 0] });
+      await tripPending;
+      await wait(100);
+      tripContainer.style.width = "512px";
+      trip.nativeMap.resize();
+      tripContainer.style.width = "768px";
+      trip.nativeMap.resize();
+      trip.update();
+      tripOut.sizeTripX = tripRedX();
+      tripOut.sizeTripCenter = trip.state.center;
+      tripOut.sizeTripHandoffCenter = trip.requestHandoff().center;
+      tripPending = tripRendered();
+      await tripPending;
+      await wait(100);
+      trip.update();
+      tripOut.sizeRecoveredX = tripRedX();
+      tripOut.sizeRecoveredCenter = trip.state.center;
+      // DPR round trip, same expectation.
+      tripPending = tripRendered();
+      trip.setView({ center: [0, 0] });
+      await tripPending;
+      await wait(100);
+      trip.nativeMap.setPixelRatio(2);
+      trip.nativeMap.setPixelRatio(1);
+      trip.update();
+      tripOut.dprTripX = tripRedX();
+      tripOut.dprTripCenter = trip.state.center;
+      tripPending = tripRendered();
+      await tripPending;
+      await wait(100);
+      trip.update();
+      tripOut.dprRecoveredX = tripRedX();
+      tripOut.dprRecoveredCenter = trip.state.center;
+      out.roundTrip = tripOut;
+      trip.dispose();
+      tripRenderer.domElement.remove();
+
+      // Staging copy cost at the default 2048x2048 backing size.
+      const copySource = document.createElement("canvas");
+      copySource.width = copySource.height = 2048;
+      copySource.getContext("2d").fillRect(0, 0, 2048, 2048);
+      const copyTarget = document.createElement("canvas");
+      copyTarget.width = copyTarget.height = 2048;
+      const copyContext = copyTarget.getContext("2d");
+      const copyStart = performance.now();
+      for (let i = 0; i < 20; i++) copyContext.drawImage(copySource, 0, 0);
+      out.stagingCopyMs = (performance.now() - copyStart) / 20;
+
+      // Create/dispose repetition leaves no DOM behind.
+      for (let i = 0; i < 10; i++) {
+        const g = await createGlobe({ style, container: host, autoUpdate: false });
+        g.dispose();
+      }
+      out.leakAfterRepeat = host.childElementCount - before;
+      return out;
+    };
+  </script>
+</body>
