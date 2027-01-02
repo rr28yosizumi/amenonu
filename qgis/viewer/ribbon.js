@@ -5,11 +5,47 @@ export function deckLevel(view, metres) {
 }
 
 export function ribbonMesh(path, deck, view, vertex, face) {
-  const points = [];
+  // Invalid external payloads must not write partial or NaN geometry.
+  if (
+    !Number.isFinite(view.span) ||
+    view.span <= 0 ||
+    !["relative", "absolute", "z"].includes(deck.mode) ||
+    !Number.isFinite(deck.width) ||
+    deck.width <= 0 ||
+    deck.width > 100000 ||
+    !Number.isFinite(deck.thickness) ||
+    deck.thickness < 0 ||
+    deck.thickness > 100000 ||
+    (deck.mode !== "z" &&
+      (!Number.isFinite(deck.low) ||
+        deck.low < (deck.mode === "relative" ? 0 : -100000) ||
+        deck.low > 100000)) ||
+    path.some(
+      (p) =>
+        !Number.isFinite(p.x) ||
+        !Number.isFinite(p.y) ||
+        (deck.mode === "z" &&
+          (!Number.isFinite(p.z) || Math.abs(p.z) > 100000)),
+    )
+  )
+    return;
+  // A vertical-only segment has no horizontal normal. End and cap the
+  // preceding deck, then start another at the new elevation; never silently
+  // smear the height step onto the next horizontal segment.
+  let points = [];
   for (const p of path) {
     const last = points.at(-1);
-    if (!last || last.x !== p.x || last.y !== p.y) points.push(p);
+    if (last && last.x === p.x && last.y === p.y) {
+      if (deck.mode === "z" && last.z !== p.z) {
+        draw(points, deck, view, vertex, face);
+        points = [p];
+      }
+    } else points.push(p);
   }
+  draw(points, deck, view, vertex, face);
+}
+
+function draw(points, deck, view, vertex, face) {
   if (points.length < 2) return;
   const start = points[0],
     end = points.at(-1);

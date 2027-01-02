@@ -510,8 +510,9 @@ class Test(QObject):
         d.kind.setCurrentIndex(d.kind.findData("ribbon"))
         d.width_field.setCurrentIndex(d.width_field.findData("meters"))
         d.depth_field.setCurrentIndex(d.depth_field.findData("zone"))
-        d.deck_depth.setValue(1.25)
-        for mode, level in (("relative", 7.5), ("absolute", -2.5), ("z", 0)):
+        d.deck_depth.setValue(1.234567)
+        d.road_width.setValue(12.345678)
+        for mode, level in (("relative", 7.543219), ("absolute", -2.543219), ("z", 0)):
             d.ribbon_mode.setCurrentIndex(d.ribbon_mode.findData(mode))
             d.title.setText("高架 · " + d.ribbon_mode.currentText())
             d.deck_height.setValue(level)
@@ -523,6 +524,9 @@ class Test(QObject):
         assert len(saved) == 3 and list(d.plans()) == saved
         d.analyses.setCurrentRow(1)
         assert d.recipe() == saved[1][0]
+        assert d.road_width.value() == 12.345678
+        assert d.deck_depth.value() == 1.234567
+        assert d.deck_height.value() == -2.543219
         self.delivered = None
         d.run.click()
         yield from self.wait(lambda: not d.job, "manual ribbons")
@@ -530,9 +534,9 @@ class Test(QObject):
         html = self.delivered.read_text(encoding="utf8")
         layers = json.loads(re.search(r'id="payload">(.*?)</script>',html).group(1))["layers"]
         decks = [v["dataset"]["cells"][0]["ribbon"] for v in layers]
-        assert [r["low"] for r in decks] == [7.5, -2.5, 12], decks
+        assert [r["low"] for r in decks] == [7.543219, -2.543219, 12], decks
         assert decks[2]["high"] == 24
-        assert all(r["width"] == 12.5 and r["thickness"] == 1.25 for r in decks)
+        assert all(r["width"] == 12.5 and r["thickness"] == 1.234567 for r in decks)
         shutil.copyfile(self.delivered, out/"ribbon.html")
         QDesktopServices.setUrlHandler("http", self.capture)
         try:

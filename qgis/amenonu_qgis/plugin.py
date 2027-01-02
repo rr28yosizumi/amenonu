@@ -169,12 +169,14 @@ class Dock(QDockWidget):
 
         def metres(value, minimum=0):
             box = QDoubleSpinBox()
+            # Preserve fractional metre settings on restore/edit.
+            box.setDecimals(6)
             box.setRange(minimum, 100000)
             box.setValue(value)
             box.setSuffix(" m")
             return box
 
-        self.road_width, self.deck_depth = metres(10, 0.01), metres(1.5)
+        self.road_width, self.deck_depth = metres(10, 0.000001), metres(1.5)
         self.width_field, self.depth_field = QComboBox(), QComboBox()
         ribbon_row("幅員列 (m)", self.width_field)
         ribbon_row("幅員・欠損時", self.road_width)

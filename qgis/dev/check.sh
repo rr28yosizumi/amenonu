@@ -11,6 +11,7 @@ python3 tests/test_scene_export.py
 python3 tests/test_stream.py
 node tests/stream.mjs
 node tests/ribbon.mjs
+node tests/visibility.mjs
 node tests/view.mjs build/ribbon-demo.html
 node tests/profile.mjs
 for edition in ltr latest; do

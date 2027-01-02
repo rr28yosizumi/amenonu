@@ -56,6 +56,19 @@ assert.deepEqual(build("z", 0, [path[0], ...path]), slope);
 assert.equal(build("relative", 1, [...path, path[0]]).faces.length, 24);
 assert.equal(build("relative", 1, [path[0], path[0]]).faces.length, 0);
 build("relative", 1, [path[0], path[1], path[0]]);
+// A height discontinuity at the same XY is a break, not a ramp.
+const step = [path[0], path[1], { ...path[1], z: 28 }, path[2]];
+const upper = build("z", 0, step);
+assert.equal(upper.faces.length, 4);
+for (const [i, y] of [0.02, 0.08, 0.18, -0.02].entries())
+  close(upper.vertices[i * 2][1], y);
+assert.equal(build("z", 1, step).faces.length, 24); // independently capped
+assert.equal(build("z", 1, [path[0], { ...path[0], z: 18 }]).faces.length, 0);
+for (const z of [undefined, null, NaN, Infinity, 100001, -100001, "28"]) {
+  const malformed = build("z", 1, [...path, { x: 0.4, y: 0.5, z }]);
+  assert.equal(malformed.vertices.length, 0);
+  assert.equal(malformed.faces.length, 0);
+}
 console.log(
   "Ribbon dimensions, joins, caps, terrain and vertex heights passed",
 );

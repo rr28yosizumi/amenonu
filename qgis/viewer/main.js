@@ -582,7 +582,7 @@ async function draw() {
   const ground = groundLayer(
     map,
     () => {
-      for (const v of entries) v.query = v.indexSource = null;
+      // The index evaluates absolute height bounds against the current DEM.
       profile.set(view);
       redraw(true);
       if (entries.length) stack.refresh();
