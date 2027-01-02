@@ -1,5 +1,6 @@
 import os
 import json
+from contextlib import contextmanager
 from pathlib import Path
 import shutil
 import sys
@@ -19,6 +20,8 @@ from qgis.PyQt.QtWidgets import (QHBoxLayout, QListWidget, QListWidgetItem,
 from qgis.core import QgsProject
 
 from .core import METHODS, PALETTES, GRIDS, RIBBON_MODES, grid_config, config, render_scene, validate_plan
+from . import ux_text
+from .state import DockState, record_settings
 from .job import Job, probe, cancel_probe
 from .cube import cube_config, instant, validate_axes
 from datetime import datetime, timezone
@@ -83,27 +86,70 @@ class Dock(QDockWidget):
         self.job = None
         self.watch = []
         self.tmp = None
+        self.state = DockState()
+        self._state_suppress = 0
+        self._project_saved_connected = False
         body = QWidget()
         panel = QScrollArea()
         panel.setWidgetResizable(True)
         panel.setWidget(body)
         outer = QVBoxLayout(body)
         form = QFormLayout()
+        # Long plain-language labels wrap instead of forcing horizontal
+        # scrolling on narrow docks.
+        form.setRowWrapPolicy(QFormLayout.RowWrapPolicy.WrapLongRows)
         outer.addLayout(form)
+
+        def heading(key):
+            label = QLabel(ux_text.HEADINGS[key])
+            font = label.font()
+            font.setBold(True)
+            label.setFont(font)
+            form.addRow(label)
+            return label
+
+        def note_row(text):
+            label = QLabel(text)
+            label.setWordWrap(True)
+            form.addRow(label)
+            return label
+
+        def row(key, control):
+            form.addRow(ux_text.LABELS[key], control)
+            label = form.labelForField(control)
+            tip = ux_text.TOOLTIPS[key]
+            control.setToolTip(tip)
+            if label is not None:
+                label.setToolTip(tip)
+            return label
+
+        # First-run guide: only already-implemented features are mentioned.
+        self.guide_heading = heading("guide")
+        self.guide = note_row(ux_text.GUIDE_TEXT)
+        self.guide.setToolTip(ux_text.TOOLTIPS["guide"])
+        self.sample_button = QPushButton(ux_text.SAMPLE_BUTTON)
+        self.sample_button.setToolTip(ux_text.TOOLTIPS["sample"])
+        self.sample_button.clicked.connect(self.add_sample)
+        form.addRow(self.sample_button)
+        self.cli_note = note_row(ux_text.CLI_NOTE)
         self.cli = QLineEdit(str(QSettings().value(CLI_KEY, "") or shutil.which("amenonu-spatial") or ""))
         self.cli.setPlaceholderText("amenonu-spatial の実行ファイル")
-        browse = QPushButton("参照…")
-        browse.clicked.connect(self.browse)
-        form.addRow(self.cli, browse)
-        optimize = QPushButton("GeoParquetを最適化…")
-        optimize.clicked.connect(self.open_optimizer)
-        form.addRow(optimize)
+        self.cli.setToolTip(ux_text.TOOLTIPS["cli"])
+        self.browse_button = QPushButton("参照…")
+        self.browse_button.setToolTip(ux_text.TOOLTIPS["browse"])
+        self.browse_button.clicked.connect(self.browse)
+        self.optimize_button = QPushButton("GeoParquetを最適化…")
+        self.optimize_button.setToolTip(ux_text.TOOLTIPS["optimize"])
+        self.optimize_button.clicked.connect(self.open_optimizer)
         self.layers, self.methods, self.fields = QComboBox(), QComboBox(), QComboBox()
         self.kind, self.mesh, self.palette = QComboBox(), QComboBox(), QComboBox()
-        for combo, choices in ((self.methods, METHODS), (self.kind, GRIDS), (self.palette, PALETTES)):
-            for key, label in choices.items():
-                combo.addItem(label, key)
-        self.kind.addItem("リボン（道路・橋梁）", "ribbon")
+        for key in METHODS:
+            self.methods.addItem(ux_text.METHOD_LABELS[key], key)
+        for key in GRIDS:
+            self.kind.addItem(ux_text.KIND_LABELS[key], key)
+        for key, label in PALETTES.items():
+            self.palette.addItem(label, key)
+        self.kind.addItem(ux_text.KIND_LABELS["ribbon"], "ribbon")
         for size in (250, 500, 1000):
             self.mesh.addItem(f"{size} m", size)
 
@@ -120,7 +166,9 @@ class Dock(QDockWidget):
         self.center = QLineEdit()
         self.center.setPlaceholderText("経度, 緯度")
         origin = QPushButton("地図中心")
+        origin.setToolTip(ux_text.TOOLTIPS["center_button"])
         origin.clicked.connect(self.set_center)
+        self.center_button = origin
         self.height = number(0, 100000, 0, " m")
         self.height.setSpecialValueText("自動")
         self.opacity = number(0, 100, 100, " %")
@@ -133,39 +181,42 @@ class Dock(QDockWidget):
         self.relief = number(1, 20, 1, " 倍")
         self.ground_only = QCheckBox("背景・地形だけを表示")
         self.add_visible = QPushButton("表示中のレイヤーを一括追加")
-        self.add_visible.setToolTip("現在の縮尺で表示中の点・線・面を原形で追加します。"
-                                    "追加済みの層は除き、背景が未設定ならラスタ・タイルを合成します。")
+        self.add_visible.setToolTip(ux_text.TOOLTIPS["add_visible"])
         self.add_visible.clicked.connect(self.add_visible_layers)
+        heading("layer")
         form.addRow(self.add_visible)
-        form.addRow("背景ラスタ / XYZ", self.base)
-        form.addRow("背景の不透明度", self.base_alpha)
-        form.addRow("DEM（第1バンド・m）", self.dem)
-        form.addRow("地形の強調", self.relief)
-        form.addRow(self.ground_only)
-        form.addRow("元レイヤー", self.layers)
+        row("layers", self.layers)
+        self.visible.setToolTip(ux_text.TOOLTIPS["visible"])
         form.addRow(self.visible)
-        form.addRow("分析名", self.title)
-        form.addRow("表示形式", self.kind)
+        row("title", self.title)
+        heading("style")
+        row("kind", self.kind)
+        self.h3_hint = QLabel(ux_text.h3_edge_hint(self.resolution.value()))
+        self.h3_hint.setWordWrap(True)
+        self.resolution.valueChanged.connect(
+            lambda value: self.h3_hint.setText(ux_text.h3_edge_hint(value)))
         self.grid_rows = []
-        for key, label, control in (("h3", "H3 解像度", self.resolution),
-                                    ("jis-mesh", "区画サイズ", self.mesh),
-                                    ("square", "一辺", self.size),
-                                    ("square", "周数", self.rings),
-                                    ("square", origin, self.center)):
-            form.addRow(label, control)
-            self.grid_rows.append((key, form.labelForField(control), control))
-        form.addRow("集計", self.methods)
-        form.addRow("数値列", self.fields)
-        form.addRow("配色", self.palette)
-        form.addRow("最大表示高", self.height)
+        for key, label_key, control in (("h3", "resolution", self.resolution),
+                                        ("jis-mesh", "mesh", self.mesh),
+                                        ("square", "size", self.size),
+                                        ("square", "rings", self.rings)):
+            self.grid_rows.append((key, row(label_key, control), control))
+        form.addRow(origin, self.center)
+        self.center.setToolTip(ux_text.TOOLTIPS["center"])
+        self.grid_rows.append(("square", form.labelForField(self.center), self.center))
+        form.addRow(QLabel(""), self.h3_hint)
+        self.grid_rows.append(("h3", form.labelForField(self.h3_hint), self.h3_hint))
+        row("methods", self.methods)
+        row("fields", self.fields)
+        row("palette", self.palette)
+        row("height", self.height)
         self.ribbon_mode = QComboBox()
-        for key, label in RIBBON_MODES.items():
-            self.ribbon_mode.addItem(label, key)
+        for key in RIBBON_MODES:
+            self.ribbon_mode.addItem(ux_text.RIBBON_MODE_LABELS[key], key)
         self.ribbon_rows = []
 
-        def ribbon_row(label, widget):
-            form.addRow(label, widget)
-            self.ribbon_rows.append((form.labelForField(widget), widget))
+        def ribbon_row(label_key, widget):
+            self.ribbon_rows.append((row(label_key, widget), widget))
 
         def metres(value, minimum=0):
             box = QDoubleSpinBox()
@@ -178,17 +229,17 @@ class Dock(QDockWidget):
 
         self.road_width, self.deck_depth = metres(10, 0.000001), metres(1.5)
         self.width_field, self.depth_field = QComboBox(), QComboBox()
-        ribbon_row("幅員列 (m)", self.width_field)
-        ribbon_row("幅員・欠損時", self.road_width)
-        ribbon_row("厚み列 (m)", self.depth_field)
-        ribbon_row("厚み・欠損時", self.deck_depth)
-        ribbon_row("上面の高さ方式", self.ribbon_mode)
+        ribbon_row("width_field", self.width_field)
+        ribbon_row("road_width", self.road_width)
+        ribbon_row("depth_field", self.depth_field)
+        ribbon_row("deck_depth", self.deck_depth)
+        ribbon_row("ribbon_mode", self.ribbon_mode)
         self.elevation = QComboBox()
-        form.addRow("高さ列 (m)", self.elevation)
+        row("elevation", self.elevation)
         self.base_height = number(0, 100000, 0, " m")
-        form.addRow("固定高・欠損時", self.base_height)
+        row("base_height", self.base_height)
         self.deck_height = metres(0)
-        ribbon_row("上面高・欠損時", self.deck_height)
+        ribbon_row("deck_height", self.deck_height)
         self.options = [(form.labelForField(c), c) for c in
                         (self.methods, self.fields, self.palette, self.height, self.elevation, self.base_height)]
         self.time_field, self.z_field = QComboBox(), QComboBox()
@@ -200,48 +251,82 @@ class Dock(QDockWidget):
         self.top = number(-100000, 100000, 500, " m")
         self.thickness = number(1, 100000, 10, " m")
         self.axis_rows = []
-        for axis, label, control in (
-            (None, "時刻列", self.time_field), ("time", "開始（UTC）", self.begin),
-            ("time", "終了（除外）", self.end), ("time", "時間幅", self.seconds),
-            (None, "高度列（地表比）", self.z_field), ("z", "下限（深度は負）", self.bottom),
-            ("z", "上限（除外）", self.top), ("z", "Voxel 厚", self.thickness)):
-            form.addRow(label, control)
-            self.axis_rows.append((axis, form.labelForField(control), control))
+        for axis, label_key, control in (
+            (None, "time_field", self.time_field), ("time", "begin", self.begin),
+            ("time", "end", self.end), ("time", "seconds", self.seconds),
+            (None, "z_field", self.z_field), ("z", "bottom", self.bottom),
+            ("z", "top", self.top), ("z", "thickness", self.thickness)):
+            self.axis_rows.append((axis, row(label_key, control), control))
         for combo in (self.time_field, self.z_field):
             combo.currentIndexChanged.connect(self.show_axes)
-        form.addRow("不透明度", self.opacity)
+        row("opacity", self.opacity)
+        heading("ground")
+        row("base", self.base)
+        row("base_alpha", self.base_alpha)
+        row("dem", self.dem)
+        row("relief", self.relief)
+        self.ground_only.setToolTip(ux_text.TOOLTIPS["ground_only"])
+        form.addRow(self.ground_only)
+        heading("analyses")
 
         def buttons(*entries):
             box = QHBoxLayout()
-            outer.addLayout(box)
-            for label, handler in entries:
+            made = []
+            for label, handler, tip in entries:
                 button = QPushButton(label)
+                button.setToolTip(ux_text.TOOLTIPS[tip])
                 button.clicked.connect(handler)
                 box.addWidget(button)
+                made.append(button)
+            form.addRow(box)
+            return made
 
-        buttons(("分析を追加", self.add_analysis), ("選択を更新", self.update_analysis))
+        self.add_button, self.update_button = buttons(
+            ("分析を追加", self.add_analysis, "add_analysis"),
+            ("選択を更新", self.update_analysis, "update_analysis"))
         self.analyses = QListWidget()
+        self.analyses.setToolTip(ux_text.TOOLTIPS["analyses"])
         self.analyses.setMinimumHeight(90)
         self.analyses.setMaximumHeight(154)
-        outer.addWidget(self.analyses)
-        buttons(("↑", lambda: self.move(-1)), ("↓", lambda: self.move(1)),
-                ("削除", self.remove_analysis), ("設定を保存", self.save_plans))
-        self.note = QLabel("一覧が空なら上の設定で単独表示。追加後はチェックした分析を表示します。")
-        self.note.setWordWrap(True)
-        outer.addWidget(self.note)
+        form.addRow(self.analyses)
+        (self.move_up_button, self.move_down_button,
+         self.remove_button, self.save_button) = buttons(
+            ("↑", lambda: self.move(-1), "move_up"), ("↓", lambda: self.move(1), "move_down"),
+            ("削除", self.remove_analysis, "remove_analysis"),
+            ("設定を記録", self.save_plans, "save_plans"))
+        self.note = note_row("一覧が空なら上の設定で単独表示。追加後はチェックした分析を表示します。"
+                             "「設定を記録」の後は、QGISプロジェクト自体の保存も必要です。")
+        heading("advanced")
+        form.addRow(ux_text.LABELS["cli"], self.cli)
+        cli_label = form.labelForField(self.cli)
+        if cli_label is not None:
+            cli_label.setToolTip(ux_text.TOOLTIPS["cli"])
+        form.addRow(self.browse_button)
+        form.addRow(self.optimize_button)
         outer.addStretch()
         self.scene_request = None
         self.scene_tmp = None
         self.wide = None
         self.wide_button = QPushButton("広域配信用に分割…")
+        self.wide_button.setToolTip(ux_text.TOOLTIPS["wide"])
         self.wide_button.clicked.connect(lambda: self.start(export=True, wide=True))
         self.export_button = QPushButton("Amenonu Scene を書き出す…")
+        self.export_button.setToolTip(ux_text.TOOLTIPS["export"])
         self.export_button.clicked.connect(lambda: self.start(export=True))
+        # Primary action: larger and bold so the first step is unambiguous.
         self.run = QPushButton("3Dビューを開く")
+        self.run.setToolTip(ux_text.TOOLTIPS["run"])
+        self.run.setMinimumHeight(38)
+        run_font = self.run.font()
+        run_font.setBold(True)
+        if run_font.pointSize() > 0:
+            run_font.setPointSize(run_font.pointSize() + 2)
+        self.run.setFont(run_font)
         self.live_button = QPushButton("ライブ開始")
         self.live_button.clicked.connect(self.toggle_live)
-        self.live_button.setToolTip("表示範囲・編集・時間設定に追従します。終了はライブ停止。")
+        self.live_button.setToolTip(ux_text.TOOLTIPS["live"])
         self.stop = QPushButton("中止")
+        self.stop.setToolTip(ux_text.TOOLTIPS["stop"])
         self.run.clicked.connect(self.start)
         self.stop.clicked.connect(lambda: self.cancel())
         self.status = QLabel()
@@ -258,7 +343,7 @@ class Dock(QDockWidget):
         self.can_embed = has_embedded_view()
         self.external = QCheckBox("外部ブラウザで開く（VR用）")
         if self.can_embed:
-            self.external.setToolTip("オフの場合はQGIS内の「Amenonu 3D」に表示します。")
+            self.external.setToolTip(ux_text.TOOLTIPS["external"] + "オフの場合はQGIS内の「Amenonu 3D」に表示します。")
         else:
             self.external.setChecked(True)
             self.external.setText("外部ブラウザで開く（内蔵表示は利用不可）")
@@ -266,10 +351,16 @@ class Dock(QDockWidget):
         layout.addWidget(self.external)
         layout.addLayout(actions)
         layout.addWidget(self.live_button)
+        self.secondary_note = QLabel(ux_text.SECONDARY_NOTE)
+        self.secondary_note.setWordWrap(True)
+        layout.addWidget(self.secondary_note)
         scene_actions = QHBoxLayout()
         scene_actions.addWidget(self.export_button)
         scene_actions.addWidget(self.wide_button)
         layout.addLayout(scene_actions)
+        self.state_label = QLabel()
+        self.state_label.setWordWrap(True)
+        layout.addWidget(self.state_label)
         layout.addWidget(self.status)
         self.setWidget(frame)
         self.editor = body
@@ -288,9 +379,73 @@ class Dock(QDockWidget):
         project.cleared.connect(self.clear)
         project.layersWillBeRemoved.connect(self.cancel)
         project.readProject.connect(self.restore_plans)
-        self.show_grid()
-        self.refresh()
+        # QgsProject.projectSaved is emitted after the project file has
+        # been written and closed (QGIS 3.2+); only then may the dock
+        # claim the settings are saved to disk.
+        if hasattr(project, "projectSaved"):
+            project.projectSaved.connect(self._project_saved)
+            self._project_saved_connected = True
+        self._connect_state_signals()
+        with self._suppressed_state():
+            self.show_grid()
+            self.refresh()
         self.restore_plans()
+        self._refresh_state()
+
+    @contextmanager
+    def _suppressed_state(self):
+        """Programmatic widget changes must not look like user edits."""
+        self._state_suppress += 1
+        try:
+            yield
+        finally:
+            self._state_suppress -= 1
+
+    def _refresh_state(self):
+        label = getattr(self, "state_label", None)
+        if label is not None:
+            label.setText("状態: " + self.state.label())
+
+    def _editor_changed(self, *_):
+        if not self._state_suppress:
+            self.state.mark_edited()
+            self._refresh_state()
+
+    def _ground_changed(self, *_):
+        if not self._state_suppress:
+            self.state.mark_listed(reflected=False)
+            self._refresh_state()
+
+    def _item_changed(self, *_):
+        if not self._state_suppress:
+            self.state.mark_listed(reflected=False)
+            self._refresh_state()
+
+    def _project_saved(self, *_):
+        was_waiting = self.state.awaiting_disk
+        self.state.mark_disk_saved()
+        self._refresh_state()
+        if was_waiting and not self.state.unrecorded and not self.state.unreflected:
+            self.status.setText("QGISプロジェクトを保存しました。Amenonu設定もディスク保存済みです。")
+
+    def _connect_state_signals(self):
+        for combo in (self.layers, self.kind, self.methods, self.fields, self.palette,
+                      self.mesh, self.ribbon_mode, self.width_field, self.depth_field,
+                      self.elevation, self.time_field, self.z_field):
+            combo.currentIndexChanged.connect(self._editor_changed)
+        for spin in (self.resolution, self.size, self.rings, self.height, self.opacity,
+                     self.road_width, self.deck_depth, self.base_height, self.deck_height,
+                     self.seconds, self.bottom, self.top, self.thickness):
+            spin.valueChanged.connect(self._editor_changed)
+        for edit in (self.title, self.center, self.begin, self.end):
+            edit.textChanged.connect(self._editor_changed)
+        self.visible.toggled.connect(self._editor_changed)
+        for combo in (self.base, self.dem):
+            combo.currentIndexChanged.connect(self._ground_changed)
+        for spin in (self.base_alpha, self.relief):
+            spin.valueChanged.connect(self._ground_changed)
+        self.ground_only.toggled.connect(self._ground_changed)
+        self.analyses.itemChanged.connect(self._item_changed)
 
     def set_center(self):
         try:
@@ -395,6 +550,11 @@ class Dock(QDockWidget):
         return QgsProject.instance().mapLayer(self.layers.currentData() or "")
 
     def columns(self, *_):
+        with self._suppressed_state():
+            self._columns()
+        self.update_controls()
+
+    def _columns(self):
         old = self.fields.currentText()
         self.fields.clear()
         layer = self.layer()
@@ -434,9 +594,13 @@ class Dock(QDockWidget):
             self.kind.setCurrentIndex(self.kind.findData("original"))
         if self.fields.findText(old) >= 0:
             self.fields.setCurrentText(old)
-        self.update_controls()
 
     def update_controls(self, *_):
+        # First-run guide only while the analysis list is empty.
+        guide_visible = not self.analyses.count()
+        self.guide_heading.setVisible(guide_visible)
+        self.guide.setVisible(guide_visible)
+        self.sample_button.setVisible(guide_visible)
         numeric = self.kind.currentData() not in ("original", "ribbon") and self.methods.currentData() != "count"
         self.fields.setEnabled(numeric)
         self.editor.setEnabled(not self.job and not self.live)
@@ -453,6 +617,8 @@ class Dock(QDockWidget):
         self.live_button.setEnabled(bool(self.live or (ok and not self.job)))
         self.live_button.setText("ライブ停止" if self.live else "ライブ開始")
         self.stop.setEnabled(bool(self.job))
+        self.state.set_running(bool(self.job or self.live), live=bool(self.live))
+        self._refresh_state()
 
     def recipe(self):
         layer = self.layer()
@@ -505,7 +671,7 @@ class Dock(QDockWidget):
             item = self.analyses.item(i)
             yield item.data(Qt.ItemDataRole.UserRole), item.checkState() == Qt.CheckState.Checked
 
-    def put(self, plan, enabled=True, row=None, *, select=True):
+    def put(self, plan, enabled=True, row=None, *, select=True, reflected=False):
         item = QListWidgetItem()
         item.setData(Qt.ItemDataRole.UserRole, plan)
         item.setCheckState(Qt.CheckState.Checked if enabled else Qt.CheckState.Unchecked)
@@ -521,9 +687,12 @@ class Dock(QDockWidget):
         else:
             self.analyses.takeItem(row)
             self.analyses.insertItem(row, item)
+        if not self._state_suppress:
+            self.state.mark_listed(reflected=reflected)
         if select:
             self.analyses.setCurrentItem(item)
             self.update_controls()
+        self._refresh_state()
 
     def add_visible_layers(self):
         from .ground import backgrounds
@@ -557,9 +726,81 @@ class Dock(QDockWidget):
             message += f" ラスタ・タイル{len(composite)}件を背景に設定しました。"
         self.status.setText(message)
 
+    def add_sample(self):
+        """Add the synthetic CLI-free sample as a new memory layer.
+
+        Never overwrites the existing project or layers: it only adds one
+        new layer (or reuses the previously added sample) and points the
+        editor at it in original form, so "3Dビューを開く" succeeds
+        without the Spatial CLI.
+        """
+        from qgis.core import QgsFeature, QgsGeometry, QgsPointXY, QgsVectorLayer
+        from . import sample_data
+        project = QgsProject.instance()
+        layer = None
+        for candidate in project.mapLayers().values():
+            if candidate.customProperty("amenonu/sample"):
+                layer = candidate
+                break
+        if layer is None:
+            uri = (f"Polygon?crs=EPSG:4326&field={sample_data.NAME_FIELD}:string(80)"
+                   f"&field={sample_data.HEIGHT_FIELD}:double")
+            layer = QgsVectorLayer(uri, sample_data.LAYER_NAME, "memory")
+            if not layer.isValid():
+                self.status.setText("サンプルレイヤーを作成できませんでした。")
+                return
+            features = []
+            for building in sample_data.sample_buildings():
+                feature = QgsFeature(layer.fields())
+                feature.setGeometry(QgsGeometry.fromPolygonXY(
+                    [[QgsPointXY(lon, lat) for lon, lat in building["ring"]]]))
+                feature.setAttributes([building["name"], building[sample_data.HEIGHT_FIELD]])
+                features.append(feature)
+            if not layer.dataProvider().addFeatures(features):
+                self.status.setText("サンプル地物を追加できませんでした。")
+                return
+            layer.setCustomProperty("amenonu/sample", True)
+            layer.updateExtents()
+            project.addMapLayer(layer)
+        # Frame the sample so the first 3D view succeeds even when a
+        # background/DEM (which follows the QGIS camera) is configured.
+        try:
+            from qgis.core import (QgsCoordinateReferenceSystem,
+                                   QgsCoordinateTransform, QgsRectangle)
+            min_lon, min_lat, max_lon, max_lat = sample_data.sample_extent()
+            transform = QgsCoordinateTransform(
+                QgsCoordinateReferenceSystem("EPSG:4326"),
+                self.canvas.mapSettings().destinationCrs(),
+                project.transformContext())
+            extent = transform.transformBoundingBox(
+                QgsRectangle(min_lon, min_lat, max_lon, max_lat))
+            extent.scale(1.4)
+            self.canvas.setExtent(extent)
+            self.canvas.refresh()
+        except Exception:
+            pass  # visible=False below still extracts every building.
+        self.refresh()
+        index = self.layers.findData(layer.id())
+        if index < 0:
+            self.status.setText("サンプルを追加しました。QGISでレイヤーの表示を有効にしてください。")
+            return
+        self.layers.setCurrentIndex(index)
+        self.columns()
+        self.kind.setCurrentIndex(self.kind.findData("original"))
+        self.elevation.setCurrentIndex(max(0, self.elevation.findData(sample_data.HEIGHT_FIELD)))
+        self.title.setText(sample_data.LAYER_NAME)
+        self.ground_only.setChecked(False)
+        self.visible.setChecked(False)
+        self.show_grid()
+        self.state.mark_edited()
+        self.update_controls()
+        self.status.setText(
+            "架空のサンプル建物を新しいレイヤーとして追加しました（既存プロジェクトは上書きしていません）。"
+            "下の「3Dビューを開く」を押してください。原形表示なのでCLIは不要です。")
+
     def add_analysis(self):
         try:
-            self.put(self.recipe())
+            self.put(self.recipe(), reflected=True)
             self.status.setText("分析を追加しました。設定を変えて別の分析も追加できます。")
         except ValueError as error:
             self.status.setText(str(error))
@@ -570,7 +811,7 @@ class Dock(QDockWidget):
             self.status.setText("更新する分析を選択してください。")
             return
         try:
-            self.put(self.recipe(), list(self.plans())[row][1], row)
+            self.put(self.recipe(), list(self.plans())[row][1], row, reflected=True)
             self.status.setText("分析を更新しました。")
         except ValueError as error:
             self.status.setText(str(error))
@@ -579,6 +820,9 @@ class Dock(QDockWidget):
         row = self.analyses.currentRow()
         if row >= 0:
             self.analyses.takeItem(row)
+            if not self._state_suppress:
+                self.state.mark_listed(reflected=False)
+                self.state.mark_edited()
         self.update_controls()
 
     def move(self, delta):
@@ -587,10 +831,20 @@ class Dock(QDockWidget):
             item = self.analyses.takeItem(row)
             self.analyses.insertItem(row + delta, item)
             self.analyses.setCurrentItem(item)
+            if not self._state_suppress:
+                self.state.mark_listed(reflected=False)
+            self._refresh_state()
 
     def edit_selected(self, row):
         if row < 0:
             return
+        with self._suppressed_state():
+            self._edit_selected(row)
+        if not self._state_suppress:
+            self.state.mark_editor_loaded()
+            self._refresh_state()
+
+    def _edit_selected(self, row):
         plan = self.analyses.item(row).data(Qt.ItemDataRole.UserRole)
         self.layers.setCurrentIndex(self.layers.findData(plan["source"]))
         self.title.setText(plan["name"])
@@ -641,24 +895,63 @@ class Dock(QDockWidget):
         self.update_controls()
 
     def save_plans(self):
-        project = QgsProject.instance()
-        for key, raw in self.unreadable.items():
-            if not project.writeEntry("Amenonu", key + "_backup", raw):
-                self.status.setText("元の設定を退避できなかったため、保存を中止しました。")
-                return
-        self.unreadable.clear()
-        project.writeEntry("Amenonu", "/groundV1", json.dumps(self.ground_options()))
-        project.writeEntry("Amenonu", "/analysesV1", json.dumps(list(self.plans()) + self.rejected))
-        self.status.setText("一覧を記録しました。QGISのプロジェクトも保存してください。")
+        """Record list + ground settings into the QGIS project entries.
 
-    def restore_plans(self, *_):
+        This is only step one of saving: the project file itself must
+        still be saved in QGIS, so the state becomes "recorded, waiting
+        for project save" -- never "saved" -- until projectSaved fires.
+        Both entry writes are checked; on partial failure the original
+        settings are restored and no success is reported.
+        """
+        project = QgsProject.instance()
+        result = record_settings(
+            project,
+            json.dumps(self.ground_options()),
+            json.dumps(list(self.plans()) + self.rejected),
+            backups=self.unreadable)
+        if not result.ok:
+            self.status.setText(result.message)
+            self._refresh_state()
+            return
+        self.unreadable.clear()
+        self.state.mark_recorded()
+        message = ("QGISに記録しました（プロジェクト保存待ち）。"
+                   "QGISプロジェクト自体も保存してください。"
+                   "保存が完了するまでディスク保存済みにはなりません。")
+        if self.state.unreflected:
+            message += "編集中の設定は一覧に未反映のため、記録されていません。"
+        self.status.setText(message)
+        self._refresh_state()
+
+    def restore_plans(self, *args):
+        self._state_suppress += 1
+        try:
+            self._restore_plans()
+        finally:
+            self._state_suppress -= 1
+        project = QgsProject.instance()
+        if args:
+            # readProject: entries just came from the project file.
+            disk_saved = True
+        else:
+            # Dock opened on an existing project: only claim disk-saved
+            # for a named project with no unsaved changes.
+            file_name = project.fileName() if hasattr(project, "fileName") else ""
+            is_dirty = project.isDirty() if hasattr(project, "isDirty") else True
+            disk_saved = bool(file_name) and not is_dirty
+        self.state.mark_restored(disk_saved=disk_saved,
+                                 recorded=getattr(self, "_restored_recorded", True))
+        self._refresh_state()
+
+    def _restore_plans(self):
         self.analyses.clear()
         self.rejected = []
         self.unreadable = {}
         warnings = []
         project = QgsProject.instance()
-        text, _ = project.readEntry("Amenonu", "/analysesV1", "[]")
-        ground, _ = project.readEntry("Amenonu", "/groundV1", "{}")
+        text, analyses_ok = project.readEntry("Amenonu", "/analysesV1", "[]")
+        ground, ground_ok = project.readEntry("Amenonu", "/groundV1", "{}")
+        self._restored_recorded = bool(analyses_ok or ground_ok)
         self.refresh_ground()
         try:
             g = json.loads(ground)
@@ -1040,20 +1333,27 @@ class Dock(QDockWidget):
 
     def clear(self, *_):
         self.release()
-        self.rejected = []
-        self.unreadable = {}
-        self.base.setCurrentIndex(0)
-        self.dem.setCurrentIndex(0)
-        self.ground_only.setChecked(False)
-        self.analyses.clear()
-        self.title.clear()
-        self.center.clear()
+        with self._suppressed_state():
+            self.rejected = []
+            self.unreadable = {}
+            self.base.setCurrentIndex(0)
+            self.dem.setCurrentIndex(0)
+            self.ground_only.setChecked(False)
+            self.analyses.clear()
+            self.title.clear()
+            self.center.clear()
+        self.state.reset()
+        self.update_controls()
+        self._refresh_state()
 
     def shutdown(self):
         self.clear()
         QgsProject.instance().readProject.disconnect(self.restore_plans)
         self.canvas.layersChanged.disconnect(self.refresh)
         self.canvas.scaleChanged.disconnect(self.refresh)
+        if self._project_saved_connected:
+            QgsProject.instance().projectSaved.disconnect(self._project_saved)
+            self._project_saved_connected = False
         QgsProject.instance().cleared.disconnect(self.clear)
         QgsProject.instance().layersWillBeRemoved.disconnect(self.cancel)
 
