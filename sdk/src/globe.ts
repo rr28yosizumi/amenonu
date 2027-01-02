@@ -285,6 +285,25 @@ class HiddenMap {
       };
       this.dirty = true;
     };
+    // Resizing clears the canvas. A size/DPR round trip that returns to
+    // the captured dimensions before the next render (768->512->768,
+    // setPixelRatio 1->2->1; setPixelRatio also fires resize) would pass
+    // upload()'s dimension comparison and publish the cleared canvas
+    // under the unpublished frame's metadata, so invalidate that frame
+    // until the next render captures a real one. The published
+    // generation (staging texture + applied state) is untouched.
+    // Registered before the render listener so a resize and the render
+    // it schedules can never be observed out of order.
+    this.map.on("resize", () => {
+      this.frame = undefined;
+      this.dirty = false;
+    });
+    // Same for WebGL context loss: the canvas is cleared and no render
+    // arrives until restore, so the unpublished frame must not publish.
+    this.map.getCanvas().addEventListener("webglcontextlost", () => {
+      this.frame = undefined;
+      this.dirty = false;
+    });
     this.map.on("render", capture);
     this.map.on("idle", () => {
       this.idle = true;

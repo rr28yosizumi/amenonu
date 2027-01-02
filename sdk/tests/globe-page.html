@@ -360,6 +360,91 @@
       resized.dispose();
       resizeRenderer.domElement.remove();
 
+      // Size/DPR round trip before render: resizing 768->512->768 (or
+      // DPR 1->2->1) within one task clears the canvas but returns to the
+      // captured dimensions, so a dimension comparison alone cannot tell
+      // the unpublished frame is gone. update() must keep the published
+      // generation until the next render, for both routes.
+      const trip = await createGlobe({
+        style: resizeStyle,
+        container: host,
+        center: [0, 0],
+        zoom: 2,
+        textureSize: 768,
+        pixelRatio: 1,
+        atmosphere: false,
+        autoUpdate: false,
+        updateIntervalMs: 0,
+      });
+      const tripContainer = trip.nativeMap.getContainer();
+      tripContainer.style.width = "768px";
+      tripContainer.style.height = "512px";
+      trip.nativeMap.resize();
+      await trip.ready;
+      const tripRenderer = new T.WebGLRenderer({ antialias: false });
+      tripRenderer.setSize(400, 400);
+      document.body.append(tripRenderer.domElement);
+      const tripScene = new T.Scene();
+      tripScene.add(trip.object);
+      const tripRedX = () => {
+        tripRenderer.render(tripScene, camera);
+        const gl5 = tripRenderer.getContext();
+        const row = new Uint8Array(400 * 4);
+        gl5.readPixels(0, 200, 400, 1, gl5.RGBA, gl5.UNSIGNED_BYTE, row);
+        let sum = 0;
+        let count = 0;
+        for (let x = 0; x < 400; x++)
+          if (row[x * 4] > 200 && row[x * 4 + 1] < 80) {
+            sum += x;
+            count++;
+          }
+        return count ? sum / count : -1;
+      };
+      const tripRendered = () =>
+        new Promise((resolve) => trip.nativeMap.once("render", resolve));
+      await wait(100);
+      trip.update();
+      const tripOut = { beforeX: tripRedX(), beforeCenter: trip.state.center };
+      // Size round trip: unpublished [-10,0] frame must not be published
+      // from the cleared canvas.
+      let tripPending = tripRendered();
+      trip.setView({ center: [-10, 0] });
+      await tripPending;
+      await wait(100);
+      tripContainer.style.width = "512px";
+      trip.nativeMap.resize();
+      tripContainer.style.width = "768px";
+      trip.nativeMap.resize();
+      trip.update();
+      tripOut.sizeTripX = tripRedX();
+      tripOut.sizeTripCenter = trip.state.center;
+      tripOut.sizeTripHandoffCenter = trip.requestHandoff().center;
+      tripPending = tripRendered();
+      await tripPending;
+      await wait(100);
+      trip.update();
+      tripOut.sizeRecoveredX = tripRedX();
+      tripOut.sizeRecoveredCenter = trip.state.center;
+      // DPR round trip, same expectation.
+      tripPending = tripRendered();
+      trip.setView({ center: [0, 0] });
+      await tripPending;
+      await wait(100);
+      trip.nativeMap.setPixelRatio(2);
+      trip.nativeMap.setPixelRatio(1);
+      trip.update();
+      tripOut.dprTripX = tripRedX();
+      tripOut.dprTripCenter = trip.state.center;
+      tripPending = tripRendered();
+      await tripPending;
+      await wait(100);
+      trip.update();
+      tripOut.dprRecoveredX = tripRedX();
+      tripOut.dprRecoveredCenter = trip.state.center;
+      out.roundTrip = tripOut;
+      trip.dispose();
+      tripRenderer.domElement.remove();
+
       // Staging copy cost at the default 2048x2048 backing size.
       const copySource = document.createElement("canvas");
       copySource.width = copySource.height = 2048;

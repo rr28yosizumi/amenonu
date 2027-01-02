@@ -116,6 +116,47 @@ try {
     Math.abs(r.resize.markerPick[0] - 15) < 2,
     `pick at displayed marker ${r.resize.markerPick} != ~15`,
   );
+  // Size/DPR round trip before render clears the canvas back to the same
+  // dimensions: the unpublished frame must not be published, and the
+  // displayed marker/center/handoff keep the previous generation until
+  // the next render arrives.
+  assert.ok(r.roundTrip.beforeX > 0, "round-trip marker missing initially");
+  assert.ok(
+    Math.abs(r.roundTrip.sizeTripCenter[0]) < 0.01,
+    `size round trip published cleared frame: center ${r.roundTrip.sizeTripCenter}`,
+  );
+  assert.ok(
+    Math.abs(r.roundTrip.sizeTripHandoffCenter[0]) < 0.01,
+    `size round trip handoff ${r.roundTrip.sizeTripHandoffCenter}`,
+  );
+  assert.ok(
+    Math.abs(r.roundTrip.sizeTripX - r.roundTrip.beforeX) < 3,
+    `size round trip lost marker: ${r.roundTrip.beforeX} -> ${r.roundTrip.sizeTripX}`,
+  );
+  assert.ok(
+    Math.abs(r.roundTrip.sizeRecoveredCenter[0] + 10) < 0.01,
+    `size round trip did not recover: ${r.roundTrip.sizeRecoveredCenter}`,
+  );
+  assert.ok(
+    r.roundTrip.sizeRecoveredX > r.roundTrip.beforeX + 10,
+    `marker did not move after recovery: ${r.roundTrip.sizeRecoveredX}`,
+  );
+  assert.ok(
+    Math.abs(r.roundTrip.dprTripCenter[0] + 10) < 0.01,
+    `DPR round trip published cleared frame: center ${r.roundTrip.dprTripCenter}`,
+  );
+  assert.ok(
+    Math.abs(r.roundTrip.dprTripX - r.roundTrip.sizeRecoveredX) < 3,
+    `DPR round trip lost marker: ${r.roundTrip.sizeRecoveredX} -> ${r.roundTrip.dprTripX}`,
+  );
+  assert.ok(
+    Math.abs(r.roundTrip.dprRecoveredCenter[0]) < 0.01,
+    `DPR round trip did not recover: ${r.roundTrip.dprRecoveredCenter}`,
+  );
+  assert.ok(
+    Math.abs(r.roundTrip.dprRecoveredX - r.roundTrip.beforeX) < 3,
+    `marker did not return after DPR recovery: ${r.roundTrip.dprRecoveredX}`,
+  );
   console.log("globe browser checks passed");
 } finally {
   await browser.close();
