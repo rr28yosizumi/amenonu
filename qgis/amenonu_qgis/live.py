@@ -375,7 +375,7 @@ class Live(QObject):
                 self.cached[i] = dict(key=i, version=self.generation, dataset=data, name=p["name"],
                     caption=(p["field"] + " · " if p["field"] else "") + METHODS.get(p["method"], "原形"),
                     rows=rows, outside=outside, palette=p["palette"],
-                    height=p["height"], opacity=p["opacity"])
+                    height=0 if "ribbon" in p else p["height"], opacity=p["opacity"])
                 self.select_pending.add(i)
                 self.select_timer.start()
         self.publish()

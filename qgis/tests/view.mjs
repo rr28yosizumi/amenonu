@@ -17,7 +17,22 @@ await page.screenshot({path:process.argv[2].replace(".html",".png")});
 await page.mouse.click(589,330);
 console.log(await page.locator("#summary").textContent(),await page.locator("#pick").textContent());
 if(process.argv[2].endsWith("test.html")) assert.match(await page.locator("#pick").textContent(),/42/);
-assert.ok((await page.locator("#grid").textContent()).endsWith("10"));
+if(process.argv[2].endsWith("ribbon-demo.html")){
+ assert.match(await page.locator("#metric").textContent(), /幅員 11 m · 厚み 1.8 m/);
+ assert.equal(await page.locator("#performance").getAttribute("data-visible"),"4");
+ await page.getByRole("button",{name:"直角道路（90°）"}).click();
+ assert.match(await page.locator("#metric").textContent(), /幅員 12 m · 厚み 2 m/);
+}else if(process.argv[2].endsWith("ribbon.html")){
+ const tabs=page.locator("#layers button");
+ assert.equal(await tabs.count(),3);
+ for(const [i,mode] of ["地表相対高","絶対標高","頂点Z"].entries()){
+   await tabs.nth(i).click();
+   assert.ok((await page.locator("#grid").textContent()).includes(mode));
+ }
+ assert.match(await page.locator("#height").textContent(),/12 – 24 m/);
+ assert.equal(await page.locator("#performance").getAttribute("data-visible"),"3");
+ assert.ok(Number(await page.locator("#performance").getAttribute("data-bytes")) > 0);
+}else assert.ok((await page.locator("#grid").textContent()).endsWith("10"));
 if(process.argv[2].endsWith("multi.html")){
  const tabs=page.locator("#layers button"), checks=page.locator("#layers input");
  assert.equal(await tabs.count(),3);

@@ -115,6 +115,39 @@ class Check(unittest.TestCase):
         self.assertEqual(len(cells),len(rows))
         self.assertEqual({c["timeIndex"] for c in cells},set(range(16)))
 
+    def test_ribbon_demo(self):
+        from amenonu_qgis.core import render_scene, validate_plan
+        plan = dict(source="demo", name="高架", grid=grid_config("original"), visible=True,
+                    method="original", field=None, height=-2.5, opacity=100, palette="lagoon",
+                    ribbon=dict(mode="absolute", width=12, thickness=1.5, widthField=None, thicknessField=None))
+        validate_plan(plan)
+        for invalid in (dict(mode="relative"), dict(mode="z"), dict(width=0),
+                        dict(thickness=-1), dict(width=float("nan"))):
+            with self.assertRaises(ValueError):
+                validate_plan(dict(plan, ribbon=dict(plan["ribbon"], **invalid)))
+
+        def road(name, mode, color, width, thickness, points):
+            heights = [p[2] for p in points]
+            coords = [[139+x/91288, 35+y/111319, h] for x,y,h in points]
+            deck = dict(mode=mode, low=min(heights), high=max(heights), width=width, thickness=thickness)
+            cell = dict(id="1", kind="line", parts=[coords], ribbon=deck, height=heights[0],
+                        style=dict(color=color, alpha=1))
+            return dict(name=name, caption="リボン", rows=1, outside=0, palette="lagoon",
+                        height=0, opacity=100, dataset=dict(grid=grid_config("original"), cells=[cell]))
+
+        layers = [
+            road("高架ランプ", "z", "#dc6534", 11, 1.8,
+                 [(230*t-115, 32*math.sin(2*math.pi*t), 2+23*math.sin(math.pi*t)**2)
+                  for t in (i/80 for i in range(81))]),
+            road("橋梁", "absolute", "#28628a", 13, 2,
+                 [(24, -95, 12), (-18, 95, 12)]),
+            road("側道", "relative", "#438478", 8, 0.4,
+                 [(-93, -68, 0.5), (82, 42, 0.5)]),
+            road("直角道路（90°）", "relative", "#8152aa", 12, 2,
+                 [(-54, -16, 8), (-54, -108, 8), (65, -108, 8)]),
+        ]
+        render_scene(out / "ribbon-demo.html", layers)
+
     def test_profile_demo(self):
         from amenonu_qgis.core import render_scene
         values = [100 + (i%257-128)/2 - (i//257-128)/4 for i in range(66049)]

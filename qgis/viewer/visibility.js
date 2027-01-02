@@ -1,3 +1,4 @@
+import { deckLevel } from "./ribbon.js";
 import { Box3, Frustum, Matrix4, Vector3 } from "@three";
 import { pointsOf, projector } from "./original.js";
 
@@ -22,6 +23,15 @@ export function spatialIndex(records, view) {
     for (const pair of item.kind ? pointsOf(item) : item.feature.rings[0]) {
       const p = project(pair);
       box.expandByPoint(new Vector3(p.x, 0, p.y));
+    }
+    if (item.ribbon) {
+      const deck = item.ribbon;
+      box.expandByScalar(deck.width / view.span);
+      const level = (m) =>
+        deck.mode === "relative" ? m / view.span : deckLevel(view, m);
+      box.min.y = level(deck.low) - deck.thickness / view.span;
+      box.max.y = level(deck.high);
+      return { box, item, order };
     }
     const pad = item.kind
       ? (Math.max(4, item.style.width || 0) + (item.style.stroke?.[1] || 0)) /

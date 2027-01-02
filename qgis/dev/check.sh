@@ -10,6 +10,8 @@ python3 tests/pipeline.py
 python3 tests/test_scene_export.py
 python3 tests/test_stream.py
 node tests/stream.mjs
+node tests/ribbon.mjs
+node tests/view.mjs build/ribbon-demo.html
 node tests/profile.mjs
 for edition in ltr latest; do
   label=LTR
@@ -23,7 +25,7 @@ for edition in ltr latest; do
     exit 1
   fi
   node tests/xr.mjs "$folder"
-  for item in test sample multi; do
+  for item in test sample multi ribbon; do
     node tests/view.mjs "$folder/$item.html"
   done
 done
